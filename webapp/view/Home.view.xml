@@ -1,0 +1,94 @@
+<mvc:View
+    controllerName="com.kpo.supplierreport.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.f"
+    xmlns:sfb="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:core="sap.ui.core"
+    xmlns:m="sap.m"
+    busy="{appModel>/busy}"
+    busyIndicatorDelay="0"
+>
+    <DynamicPage
+        id="dynamicPage"
+        fitContent="true"
+    >
+        <header>
+            <DynamicPageHeader>
+                <sfb:SmartFilterBar
+                    id="idLocalContentReportSF"
+                    entitySet="LocalContentHeader_T"
+                    enableBasicSearch="true"
+                    basicSearchFieldName="companyName"
+                    persistencyKey="UniqueAndStablePersistencyKeyForLC"
+                >
+                    <sfb:controlConfiguration>
+                        <sfb:ControlConfiguration
+                            key="contractNumber"
+                            label="Contract Number"
+                            visibleInAdvancedArea="true"
+                            index="0"
+                        />
+                        <sfb:ControlConfiguration
+                            key="statusDesc"
+                            label="Status"
+                            visibleInAdvancedArea="true"
+                            index="1"
+                        />
+                    </sfb:controlConfiguration>
+                </sfb:SmartFilterBar>
+            </DynamicPageHeader>
+        </header>
+
+        <content>
+            <smartTable:SmartTable
+                id="idLCSMTable"
+                entitySet="LocalContentHeader_T"
+                tableType="ResponsiveTable"
+                useVariantManagement="true"
+                initialise="onInitialise"
+                initiallyVisibleFields=""
+                useTablePersonalisation="true"
+                header="Supplier Local Content Reporting"
+                showRowCount="true"
+                requestAtLeastFields="contractNumber,companyName,reportingPeriod,statusDesc"
+                persistencyKey="SmartTableAnalytical_Explored"
+                enableAutoBinding="true"
+                demandPopin="true"
+                smartFilterId="idLocalContentReportSF"
+                class="sapUiResponsiveContentPadding"
+                enableAutoColumnWidth="false"
+                enableCopy="false"
+            >
+                <smartTable:customToolbar>
+                    <m:Toolbar>
+                        <m:ToolbarSpacer />
+                        <m:Button
+                            type="Emphasized"
+                            press=".onCreateButtonPress"
+                            text="Create"
+                            tooltip="{i18n>showdetails}"
+                            visible="{= ${appModel>/Mode} === 'Edit' }"
+                        />
+                        <m:Button
+                            press=".onEditButtonPress"
+                            text="Edit"
+                            tooltip="{i18n>showdetails}"
+                            visible="{= ${appModel>/Mode} === 'Edit' }"
+                        />
+                    </m:Toolbar>
+                </smartTable:customToolbar>
+              
+
+                <!-- layout data used to make the table growing but the filter bar fixed -->
+                <smartTable:layoutData>
+                    <m:FlexItemData
+                        growFactor="1"
+                        baseSize="0%"
+                    />
+                </smartTable:layoutData>
+            </smartTable:SmartTable>
+        </content>
+    </DynamicPage>
+</mvc:View>

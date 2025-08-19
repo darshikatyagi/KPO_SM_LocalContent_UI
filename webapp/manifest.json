@@ -17,7 +17,7 @@
     },
     "dataSources": {
       "mainService": {
-        "uri": "/v2/odata/v4/lc-report-service/",
+        "uri": "/odata/v2/lc/",
         "type": "OData",
         "settings": {
           "annotations": [],
@@ -115,20 +115,34 @@
       },
       "routes": [
         {
-          "name": "RouteView1",
-          "pattern": ":?query:",
+          "name": "RouteHomePage",
+          "pattern": "",
           "target": [
-            "TargetView1"
+            "TargetHome"
+          ]
+        },
+          {
+          "name": "ManageLocalContent",
+          "pattern": "ManageLocalContentReport",
+          "target": [
+            "ManageLocalContent"
           ]
         }
       ],
       "targets": {
-        "TargetView1": {
+        "TargetHome":{
+            "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Home",
+          "viewName": "Home"
+        },
+        "ManageLocalContent": {
           "viewType": "XML",
           "transition": "slide",
           "clearControlAggregation": false,
-          "viewId": "View1",
-          "viewName": "View1"
+          "viewId": "CreateUpdateLC",
+          "viewName": "CreateUpdateLC"
         }
       }
     },

@@ -1,5 +1,5 @@
 <mvc:View
-    controllerName="com.kpo.supplierreport.controller.View1"
+    controllerName="com.kpo.supplierreport.controller.CreateUpdateLC"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:f="sap.f"
@@ -297,7 +297,7 @@
                                         </table:Column>
                                     </table:columns>
                                 </table:Table>
-                               
+<!--                                
                                 <Label text="{i18n>Comments}"/>
                                     <TextArea
                                         id="commentsTextArea"
@@ -309,7 +309,7 @@
                                         text="{i18n>submitcomments}"
                                         type="Emphasized"
                                         press="onSubmitComments"
-                                    />
+                                    /> -->
                                 
                             </IconTabFilter>
 
@@ -478,7 +478,7 @@
                                         <!-- Add more columns as needed -->
                                     </table:columns>
                                 </table:Table>
-                                <Label text="{i18n>comments}"/>
+                                <!-- <Label text="{i18n>comments}"/>
                                     <TextArea
                                         id="commentsTextArea1"
                                         width="100%"
@@ -489,7 +489,7 @@
                                         text="{i18n>submitcomments}"
                                         type="Emphasized"
                                         press="onSubmitCommentsCalculation"
-                                    />
+                                    /> -->
                                 
                             
                                 
@@ -569,7 +569,7 @@
                                         </table:Column>
                                     </table:columns>
                                 </table:Table>
-                                <Label text="{i18n>comments}"/>
+                                <!-- <Label text="{i18n>comments}"/>
                                     <TextArea
                                         id="commentsTextArea2"
                                         width="100%"
@@ -580,7 +580,7 @@
                                         text="{i18n>submitcomments}"
                                         type="Emphasized"
                                         press="onSubmitCommentsContractor"
-                                    />
+                                    /> -->
                                 
                            
                             </IconTabFilter>
@@ -657,7 +657,7 @@
                                         </table:Column>
                                     </table:columns>
                                 </table:Table>
-                                <Label text="{i18n>comments}"/>
+                                <!-- <Label text="{i18n>comments}"/>
                                     <TextArea
                                         id="commentsTextArea3"
                                         width="100%"
@@ -668,7 +668,7 @@
                                         text="{i18n>submitcomments}"
                                         type="Emphasized"
                                         press="onSubmitCommentsRok"
-                                    />
+                                    /> -->
                                 
                            
                             </IconTabFilter>
@@ -756,7 +756,7 @@
                                     </table:columns>
                                 </table:Table>
                                 
-                                <Label text="{i18n>comments}"/>
+                                <!-- <Label text="{i18n>comments}"/>
                                     <TextArea
                                         id="commentsTextArea4"
                                         width="100%"
@@ -768,7 +768,7 @@
                                         type="Emphasized"
                                         press="onSubmitCommentsEmployee"
                                     />
-                               
+                                -->
                             
                             </IconTabFilter>
                         </items>

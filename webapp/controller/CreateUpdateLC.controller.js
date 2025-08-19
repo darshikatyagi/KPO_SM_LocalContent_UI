@@ -8,7 +8,7 @@ sap.ui.define([
     function (Controller, JSONModel, MessageToast, MessageBox, Spreadsheet) {
         "use strict";
 
-        return Controller.extend("com.kpo.supplierreport.controller.View1", {
+        return Controller.extend("com.kpo.supplierreport.controller.CreateUpdateLC", {
             onInit: function () {
 
                 let oGoodsWorkServicePurchaseModel = new JSONModel([]);
@@ -21,14 +21,14 @@ sap.ui.define([
                 this.getView().setModel(RokctznemployeeModel, "RokctznemployeeModel")
                 let CalculationReportModel = new JSONModel([]);
                 this.getView().setModel(CalculationReportModel, "CalculationReportModel")
-                let SubmitcommentsModel = new JSONModel([]);
-                this.getView().setModel(SubmitcommentsModel, "SubmitcommentsModel")
+                // let SubmitcommentsModel = new JSONModel([]);
+                // this.getView().setModel(SubmitcommentsModel, "SubmitcommentsModel")
                 this.fetchGWSDataFromODataService();
                 this.fetchContractorReportData();
                 this.fetchEmployeeReportData();
                 this.fetchRkoctznReportData();
                 this.fetchCalculationReportData();
-                this.fetchFeedbackCommentsData();
+               // this.fetchFeedbackCommentsData();
 
 
             },
