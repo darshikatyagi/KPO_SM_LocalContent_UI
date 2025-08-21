@@ -122,8 +122,22 @@
           ]
         },
           {
-          "name": "ManageLocalContent",
-          "pattern": "ManageLocalContentReport",
+          "name": "CreateLC",
+          "pattern": "CreateLCReport",
+          "target": [
+            "ManageLocalContent"
+          ]
+        },
+          {
+          "name": "UpdateLC",
+          "pattern": "UpdateLCReport/{param1}",
+          "target": [
+            "ManageLocalContent"
+          ]
+        },
+          {
+          "name": "DisplayLC",
+          "pattern": "UpdateLCReport/{param1}",
           "target": [
             "ManageLocalContent"
           ]
