@@ -11,24 +11,24 @@
                 <f:mainContent>
                     <form:SimpleForm id="SimpleFormChange354" editable="true" layout="ResponsiveGridLayout" labelSpanXL="2" labelSpanL="2" labelSpanM="2" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="5" emptySpanL="5" emptySpanM="5" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
                        <Label text="Local Content ID" />
-                        <Input value="{LocalContentHeaderModel>ID}" editable="true" />
+                        <Input value="{LocalContentHeaderModel>/ID}" editable="false" />
                         <!-- LC<QuarterOfYear><YEAR><000-999> -->
                        
                         <Label text="{i18n>contractNumber}" />
-                        <Input value="{LocalContentHeaderModel>contractNumber}" editable="true" />
+                        <Input value="{LocalContentHeaderModel>/contractNumber}" editable="false" />
 
                         <Label text="Contract description}" />
-                        <Input value="{LocalContentHeaderModel>contractDescription}" editable="true" />
+                        <Input value="{LocalContentHeaderModel>/contractDescription}" editable="false" />
 
                           <Label text="Company Name" />
-                        <Input value="{LocalContentHeaderModel>companyName}" editable="true" />
+                        <Input value="{LocalContentHeaderModel>/companyName}" editable="false" />
 
 
                         <Label text="{i18n>reportingPeriod}" />
-                        <Input value="{LocalContentHeaderModel>reportingPeriod}" editable="true" />
+                        <Input value="{LocalContentHeaderModel>/reportingPeriod}" editable="false" />
 
                         <Label text="{i18n>status}" required="true" />
-                        <ObjectStatus text="{LocalContentHeaderModel>status}" state="Error" />
+                        <ObjectStatus text="{LocalContentHeaderModel>/status}" state="Error" editable="false"/>
                     </form:SimpleForm>
                     <IconTabBar>
                         <items>
@@ -514,7 +514,7 @@
         <footer>
             <Toolbar>
                 <ToolbarSpacer />
-                <Button enabled="true" press="onSubmit" text="{i18n>submitforApproval}" type="Emphasized" />
+                <Button enabled="true" press="onSavePurchasedGWS" text="{i18n>submitforApproval}" type="Emphasized" />
             </Toolbar>
         </footer>
     </Page>

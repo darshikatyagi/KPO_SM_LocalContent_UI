@@ -67,7 +67,7 @@
                         <m:Button
                             type="Emphasized"
                             press=".onCreateButtonPress"
-                            text="Create"
+                            text="Manual Trigger"
                             tooltip="{i18n>showdetails}"
                             visible="{= ${appModel>/Mode} === 'Edit' }"
                         />

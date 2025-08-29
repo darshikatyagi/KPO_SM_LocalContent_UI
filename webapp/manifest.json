@@ -123,9 +123,9 @@
         },
           {
           "name": "CreateLC",
-          "pattern": "CreateLCReport",
+          "pattern": "ManualTriggerLC",
           "target": [
-            "ManageLocalContent"
+            "ManualTrigger"
           ]
         },
           {
@@ -157,6 +157,13 @@
           "clearControlAggregation": false,
           "viewId": "CreateUpdateLC",
           "viewName": "CreateUpdateLC"
+        },
+        "ManualTrigger":{
+           "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "ManualTrigger",
+          "viewName": "ManualTrigger"
         }
       }
     },

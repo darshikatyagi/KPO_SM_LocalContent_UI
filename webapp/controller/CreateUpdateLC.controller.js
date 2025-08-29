@@ -42,7 +42,7 @@ sap.ui.define(
             .attachMatched(this._onDisplayRouterMatched, this);
         },
         _initializeLocalModels: function () {
-          let LocalContentHeaderModel = new JSONModel({});
+          let LocalContentHeaderModel = new JSONModel(new LocalContentHeader());
           this.getView().setModel(
             LocalContentHeaderModel,
             "LocalContentHeaderModel"
