@@ -57,6 +57,7 @@
                 enableAutoBinding="true"
                 demandPopin="true"
                 smartFilterId="idLocalContentReportSF"
+                selectionMode="SingleSelectLeft" 
                 class="sapUiResponsiveContentPadding"
                 enableAutoColumnWidth="false"
                 enableCopy="false"

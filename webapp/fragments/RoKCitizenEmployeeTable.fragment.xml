@@ -1,0 +1,40 @@
+ 
+ <core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" class="sapUiSizeCompact" xmlns:table="sap.ui.table">
+ <table:Table id="idRokctznemployeetable" rows="{RokctznemployeeModel>/}">
+                                    <table:extension>
+                                        <OverflowToolbar>
+                                            <ToolbarSpacer />
+                                            <Button enabled="true" text="{i18n>downloadasCSV}  " type="Emphasized" press="onDownloadRokctznemployeCsv" />
+                                            <Button icon="sap-icon://save" text="{i18n>saveTableEntries}" type="Success" press="onSaveRokctnemployee" />
+                                            <Button icon="sap-icon://add" text="{i18n>addNewRow}" press="onAddRokCtznEmployee" />
+                                            <Button icon="sap-icon://delete" text="{i18n>deleteRow}" press="onDeleteRokctnemployee" />
+                                        </OverflowToolbar>
+                                    </table:extension>
+                                    <table:columns>
+                                        <table:Column>
+                                            <Label text="{i18n>companyName}" />
+                                            <table:template>
+                                                <Input value="{RokctznemployeeModel>companyName}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column>
+                                            <Label text="{i18n>reportingPeriod}" />
+                                            <table:template>
+                                                <Input value="{RokctznemployeeModel>reportingPeriod}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column>
+                                            <Label text="{i18n>totalPayrollEmployePercentage}" />
+                                            <table:template>
+                                                <Input value="{path:'RokctznemployeeModel>totalPayrollEmployeePercentage', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column>
+                                            <Label text="{i18n>shareofRokCitizenEmployePayroll}" />
+                                            <table:template>
+                                                <Input value="{path:'RokctznemployeeModel>share_of_rok_ctzn_emp_payroll', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}" />
+                                            </table:template>
+                                        </table:Column>
+                                    </table:columns>
+                                </table:Table>
+                                </core:FragmentDefinition>

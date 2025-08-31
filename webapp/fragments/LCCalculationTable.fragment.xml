@@ -1,0 +1,100 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" class="sapUiSizeCompact" xmlns:table="sap.ui.table">
+	<table:Table id="idcalculationtable" rows="{CalculationReportModel>/}">
+                                    <table:extension>
+                                        <OverflowToolbar>
+                                            <ToolbarSpacer />
+                                            <Button enabled="true" text="{i18n>downloadasCSV}" type="Emphasized" press="onDownloadCalculationCsv" />
+                                            <Button icon="sap-icon://save" text="{i18n>saveTableEntries}" type="Success" press="onSaveCalculation" />
+                                            <Button icon="sap-icon://add" text="{i18n>addNewRow}" press="onAddCalculation" />
+                                            <Button icon="sap-icon://delete" text="{i18n>deleteRow}" press="onDeleteCalculation" />
+                                        </OverflowToolbar>
+                                    </table:extension>
+                                    <table:columns>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>companyName}" />
+                                            <table:template>
+                                                <Input value="{CalculationReportModel>companyName}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>nameofGoodandService}" />
+                                            <table:template>
+                                                <Input value="{CalculationReportModel>nameOfGoodService}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>uom}" />
+                                            <table:template>
+                                                <Input value="{CalculationReportModel>UOM}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>volumeofPurchase}" />
+                                            <table:template>
+                                                <Input value="{path:'CalculationReportModel>volumeOfPurchase', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>actualVolumeExVAT}" />
+                                            <table:template>
+                                                <Input value="{path:'CalculationReportModel>actualVolumeExVat', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>localContentinTenget}" />
+                                            <table:template>
+                                                <Input value="{path:'CalculationReportModel>localContentInTenge', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>localContentinGoodsPercentage}" />
+                                            <table:template>
+                                                <Input value="{path:'CalculationReportModel>localContentInGoodsPercentage', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>localContentInWorkPercentage}" />
+                                            <table:template>
+                                                <Input value="{path:'CalculationReportModel>localContentInWorkPercentage', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>localGoodsManufacturer}" />
+                                            <table:template>
+                                                <Input value="{CalculationReportModel>localGoodsManufacturer}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>localGoodsManufacturerBin}" />
+                                            <table:template>
+                                                <Input value="{CalculationReportModel>localGoodsManufacturerBin}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>gwsCode}" />
+                                            <table:template>
+                                                <Input value="{CalculationReportModel>GWSCode}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>ctKzCertNum}" />
+                                            <table:template>
+                                                <Input value="{CalculationReportModel>CT_KZ_Cert_Num}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>dateofCertIssue}" />
+                                            <table:template>
+                                                <Input value="{CalculationReportModel>dateOfCertIssue}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column width="8rem">
+                                            <Label text="{i18n>regionofManufacturer}" />
+                                            <table:template>
+                                                <Input value="{CalculationReportModel>regionOfManufacturer}" />
+                                            </table:template>
+                                        </table:Column>
+                                        <!-- Add more columns as needed -->
+                                    </table:columns>
+                                </table:Table>
+</core:FragmentDefinition>

@@ -47,22 +47,22 @@ sap.ui.define(
             LocalContentHeaderModel,
             "LocalContentHeaderModel"
           );
-          let PurchasedGoodsWorksServiceModel = new JSONModel([]);
+          let PurchasedGoodsWorksServiceModel = new JSONModel([new PurchasedGWS()]);
           this.getView().setModel(
             PurchasedGoodsWorksServiceModel,
             "PurchasedGoodsWorksServiceModel"
           );
-          let ContractorEmployeesModel = new JSONModel([]);
+          let ContractorEmployeesModel = new JSONModel([new ContractorEmployees()]);
           this.getView().setModel(
             ContractorEmployeesModel,
             "ContractorEmployeesModel"
           );
 
-          let KPOEmployeesWKOModel = new JSONModel([]);
+          let KPOEmployeesWKOModel = new JSONModel([new KPOEmployeesWKO()]);
           this.getView().setModel(KPOEmployeesWKOModel, "KPOEmployeesWKOModel");
-          let ROKCitizenModel = new JSONModel([]);
+          let ROKCitizenModel = new JSONModel([new RoKCitizen()]);
           this.getView().setModel(ROKCitizenModel, "ROKCitizenModel");
-          let LCCalculationModel = new JSONModel([]);
+          let LCCalculationModel = new JSONModel([new LCCalculation()]);
           this.getView().setModel(LCCalculationModel, "LCCalculationModel");
         },
         fetchRecordsForAllReportBasedOnID: function (sObjectId) {
@@ -82,7 +82,7 @@ sap.ui.define(
           let ROKCitizenModel = this.getView().getModel("ROKCitizenModel");
           let LCCalculationModel =
             this.getView().getModel("LCCalculationModel");
-          var sPath = "/LocalContentHeader_T(guid'" + sObjectId + "')";
+          var sPath = "/LocalContentHeader_T('" + sObjectId + "')";
           oModel.read(sPath, {
             urlParameters: {
               $expand: [
@@ -91,14 +91,20 @@ sap.ui.define(
                 "rokCitizen",
                 "contractorEmployees",
                 "kpoEmployeesWKO",
+
               ].join(","),
             },
             success: function (oData) {
               // Create JSON models for easy binding in UI
               // var oHeaderModel = new sap.ui.model.json.JSONModel(oData);
               // this.getView().setModel(oHeaderModel, "Header");
-              LocalContentHeaderModel.setData(oData);
-              PurchasedGoodsWorksServiceModel.setData(oData.purchasedGWS || []);
+              LocalContentHeaderModel.setData(new LocalContentHeader(oData));
+
+              let aPurchasedGWS = oData.purchasedGWS.results.map(function(oItem){
+                return new PurchasedGWS(oItem)
+              })
+              //
+              PurchasedGoodsWorksServiceModel.setData(aPurchasedGWS || []);
               ContractorEmployeesModel.setData(oData.contractorEmployees || []);
               KPOEmployeesWKOModel.setData(oData.kpoEmployeesWKO || []);
               ROKCitizenModel.setData(oData.rokCitizen || []);
@@ -110,9 +116,10 @@ sap.ui.define(
           });
         },
         _onCreateRouterMatched: function (oEvent) {
-          this._initializeLocalModels();
+         
         },
         _onUpdateRouterMatched: function (oEvent) {
+           this._initializeLocalModels();
           var sObjectId = oEvent.getParameter("arguments").param1;
           this.fetchRecordsForAllReportBasedOnID(sObjectId);
         },
@@ -175,29 +182,16 @@ sap.ui.define(
           // Enable batching
           oODataModel.setUseBatch(true);
 
-          // --- Save/Update Parent Root ---
-          oODataModel.update(
-            "/LocalContentHeader_T(guid'" + oParentData.ID + "')",
-            oParentData,
-            {
-              groupId: "batchSave",
-              success: function () {
-                console.log("Parent updated");
-              },
-              error: function (err) {
-                console.error("Error updating parent", err);
-              },
-            }
-          );
 
-          // --- Save Children ---
-          aChildRecords.forEach(function (oChild) {
+          for(let index=0; index<aChildRecords.length;index++){
+
+
             // Ensure relation to parent is set
-            oChild.parentKey_ID = oParentData.ID;
+            aChildRecords[index].parentKey_ID = oParentData.ID;
 
-            if (!oChild.ID) {
+            if (!aChildRecords[index].ID) {
               // New child row
-              oODataModel.create("/PurchasedGoodsWorksService_T", oChild, {
+              oODataModel.create("/PurchasedGoodsWorksService_T", aChildRecords[index], {
                 groupId: "batchSave",
                 success: function () {
                   console.log("Child created");
@@ -209,8 +203,8 @@ sap.ui.define(
             } else {
               // Existing child row
               oODataModel.update(
-                "/PurchasedGoodsWorksService_T(guid'" + oChild.ID + "')",
-                oChild,
+                "/PurchasedGoodsWorksService_T(guid'" + aChildRecords[index].ID + "')",
+                aChildRecords[index],
                 {
                   groupId: "batchSave",
                   success: function () {
@@ -222,13 +216,19 @@ sap.ui.define(
                 }
               );
             }
-          });
+          
 
+          }
+
+      
+
+          // --- Save Children ---
+         
           // --- Submit all in ONE $batch ---
           oODataModel.submitChanges({
             groupId: "batchSave",
             success: function () {
-              sap.m.MessageToast.show("Parent + Children saved successfully.");
+              sap.m.MessageToast.show("Records saved successfully.");
               oParentModel.refresh(true);
               oChildModel.refresh(true);
             },
