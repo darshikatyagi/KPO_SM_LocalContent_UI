@@ -1,45 +1,73 @@
- <core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" class="sapUiSizeCompact" xmlns:table="sap.ui.table">
-<table:Table id="idEmployeeInWKOTtable" rows="{EmployeeInWKOTModel>/}">
-                                    <table:extension>
-                                        <OverflowToolbar>
-                                            <ToolbarSpacer />
-                                            <Button enabled="true" text="{i18n>downloadasCSV}" type="Emphasized" press="onDownloadEmployeeInWKOTCsv" />
-                                            <Button icon="sap-icon://save" text="{i18n>saveTableEntries}" type="Success" press="onSaveEmployeeInWKOT" />
-                                            <Button icon="sap-icon://add" text="{i18n>addNewRow}" press="onAddEmployeeInWKOT" />
-                                            <Button icon="sap-icon://delete" text="{i18n>deleteRow}" press="onDeleteEmployeeInWKOT" />
-                                        </OverflowToolbar>
-                                    </table:extension>
-                                    <table:columns>
-                                        <table:Column>
-                                            <Label text="{i18n>companyName}" />
-                                            <table:template>
-                                                <Input value="{EmployeeInWKOTModel>companyName}" />
-                                            </table:template>
-                                        </table:Column>
-                                        <table:Column>
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    class="sapUiSizeCompact"
+    xmlns:table="sap.ui.table"
+>
+    <table:Table
+        id="idEmployeeInWKOTtable"
+        rows="{KPOEmployeesWKOModel>/}"
+    >
+        <table:extension>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    enabled="true"
+                    text="{i18n>downloadasCSV}"
+                    type="Emphasized"
+                    press="onDownloadEmployeeInWKOTCsv"
+                />
+                <Button
+                    icon="sap-icon://save"
+                    text="{i18n>saveTableEntries}"
+                    type="Success"
+                    press="onSaveEmployeeInWKOT"
+                />
+                <Button
+                    icon="sap-icon://add"
+                    text="{i18n>addNewRow}"
+                    press="onAddEmployeeInWKOT"
+                />
+                <Button
+                    icon="sap-icon://delete"
+                    text="{i18n>deleteRow}"
+                    press="onDeleteEmployeeInWKOT"
+                />
+            </OverflowToolbar>
+        </table:extension>
+        <table:columns>
+            <table:Column>
+                <Label text="{i18n>contractorName}" />
+                <table:template>
+                    <Input value="{KPOEmployeesWKOModel>contractorName}" />
+                </table:template>
+            </table:Column>
+            <!-- <table:Column>
                                             <Label text="{i18n>reportingPeriod}" />
                                             <table:template>
-                                                <Input value="{EmployeeInWKOTModel>reportingPeriod}" />
+                                                <Input value="{KPOEmployeesWKOModel>reportingPeriod}" />
                                             </table:template>
-                                        </table:Column>
-                                        <table:Column>
-                                            <Label text="{i18n>totalEmployee}" />
-                                            <table:template>
-                                                <Input value="{EmployeeInWKOTModel>totalEmployee}" />
-                                            </table:template>
-                                        </table:Column>
-                                        <table:Column>
-                                            <Label text="{i18n>rokEmployeeInvolvedInWKO}" />
-                                            <table:template>
-                                                <Input value="{EmployeeInWKOTModel>rokEmployeeInvolvedInWKO}" />
-                                            </table:template>
-                                        </table:Column>
-                                        <table:Column>
-                                            <Label text="{i18n>foreignEmployeeInvolvedInWKO}" />
-                                            <table:template>
-                                                <Input value="{EmployeeInWKOTModel>foreignEmpInvolvedInWKO}" />
-                                            </table:template>
-                                        </table:Column>
-                                    </table:columns>
-                                </table:Table>
-       </core:FragmentDefinition>
+                                        </table:Column> -->
+            <table:Column>
+                <Label text="{i18n>totalEmployee}" />
+                <table:template>
+                    <Input value="{KPOEmployeesWKOModel>totalEmployees}" />
+                </table:template>
+            </table:Column>
+            <table:Column>
+                <Label text="{i18n>rokEmployeeInvolvedInWKO}" />
+                <table:template>
+                    <Input
+                        value="{KPOEmployeesWKOModel>rokCitizenEmployeesWKO}"
+                    />
+                </table:template>
+            </table:Column>
+            <table:Column>
+                <Label text="{i18n>foreignEmployeeInvolvedInWKO}" />
+                <table:template>
+                    <Input value="{KPOEmployeesWKOModel>foreignEmployeesWKO}" />
+                </table:template>
+            </table:Column>
+        </table:columns>
+    </table:Table>
+</core:FragmentDefinition>

@@ -1,91 +1,105 @@
-<mvc:View controllerName="com.kpo.supplierreport.controller.ManualTrigger"
+<mvc:View
+    controllerName="com.kpo.supplierreport.controller.ManualTrigger"
     xmlns:mvc="sap.ui.core.mvc"
-   
     xmlns:f="sap.f"
     xmlns="sap.m"
-    xmlns:fb="sap.ui.comp.filterbar">
-
+    xmlns:fb="sap.ui.comp.filterbar"
+>
     <Page showHeader="false">
         <content>
-<VBox fitContainer="true">
-        <!-- Filter Bar -->
-        <fb:FilterBar
-            id="idFilterBar"
-            showClearButton="true"
-            search="onSearch"
-            filterChange="onFilterChange">
+            <VBox fitContainer="true">
+                <!-- Filter Bar -->
+                <fb:FilterBar
+                    id="idFilterBar"
+                    showClearButton="true"
+                    search="onSearch"
+                    filterChange="onFilterChange"
+                >
+                    <fb:filterGroupItems>
+                        <fb:FilterGroupItem
+                            name="ReportingPeriodFrom"
+                            label="Reporting Period from"
+                            visibleInFilterBar="true"
+                            groupName="Group1"
+                        >
+                            <fb:control>
+                                <DatePicker
+                                    id="idDateFrom"
+                                    width="100%"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
 
-         	<fb:filterGroupItems>
-								<fb:FilterGroupItem name="ReportingPeriodFrom" label="Reporting Period from"  visibleInFilterBar="true" groupName="Group1">
-                                	<fb:control>
-                    <DatePicker id="idDateFrom" width="100%" />
-                    	</fb:control>
-                </fb:FilterGroupItem>
+                        <!-- Reporting Period To -->
+                        <fb:FilterGroupItem
+                            name="ReportingPeriodTo"
+                            label="Reporting Period To"
+                            groupName="Group1"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <DatePicker
+                                    id="idDateTo"
+                                    width="100%"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
 
-                <!-- Reporting Period To -->
-                <fb:FilterGroupItem name="ReportingPeriodTo" label="Reporting Period To" groupName="Group1" visibleInFilterBar="true" >
-                	<fb:control>
-                    <DatePicker id="idDateTo" width="100%" />
-                    	</fb:control>
-                </fb:FilterGroupItem>
-            </fb:filterGroupItems>
+                <!-- Table with Button in Header -->
 
-          
-        </fb:FilterBar>
-
-        <!-- Table with Button in Header -->
-     
-           
-            <Table
-                id="idSupplierTable"
-                mode="MultiSelect"
-                inset="false"
-                items="{
+                <Table
+                    id="idSupplierTable"
+                    mode="MultiSelect"
+                    inset="false"
+                    items="{
                     path: 'oModel>/Suppliers'
-                }">
+                }"
+                >
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="Suppliers List" />
+                            <ToolbarSpacer />
+                            <Button
+                                text="Send Request to Supplier"
+                                type="Emphasized"
+                                press="onSendRequest"
+                            />
+                        </Toolbar>
+                    </headerToolbar>
 
-                <headerToolbar>
-                    <Toolbar>
-                        <Title text="Suppliers List" />
-                        <ToolbarSpacer />
-                <Button text="Send Request to Supplier" type="Emphasized" press="onSendRequest"/>
-                    </Toolbar>
-                </headerToolbar>
+                    <columns>
+                        <Column>
+                            <Text text="Supplier Id" />
+                        </Column>
+                        <Column>
+                            <Text text="Supplier Name" />
+                        </Column>
+                        <Column>
+                            <Text text="Contract Number" />
+                        </Column>
+                        <Column>
+                            <Text text="Contract Description" />
+                        </Column>
+                        <Column>
+                            <Text text="Contract Date" />
+                        </Column>
+                    </columns>
 
-                <columns>
-                    <Column>
-                        <Text text="Supplier Id"/>
-                    </Column>
-                    <Column>
-                        <Text text="Supplier Name"/>
-                    </Column>
-                    <Column>
-                        <Text text="Contract Number"/>
-                    </Column>
-                    <Column>
-                        <Text text="Contract Description"/>
-                    </Column>
-                    <Column>
-                        <Text text="Contract Date"/>
-                    </Column>
-                </columns>
-
-                <items>
-                    <ColumnListItem>
-                        <cells>
-                            <Text text="{oModel>SupplierId}" />
-                            <Text text="{oModel>SupplierName}" />
-                            <Text text="{oModel>ContractNumber}" />
-                            <Text text="{oModel>ContractDescription}" />
-                            <Text text="{oModel>ContractDate}" />
-                        </cells>
-                    </ColumnListItem>
-                </items>
-            </Table>
-        </VBox>
-   
-      
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{oModel>SupplierId}" />
+                                <Text text="{oModel>SupplierName}" />
+                                <Text text="{oModel>ContractNumber}" />
+                                <Text text="{oModel>ContractDescription}" />
+                                <Text text="{oModel>ContractDate}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
         </content>
     </Page>
-
 </mvc:View>

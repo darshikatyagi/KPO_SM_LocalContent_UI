@@ -55,7 +55,7 @@
                                         <table:Column width="10rem">
                                             <Label text="{i18n>contractExpireDate}" />
                                             <table:template>
-                                                <DatePicker value="{PurchasedGoodsWorksServiceModel>contractExpireDate}" />
+                                                <DatePicker value="{PurchasedGoodsWorksServiceModel>contractExpiryDate}" />
                                             </table:template>
                                         </table:Column>
 
@@ -63,7 +63,7 @@
                                             <Label text="{i18n>totalContractValue}" />
                                             <table:template>
                                                 <Input value="{
-                        path:'PurchasedGoodsWorksServiceModel>totalContractValueWOVAT',
+                        path:'PurchasedGoodsWorksServiceModel>totalContractValue',
                         type: 'sap.ui.model.type.Float',
                         formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}
                     }" />
@@ -73,14 +73,14 @@
                                         <table:Column width="8rem">
                                             <Label text="{i18n>legalEntity}" />
                                             <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>legalEntity}" />
+                                                <Input value="{PurchasedGoodsWorksServiceModel>supplierEntityForm}" />
                                             </table:template>
                                         </table:Column>
 
                                         <table:Column width="8rem">
                                             <Label text="{i18n>country}" />
                                             <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>country}" />
+                                                <Input value="{PurchasedGoodsWorksServiceModel>countryOfResidency}" />
                                             </table:template>
                                         </table:Column>
 
@@ -94,7 +94,7 @@
                                         <table:Column width="10rem">
                                             <Label text="{i18n>bin}" />
                                             <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>BIN}" />
+                                                <Input value="{PurchasedGoodsWorksServiceModel>supplierBIN_IIN}" />
                                             </table:template>
                                         </table:Column>
 
@@ -108,28 +108,28 @@
                                         <table:Column width="8rem">
                                             <Label text="{i18n>gwsCode}" />
                                             <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>GWSCode}" />
+                                                <Input value="{PurchasedGoodsWorksServiceModel>gwsCode}" />
                                             </table:template>
                                         </table:Column>
 
                                         <table:Column width="10rem">
                                             <Label text="{i18n>gwsDesc}" />
                                             <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>nameOfGoodWorkService}" />
+                                                <Input value="{PurchasedGoodsWorksServiceModel>gwsDescription}" />
                                             </table:template>
                                         </table:Column>
 
                                         <table:Column width="8rem">
                                             <Label text="{i18n>uom}" />
                                             <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>UOM}" />
+                                                <Input value="{PurchasedGoodsWorksServiceModel>unitMeasureCode}" />
                                             </table:template>
                                         </table:Column>
 
                                         <table:Column width="8rem">
                                             <Label text="{i18n>scope}" />
                                             <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>procurementScope}" />
+                                                <Input value="{PurchasedGoodsWorksServiceModel>procurementScopeVolume}" />
                                             </table:template>
                                         </table:Column>
 
@@ -137,7 +137,7 @@
                                             <Label text="{i18n>actualAmount}" />
                                             <table:template>
                                                 <Input value="{
-                        path:'PurchasedGoodsWorksServiceModel>actualAmountExVat',
+                        path:'PurchasedGoodsWorksServiceModel>actualProcurementAmount',
                         type: 'sap.ui.model.type.Float',
                         formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}
                     }" />
@@ -147,28 +147,28 @@
                                         <table:Column width="8rem">
                                             <Label text="{i18n>registrationNo}" />
                                             <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>registrationNumber}" />
+                                                <Input value="{PurchasedGoodsWorksServiceModel>stateRegActNumber}" />
                                             </table:template>
                                         </table:Column>
 
                                         <table:Column width="8rem">
                                             <Label text="{i18n>lcGoodsManufbin}" />
                                             <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>localGoodsManufacturerBin}" />
+                                                <Input value="{PurchasedGoodsWorksServiceModel>localManufacturerBIN_IIN}" />
                                             </table:template>
                                         </table:Column>
 
                                         <table:Column width="8rem">
                                             <Label text="{i18n>ctKzCertNum}" />
                                             <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>CT_KZ_Cert_Num}" />
+                                                <Input value="{PurchasedGoodsWorksServiceModel>ctKzCertificateNo}" />
                                             </table:template>
                                         </table:Column>
 
                                         <table:Column width="10rem">
                                             <Label text="{i18n>dateofCertIssue}" />
                                             <table:template>
-                                                <DatePicker value="{PurchasedGoodsWorksServiceModel>dateOfCertIssue}" />
+                                                <DatePicker value="{PurchasedGoodsWorksServiceModel>ctKzCertificateDate}" />
                                             </table:template>
                                         </table:Column>
 
@@ -176,7 +176,7 @@
                                             <Label text="{i18n>%ofLcInGoods}" />
                                             <table:template>
                                                 <Input value="{
-                        path:'PurchasedGoodsWorksServiceModel>localContentInGoodsPercentage',
+                        path:'PurchasedGoodsWorksServiceModel>localContentGoods',
                         type: 'sap.ui.model.type.Float',
                         formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}
                     }" />
@@ -187,7 +187,7 @@
                                             <Label text="{i18n>%ofLcInWs}" />
                                             <table:template>
                                                 <Input value="{
-                        path:'PurchasedGoodsWorksServiceModel>localContentInWorkPercentage',
+                        path:'PurchasedGoodsWorksServiceModel>localContentServices',
                         type: 'sap.ui.model.type.Float',
                         formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}
                     }" />

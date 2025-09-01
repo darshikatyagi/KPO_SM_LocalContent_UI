@@ -18,8 +18,8 @@ sap.ui.define([
             this.modifiedBy = data.modifiedBy || "";
 
             // Business fields
-            this.totalPayrollPercent = data.totalPayrollPercent ?? 0.0;           // Decimal(5,2)
-            this.kazakhCitizenPayrollPercent = data.kazakhCitizenPayrollPercent ?? 0.0; // Decimal(5,2)
+            this.totalPayrollPercent = data.totalPayrollPercent;
+            this.kazakhCitizenPayrollPercent = data.kazakhCitizenPayrollPercent;
         }
     });
 });

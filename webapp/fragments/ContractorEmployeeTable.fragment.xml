@@ -1,6 +1,6 @@
 <core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" class="sapUiSizeCompact" xmlns:table="sap.ui.table">
 
- <table:Table id="idcontractortable" rows="{ContractorReportModel>/}">
+ <table:Table id="idcontractortable" rows="{ContractorEmployeesModel>/}">
                                     <table:extension>
                                         <OverflowToolbar>
                                             <ToolbarSpacer />
@@ -12,28 +12,28 @@
                                     </table:extension>
 
                                     <table:columns>
-                                        <table:Column>
+                                        <!-- <table:Column>
                                             <Label text="{i18n>companyName}" />
                                             <table:template>
-                                                <Input value="{ContractorReportModel>companyName}" />
+                                                <Input value="{ContractorEmployeesModel>companyName}" />
                                             </table:template>
                                         </table:Column>
                                         <table:Column>
                                             <Label text="{i18n>reportingPeriod}" />
                                             <table:template>
-                                                <Input value="{ContractorReportModel>reportingPeriod}" />
+                                                <Input value="{ContractorEmployeesModel>reportingPeriod}" />
                                             </table:template>
-                                        </table:Column>
+                                        </table:Column> -->
                                         <table:Column>
                                             <Label text="{i18n>totalEmployee}" />
                                             <table:template>
-                                                <Input value="{ContractorReportModel>totalEmployee}" />
+                                                <Input value="{ContractorEmployeesModel>totalEmployees}" />
                                             </table:template>
                                         </table:Column>
                                         <table:Column>
                                             <Label text="{i18n>rokCitizenEmployee}" />
                                             <table:template>
-                                                <Input value="{ContractorReportModel>ROK_ctzn_Employee}" />
+                                                <Input value="{ContractorEmployeesModel>rokCitizenEmployees}" />
                                             </table:template>
                                         </table:Column>
                                     </table:columns>
