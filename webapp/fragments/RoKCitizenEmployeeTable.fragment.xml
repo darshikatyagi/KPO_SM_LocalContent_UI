@@ -13,9 +13,9 @@
                 <ToolbarSpacer />
                 <Button
                     enabled="true"
-                    text="{i18n>downloadasCSV}  "
+                    text="{i18n>Preview}  "
                     type="Emphasized"
-                    press="onDownloadRokctznemployeCsv"
+                    press="onPreviewRokctznEmployee"
                 />
                 <Button
                     icon="sap-icon://save"

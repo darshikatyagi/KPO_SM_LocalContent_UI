@@ -1,18 +1,43 @@
-<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" class="sapUiSizeCompact" xmlns:table="sap.ui.table">
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    class="sapUiSizeCompact"
+    xmlns:table="sap.ui.table"
+>
+    <table:Table
+        id="idcontractortable"
+        rows="{ContractorEmployeesModel>/}"
+    >
+        <table:extension>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    enabled="true"
+                    text="{i18n>Preview}"
+                    type="Emphasized"
+                    press="onPreviewContractorEmployees"
+                />
+                <Button
+                    icon="sap-icon://save"
+                    text="{i18n>saveTableEntries}"
+                    type="Success"
+                    press="onSaveContractorReportT"
+                />
+                <Button
+                    icon="sap-icon://add"
+                    text="{i18n>addNewRow}"
+                    press="onAddContractorReportT"
+                />
+                <Button
+                    icon="sap-icon://delete"
+                    text="{i18n>deleteRow}"
+                    press="onDeleteContractorReportT"
+                />
+            </OverflowToolbar>
+        </table:extension>
 
- <table:Table id="idcontractortable" rows="{ContractorEmployeesModel>/}">
-                                    <table:extension>
-                                        <OverflowToolbar>
-                                            <ToolbarSpacer />
-                                            <Button enabled="true" text="{i18n>downloadasCSV}" type="Emphasized" press="onDownloadContractorCsv" />
-                                            <Button icon="sap-icon://save" text="{i18n>saveTableEntries}" type="Success" press="onSaveContractorReportT" />
-                                            <Button icon="sap-icon://add" text="{i18n>addNewRow}" press="onAddContractorReportT" />
-                                            <Button icon="sap-icon://delete" text="{i18n>deleteRow}" press="onDeleteContractorReportT" />
-                                        </OverflowToolbar>
-                                    </table:extension>
-
-                                    <table:columns>
-                                        <!-- <table:Column>
+        <table:columns>
+            <!-- <table:Column>
                                             <Label text="{i18n>companyName}" />
                                             <table:template>
                                                 <Input value="{ContractorEmployeesModel>companyName}" />
@@ -24,19 +49,20 @@
                                                 <Input value="{ContractorEmployeesModel>reportingPeriod}" />
                                             </table:template>
                                         </table:Column> -->
-                                        <table:Column>
-                                            <Label text="{i18n>totalEmployee}" />
-                                            <table:template>
-                                                <Input value="{ContractorEmployeesModel>totalEmployees}" />
-                                            </table:template>
-                                        </table:Column>
-                                        <table:Column>
-                                            <Label text="{i18n>rokCitizenEmployee}" />
-                                            <table:template>
-                                                <Input value="{ContractorEmployeesModel>rokCitizenEmployees}" />
-                                            </table:template>
-                                        </table:Column>
-                                    </table:columns>
-                                </table:Table>
-
+            <table:Column>
+                <Label text="{i18n>totalEmployee}" />
+                <table:template>
+                    <Input value="{ContractorEmployeesModel>totalEmployees}" />
+                </table:template>
+            </table:Column>
+            <table:Column>
+                <Label text="{i18n>rokCitizenEmployee}" />
+                <table:template>
+                    <Input
+                        value="{ContractorEmployeesModel>rokCitizenEmployees}"
+                    />
+                </table:template>
+            </table:Column>
+        </table:columns>
+    </table:Table>
 </core:FragmentDefinition>

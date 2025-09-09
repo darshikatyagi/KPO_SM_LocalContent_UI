@@ -3,9 +3,9 @@
   "authenticationMethod": "route",
   "routes": [
     {
-      "source": "^/v2/odata/(.*)$",
-      "target": "/v2/odata/$1",
-      "destination": "LOCAL_CONTENT_BACKEND",
+      "source": "^/odata/v2/lc/(.*)$",
+      "target": "/odata/v2/lc/$1",
+      "destination": "AR024_SM_LOCAL_CONTENT_BACKEND",
       "authenticationType": "xsuaa"
     },
     {

@@ -1,200 +1,281 @@
-<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:table="sap.ui.table" class="sapUiSizeCompact">
-	
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    class="sapUiSizeCompact"
+>
+    <table:Table
+        id="purchasedGoodsWorksServiceTable"
+        rows="{PurchasedGoodsWorksServiceModel>/}"
+    >
+        <table:extension>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    enabled="true"
+                    text="{i18n>e-signature}"
+                    type="Emphasized"
+                />
+                <Button
+                    enabled="true"
+                    text="{i18n>downloadasPDF}"
+                    type="Emphasized"
+                />
 
-<table:Table id="purchasedGoodsWorksServiceTable" rows="{PurchasedGoodsWorksServiceModel>/}">
-                                    <table:extension>
-                                        <OverflowToolbar>
-                                            <ToolbarSpacer />
-                                            <Button enabled="true" text="{i18n>e-signature}" type="Emphasized" />
-                                            <Button enabled="true" text="{i18n>downloadasPDF}" type="Emphasized" />
+                <!-- <Button enabled="true" text="{i18n>downloadasCSV}" type="Emphasized" press="onDownloadGWSCsv" /> -->
 
-                                            <!-- <Button enabled="true" text="{i18n>downloadasCSV}" type="Emphasized" press="onDownloadGWSCsv" /> -->
+                <Button
+                    icon="sap-icon://save"
+                    text="{i18n>saveTableEntries}"
+                    type="Success"
+                    press="onSavePurchasedGWS"
+                />
+                <Button
+                    icon="sap-icon://add"
+                    text="{i18n>addNewRow}"
+                    press="onAddRowForPurchasedGWS"
+                />
+                <Button
+                    icon="sap-icon://delete"
+                    text="{i18n>deleteRow}"
+                    press="onDeleteRowForPurchasedGWS"
+                />
+            </OverflowToolbar>
+        </table:extension>
 
-                                            <Button icon="sap-icon://save" text="{i18n>saveTableEntries}" type="Success" press="onSavePurchasedGWS" />
-                                            <Button icon="sap-icon://add" text="{i18n>addNewRow}" press="onAddRowForPurchasedGWS" />
-                                            <Button icon="sap-icon://delete" text="{i18n>deleteRow}" press="onDeleteRowForPurchasedGWS" />
-                                        </OverflowToolbar>
-                                    </table:extension>
+        <table:columns>
+            <table:Column width="8rem">
+                <Label text="{i18n>purchaseCode}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>purchaseCode}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                    <table:columns>
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>purchaseCode}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>purchaseCode}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>purchaseMethod}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>purchaseMethod}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>purchaseMethod}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>purchaseMethod}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>contractNo}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>contractNumber}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>contractNo}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>contractNumber}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>contractSubject}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>contractSubject}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>contractSubject}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>contractSubject}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="10rem">
+                <Label text="{i18n>contractAwardDate}" />
+                <table:template>
+                    <DatePicker
+                        value="{
+            path:'PurchasedGoodsWorksServiceModel>contractAwardDate', 
+            type:'sap.ui.model.type.Date', 
+            formatOptions:{ style:'medium' }
+        }"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="10rem">
-                                            <Label text="{i18n>contractAwardDate}" />
-                                            <table:template>
-                                                <DatePicker value="{PurchasedGoodsWorksServiceModel>contractAwardDate}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="10rem">
+                <Label text="{i18n>contractExpireDate}" />
+                <table:template>
+                    <DatePicker
+                        value="{
+            path:'PurchasedGoodsWorksServiceModel>contractExpiryDate', 
+            type:'sap.ui.model.type.Date', 
+            formatOptions:{ style:'medium' }
+        }"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="10rem">
-                                            <Label text="{i18n>contractExpireDate}" />
-                                            <table:template>
-                                                <DatePicker value="{PurchasedGoodsWorksServiceModel>contractExpiryDate}" />
-                                            </table:template>
-                                        </table:Column>
-
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>totalContractValue}" />
-                                            <table:template>
-                                                <Input value="{
+            <table:Column width="8rem">
+                <Label text="{i18n>totalContractValue}" />
+                <table:template>
+                    <Input
+                        value="{
                         path:'PurchasedGoodsWorksServiceModel>totalContractValue',
                         type: 'sap.ui.model.type.Float',
                         formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}
-                    }" />
-                                            </table:template>
-                                        </table:Column>
+                    }"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>legalEntity}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>supplierEntityForm}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>legalEntity}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>supplierEntityForm}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>country}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>countryOfResidency}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>country}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>countryOfResidency}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>supplierName}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>supplierName}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>supplierName}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>supplierName}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="10rem">
-                                            <Label text="{i18n>bin}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>supplierBIN_IIN}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="10rem">
+                <Label text="{i18n>bin}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>supplierBIN_IIN}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="10rem">
-                                            <Label text="{i18n>address}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>supplierAddress}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="10rem">
+                <Label text="{i18n>address}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>supplierAddress}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>gwsCode}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>gwsCode}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>gwsCode}" />
+                <table:template>
+                    <Input value="{PurchasedGoodsWorksServiceModel>gwsCode}" />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="10rem">
-                                            <Label text="{i18n>gwsDesc}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>gwsDescription}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="10rem">
+                <Label text="{i18n>gwsDesc}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>gwsDescription}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>uom}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>unitMeasureCode}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>uom}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>unitMeasureCode}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>scope}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>procurementScopeVolume}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>scope}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>procurementScopeVolume}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>actualAmount}" />
-                                            <table:template>
-                                                <Input value="{
+            <table:Column width="8rem">
+                <Label text="{i18n>actualAmount}" />
+                <table:template>
+                    <Input
+                        value="{
                         path:'PurchasedGoodsWorksServiceModel>actualProcurementAmount',
                         type: 'sap.ui.model.type.Float',
                         formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}
-                    }" />
-                                            </table:template>
-                                        </table:Column>
+                    }"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>registrationNo}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>stateRegActNumber}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>registrationNo}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>stateRegActNumber}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>lcGoodsManufbin}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>localManufacturerBIN_IIN}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>lcGoodsManufbin}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>localManufacturerBIN_IIN}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>ctKzCertNum}" />
-                                            <table:template>
-                                                <Input value="{PurchasedGoodsWorksServiceModel>ctKzCertificateNo}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>ctKzCertNum}" />
+                <table:template>
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>ctKzCertificateNo}"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="10rem">
-                                            <Label text="{i18n>dateofCertIssue}" />
-                                            <table:template>
-                                                <DatePicker value="{PurchasedGoodsWorksServiceModel>ctKzCertificateDate}" />
-                                            </table:template>
-                                        </table:Column>
+            <table:Column width="10rem">
+                <Label text="{i18n>dateofCertIssue}" />
+                <table:template>
+                    <DatePicker
+                        value="{ 
+                path:'PurchasedGoodsWorksServiceModel>ctKzCertificateDate', 
+                type:'sap.ui.model.type.Date', 
+                formatOptions:{ style:'medium' } 
+            }"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>%ofLcInGoods}" />
-                                            <table:template>
-                                                <Input value="{
+            <table:Column width="8rem">
+                <Label text="{i18n>%ofLcInGoods}" />
+                <table:template>
+                    <Input
+                        value="{
                         path:'PurchasedGoodsWorksServiceModel>localContentGoods',
                         type: 'sap.ui.model.type.Float',
                         formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}
-                    }" />
-                                            </table:template>
-                                        </table:Column>
+                    }"
+                    />
+                </table:template>
+            </table:Column>
 
-                                        <table:Column width="8rem">
-                                            <Label text="{i18n>%ofLcInWs}" />
-                                            <table:template>
-                                                <Input value="{
+            <table:Column width="8rem">
+                <Label text="{i18n>%ofLcInWs}" />
+                <table:template>
+                    <Input
+                        value="{
                         path:'PurchasedGoodsWorksServiceModel>localContentServices',
                         type: 'sap.ui.model.type.Float',
                         formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}
-                    }" />
-                                            </table:template>
-                                        </table:Column>
-                                    </table:columns>
-
-                                </table:Table>
-
+                    }"
+                    />
+                </table:template>
+            </table:Column>
+        </table:columns>
+    </table:Table>
 </core:FragmentDefinition>

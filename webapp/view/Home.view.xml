@@ -80,6 +80,27 @@
                         />
                     </m:Toolbar>
                 </smartTable:customToolbar>
+
+                <m:Table
+                    mode="SingleSelectLeft"
+                    growing="true"
+                    growingThreshold="50"
+                    growingScrollToLoad="true"
+                >
+                    <m:columns>
+                        
+                    </m:columns>
+                    <m:items>
+                        <m:ColumnListItem
+                            type="Navigation"
+                            press=".onListItemPress"
+                        >
+                            <m:cells>
+                               
+                            </m:cells>
+                        </m:ColumnListItem>
+                    </m:items>
+                </m:Table>
               
 
                 <!-- layout data used to make the table growing but the filter bar fixed -->

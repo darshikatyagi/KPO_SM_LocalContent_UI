@@ -1,0 +1,25 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="pdfDialog"
+        title="Preview"
+        contentWidth="80%"
+        contentHeight="90%"
+        resizable="true"
+        draggable="true">
+
+        <content>
+            <core:HTML
+                id="pdfViewer"
+                content="{appModel>/iFrame}"
+                preferDOM="true"/>
+        </content>
+
+        <buttons>
+            <Button text="Download" type="Emphasized" press=".onDownloadPDF"/>
+            <Button text="Close" press=".closePreviewPDFDialog" type="Reject"/>
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

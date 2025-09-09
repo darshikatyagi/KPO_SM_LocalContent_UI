@@ -94,7 +94,11 @@
             "useBatch": false
             
           }
-        }
+        },
+         "appModel": {
+                "type": "sap.ui.model.json.JSONModel",
+                "preload": true
+            }
     },
     "resources": {
       "css": [
