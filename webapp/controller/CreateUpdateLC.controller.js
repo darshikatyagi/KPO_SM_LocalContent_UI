@@ -1016,6 +1016,99 @@ sap.ui.define(
             }.bind(this)
           });
         },
+        onPreviewEmployeeInWKOT: function () {
+          let oHeaderModelData = this.getView().getModel("LocalContentHeaderModel").getData();
+          let localContentId = oHeaderModelData.ID;
+
+          let oModel = this.getOwnerComponent().getModel();
+
+          this.getView().setBusy(true);
+
+          oModel.callFunction("/employeesInvolvedInWKOAdobeForm", {
+            method: "POST",
+            urlParameters: {
+              localContentID: localContentId
+            },
+            success: function (oData) {
+              this.getView().setBusy(false);
+              const sBase64 = oData.employeesInvolvedInWKOAdobeForm;
+              const sContent = `<iframe style="width:100%;height:100%;border:none;" 
+                                    src="data:application/pdf;base64,${sBase64}">
+                              </iframe>`;
+
+              this.getView().getModel("appModel").setProperty("/iFrame", sContent);
+
+              this._showPreviewDialog(sBase64);
+
+            }.bind(this),
+            error: function (oError) {
+              this.getView().setBusy(false);
+              console.error("Action call failed:", oError);
+            }.bind(this)
+          });
+        },
+        onPreviewPurchasedGWS: function () {
+          let oHeaderModelData = this.getView().getModel("LocalContentHeaderModel").getData();
+          let localContentId = oHeaderModelData.ID;
+
+          let oModel = this.getOwnerComponent().getModel();
+
+          this.getView().setBusy(true);
+
+          oModel.callFunction("/purchaseGWSAdobeForm", {
+            method: "POST",
+            urlParameters: {
+              localContentID: localContentId
+            },
+            success: function (oData) {
+              this.getView().setBusy(false);
+              const sBase64 = oData.purchaseGWSAdobeForm;
+              const sContent = `<iframe style="width:100%;height:100%;border:none;" 
+                                    src="data:application/pdf;base64,${sBase64}">
+                              </iframe>`;
+
+              this.getView().getModel("appModel").setProperty("/iFrame", sContent);
+
+              this._showPreviewDialog(sBase64);
+
+            }.bind(this),
+            error: function (oError) {
+              this.getView().setBusy(false);
+              console.error("Action call failed:", oError);
+            }.bind(this)
+          });
+        },
+        onPreviewLCCalculation: function () {
+          let oHeaderModelData = this.getView().getModel("LocalContentHeaderModel").getData();
+          let localContentId = oHeaderModelData.ID;
+
+          let oModel = this.getOwnerComponent().getModel();
+
+          this.getView().setBusy(true);
+
+          oModel.callFunction("/lcCalculationAdobeForm", {
+            method: "POST",
+            urlParameters: {
+              localContentID: localContentId
+            },
+            success: function (oData) {
+              this.getView().setBusy(false);
+              const sBase64 = oData.lcCalculationAdobeForm;
+              const sContent = `<iframe style="width:100%;height:100%;border:none;" 
+                                    src="data:application/pdf;base64,${sBase64}">
+                              </iframe>`;
+
+              this.getView().getModel("appModel").setProperty("/iFrame", sContent);
+
+              this._showPreviewDialog(sBase64);
+
+            }.bind(this),
+            error: function (oError) {
+              this.getView().setBusy(false);
+              console.error("Action call failed:", oError);
+            }.bind(this)
+          });
+        },
 
         _showPreviewDialog: function (sBase64) {
           let oView = this.getView();

@@ -18,7 +18,8 @@
                 />
                 <Button
                     enabled="true"
-                    text="{i18n>downloadasPDF}"
+                    text="{i18n>Preview}"
+                    press="onPreviewPurchasedGWS"
                     type="Emphasized"
                 />
 
