@@ -7,52 +7,54 @@
     <table:Table
         id="idcontractortable"
         rows="{ContractorEmployeesModel>/}"
+        selectionMode="{= ${appModel>/contractorEmployeesMode} === 'Edit' ? 'MultiToggle' : 'None'}"
     >
         <table:extension>
             <OverflowToolbar>
                 <ToolbarSpacer />
                 <Button
-                    enabled="true"
+                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
                     text="{i18n>Preview}"
                     type="Emphasized"
                     press="onPreviewContractorEmployees"
                 />
                 <Button
+                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
                     icon="sap-icon://save"
                     text="{i18n>saveTableEntries}"
                     type="Success"
                     press="onSaveContractorReportT"
                 />
                 <Button
+                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
                     icon="sap-icon://add"
                     text="{i18n>addNewRow}"
                     press="onAddContractorReportT"
                 />
                 <Button
+                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
                     icon="sap-icon://delete"
                     text="{i18n>deleteRow}"
                     press="onDeleteContractorReportT"
+                />
+                <Button
+                    id="PreviewContractorEmployees"
+                    visible="{= ${appModel>/contractorEmployeesMode} === 'Display'}"
+                    text="{i18n>PreviewSignedFile}"
+                    type="Emphasized"
+                    press="onPreviewSignedFile"
                 />
             </OverflowToolbar>
         </table:extension>
 
         <table:columns>
-            <!-- <table:Column>
-                                            <Label text="{i18n>companyName}" />
-                                            <table:template>
-                                                <Input value="{ContractorEmployeesModel>companyName}" />
-                                            </table:template>
-                                        </table:Column>
-                                        <table:Column>
-                                            <Label text="{i18n>reportingPeriod}" />
-                                            <table:template>
-                                                <Input value="{ContractorEmployeesModel>reportingPeriod}" />
-                                            </table:template>
-                                        </table:Column> -->
             <table:Column>
                 <Label text="{i18n>totalEmployee}" />
                 <table:template>
-                    <Input value="{ContractorEmployeesModel>totalEmployees}" />
+                    <Input
+                        value="{ContractorEmployeesModel>totalEmployees}"
+                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                    />
                 </table:template>
             </table:Column>
             <table:Column>
@@ -60,6 +62,7 @@
                 <table:template>
                     <Input
                         value="{ContractorEmployeesModel>rokCitizenEmployees}"
+                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column>

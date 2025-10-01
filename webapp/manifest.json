@@ -24,6 +24,15 @@
           "localUri": "localService/metadata.xml",
           "odataVersion": "2.0"
         }
+      },
+      "esignService": {
+        "uri": "/odata/v2/EsignService/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
       }
     },
     "crossNavigation": {
@@ -59,7 +68,6 @@
   },
   "sap.ui5": {
     "flexEnabled": false,
-    
     "dependencies": {
       "minUI5Version": "1.125.1",
       "libs": {
@@ -85,20 +93,26 @@
         }
       },
       "": {
-          "dataSource": "mainService",
-          "preload": true,
-          "settings": {
-            "operationMode": "Server",
-            "autoExpandSelect": true,
-            "earlyRequests": true,
-            "useBatch": false
-            
-          }
-        },
-         "appModel": {
-                "type": "sap.ui.model.json.JSONModel",
-                "preload": true
-            }
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "useBatch": false
+        }
+      },
+      "EsignModel": {
+        "dataSource": "esignService",
+         "preload": true,
+        "settings": {
+          "useBatch": true
+        }
+      },
+      "appModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": true
+      }
     },
     "resources": {
       "css": [
@@ -125,21 +139,21 @@
             "TargetHome"
           ]
         },
-          {
+        {
           "name": "CreateLC",
           "pattern": "ManualTriggerLC",
           "target": [
             "ManualTrigger"
           ]
         },
-          {
+        {
           "name": "UpdateLC",
           "pattern": "UpdateLCReport/{param1}",
           "target": [
             "ManageLocalContent"
           ]
         },
-          {
+        {
           "name": "DisplayLC",
           "pattern": "UpdateLCReport/{param1}",
           "target": [
@@ -148,8 +162,8 @@
         }
       ],
       "targets": {
-        "TargetHome":{
-            "viewType": "XML",
+        "TargetHome": {
+          "viewType": "XML",
           "transition": "slide",
           "clearControlAggregation": false,
           "viewId": "Home",
@@ -162,8 +176,8 @@
           "viewId": "CreateUpdateLC",
           "viewName": "CreateUpdateLC"
         },
-        "ManualTrigger":{
-           "viewType": "XML",
+        "ManualTrigger": {
+          "viewType": "XML",
           "transition": "slide",
           "clearControlAggregation": false,
           "viewId": "ManualTrigger",

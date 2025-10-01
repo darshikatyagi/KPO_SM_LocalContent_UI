@@ -7,31 +7,42 @@
     <table:Table
         id="idRokctznemployeetable"
         rows="{ROKCitizenModel>/}"
+        selectionMode="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' ? 'MultiToggle' : 'None'}"
     >
         <table:extension>
             <OverflowToolbar>
                 <ToolbarSpacer />
                 <Button
-                    enabled="true"
+                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
                     text="{i18n>Preview}  "
                     type="Emphasized"
                     press="onPreviewRokctznEmployee"
                 />
                 <Button
+                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
                     icon="sap-icon://save"
                     text="{i18n>saveTableEntries}"
                     type="Success"
                     press="onSaveRokctnemployee"
                 />
                 <Button
+                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
                     icon="sap-icon://add"
                     text="{i18n>addNewRow}"
                     press="onAddRokCtznEmployee"
                 />
                 <Button
+                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
                     icon="sap-icon://delete"
                     text="{i18n>deleteRow}"
                     press="onDeleteRokctnemployee"
+                />
+                <Button
+                    id="PreviewRoKCtzEmployees"
+                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Display'}"
+                    text="{i18n>PreviewSignedFile}"
+                    type="Emphasized"
+                    press="onPreviewSignedFile"
                 />
             </OverflowToolbar>
         </table:extension>
@@ -52,6 +63,7 @@
                 <Label text="{i18n>totalPayrollEmployePercentage}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
                         value="{path:'ROKCitizenModel>totalPayrollPercent', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}"
                     />
                 </table:template>
@@ -60,6 +72,7 @@
                 <Label text="{i18n>shareofRokCitizenEmployePayroll}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
                         value="{path:'ROKCitizenModel>kazakhCitizenPayrollPercent', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}"
                     />
                 </table:template>

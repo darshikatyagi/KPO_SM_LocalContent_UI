@@ -1,25 +1,39 @@
 <core:FragmentDefinition
     xmlns="sap.m"
-    xmlns:core="sap.ui.core">
-
+    xmlns:core="sap.ui.core"
+>
     <Dialog
         id="pdfDialog"
         title="Preview"
         contentWidth="80%"
         contentHeight="90%"
         resizable="true"
-        draggable="true">
-
+        draggable="true"
+    >
         <content>
             <core:HTML
                 id="pdfViewer"
                 content="{appModel>/iFrame}"
-                preferDOM="true"/>
+                preferDOM="true"
+            />
         </content>
 
         <buttons>
-            <Button text="Download" type="Emphasized" press=".onDownloadPDF"/>
-            <Button text="Close" press=".closePreviewPDFDialog" type="Reject"/>
+            <Button
+                text="{i18n>Sign}"
+                type="Emphasized"
+                press=".onSignPDF"
+                visible="{= ${appModel>/SignButtonMode} === 'Visible'}"
+            />
+            <Button
+                text="{i18n>Download}"
+                press=".onDownloadPDF"
+            />
+            <Button
+                text="{i18n>Close}"
+                press=".closePreviewPDFDialog"
+                type="Reject"
+            />
         </buttons>
     </Dialog>
 </core:FragmentDefinition>

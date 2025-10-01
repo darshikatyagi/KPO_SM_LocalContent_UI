@@ -7,17 +7,13 @@
     <table:Table
         id="purchasedGoodsWorksServiceTable"
         rows="{PurchasedGoodsWorksServiceModel>/}"
+        selectionMode="{= ${appModel>/purchaseGWSMode} === 'Edit' ? 'MultiToggle' : 'None'}"
     >
         <table:extension>
             <OverflowToolbar>
                 <ToolbarSpacer />
                 <Button
-                    enabled="true"
-                    text="{i18n>e-signature}"
-                    type="Emphasized"
-                />
-                <Button
-                    enabled="true"
+                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                     text="{i18n>Preview}"
                     press="onPreviewPurchasedGWS"
                     type="Emphasized"
@@ -30,16 +26,26 @@
                     text="{i18n>saveTableEntries}"
                     type="Success"
                     press="onSavePurchasedGWS"
+                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                 />
                 <Button
                     icon="sap-icon://add"
                     text="{i18n>addNewRow}"
                     press="onAddRowForPurchasedGWS"
+                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                 />
                 <Button
                     icon="sap-icon://delete"
                     text="{i18n>deleteRow}"
                     press="onDeleteRowForPurchasedGWS"
+                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                />
+                <Button
+                    id="PreviewPurchaseGWS"
+                    visible="{= ${appModel>/purchaseGWSMode} === 'Display'}"
+                    text="{i18n>PreviewSignedFile}"
+                    type="Emphasized"
+                    press="onPreviewSignedFile"
                 />
             </OverflowToolbar>
         </table:extension>
@@ -50,6 +56,7 @@
                 <table:template>
                     <Input
                         value="{PurchasedGoodsWorksServiceModel>purchaseCode}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column>
@@ -59,6 +66,7 @@
                 <table:template>
                     <Input
                         value="{PurchasedGoodsWorksServiceModel>purchaseMethod}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column>
@@ -68,6 +76,7 @@
                 <table:template>
                     <Input
                         value="{PurchasedGoodsWorksServiceModel>contractNumber}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column>
@@ -77,6 +86,7 @@
                 <table:template>
                     <Input
                         value="{PurchasedGoodsWorksServiceModel>contractSubject}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column>
@@ -90,6 +100,7 @@
             type:'sap.ui.model.type.Date', 
             formatOptions:{ style:'medium' }
         }"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column>
@@ -98,6 +109,7 @@
                 <Label text="{i18n>contractExpireDate}" />
                 <table:template>
                     <DatePicker
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{
             path:'PurchasedGoodsWorksServiceModel>contractExpiryDate', 
             type:'sap.ui.model.type.Date', 
@@ -111,6 +123,7 @@
                 <Label text="{i18n>totalContractValue}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{
                         path:'PurchasedGoodsWorksServiceModel>totalContractValue',
                         type: 'sap.ui.model.type.Float',
@@ -124,6 +137,7 @@
                 <Label text="{i18n>legalEntity}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>supplierEntityForm}"
                     />
                 </table:template>
@@ -133,6 +147,7 @@
                 <Label text="{i18n>country}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>countryOfResidency}"
                     />
                 </table:template>
@@ -142,6 +157,7 @@
                 <Label text="{i18n>supplierName}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>supplierName}"
                     />
                 </table:template>
@@ -151,6 +167,7 @@
                 <Label text="{i18n>bin}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>supplierBIN_IIN}"
                     />
                 </table:template>
@@ -160,6 +177,7 @@
                 <Label text="{i18n>address}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>supplierAddress}"
                     />
                 </table:template>
@@ -168,7 +186,10 @@
             <table:Column width="8rem">
                 <Label text="{i18n>gwsCode}" />
                 <table:template>
-                    <Input value="{PurchasedGoodsWorksServiceModel>gwsCode}" />
+                    <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        value="{PurchasedGoodsWorksServiceModel>gwsCode}"
+                    />
                 </table:template>
             </table:Column>
 
@@ -176,6 +197,7 @@
                 <Label text="{i18n>gwsDesc}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>gwsDescription}"
                     />
                 </table:template>
@@ -185,6 +207,7 @@
                 <Label text="{i18n>uom}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>unitMeasureCode}"
                     />
                 </table:template>
@@ -194,6 +217,7 @@
                 <Label text="{i18n>scope}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>procurementScopeVolume}"
                     />
                 </table:template>
@@ -203,6 +227,7 @@
                 <Label text="{i18n>actualAmount}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{
                         path:'PurchasedGoodsWorksServiceModel>actualProcurementAmount',
                         type: 'sap.ui.model.type.Float',
@@ -216,6 +241,7 @@
                 <Label text="{i18n>registrationNo}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>stateRegActNumber}"
                     />
                 </table:template>
@@ -225,6 +251,7 @@
                 <Label text="{i18n>lcGoodsManufbin}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>localManufacturerBIN_IIN}"
                     />
                 </table:template>
@@ -234,6 +261,7 @@
                 <Label text="{i18n>ctKzCertNum}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>ctKzCertificateNo}"
                     />
                 </table:template>
@@ -243,6 +271,7 @@
                 <Label text="{i18n>dateofCertIssue}" />
                 <table:template>
                     <DatePicker
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{ 
                 path:'PurchasedGoodsWorksServiceModel>ctKzCertificateDate', 
                 type:'sap.ui.model.type.Date', 
@@ -256,6 +285,7 @@
                 <Label text="{i18n>%ofLcInGoods}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{
                         path:'PurchasedGoodsWorksServiceModel>localContentGoods',
                         type: 'sap.ui.model.type.Float',
@@ -269,6 +299,7 @@
                 <Label text="{i18n>%ofLcInWs}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                         value="{
                         path:'PurchasedGoodsWorksServiceModel>localContentServices',
                         type: 'sap.ui.model.type.Float',

@@ -19,6 +19,9 @@ server:
           
           - path: /odata/v2/lc/
             url: http://localhost:4004
+          - path: /odata
+            destination: AR007_CM_eSign_Backend
+            # url: http://localhost:4004
             
     - name: fiori-tools-appreload
       afterMiddleware: compression

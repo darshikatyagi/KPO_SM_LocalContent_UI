@@ -7,31 +7,42 @@
     <table:Table
         id="idEmployeeInWKOTtable"
         rows="{KPOEmployeesWKOModel>/}"
+        selectionMode="{= ${appModel>/employeesInWkoMode} === 'Edit' ? 'MultiToggle' : 'None'}"
     >
         <table:extension>
             <OverflowToolbar>
                 <ToolbarSpacer />
                 <Button
-                    enabled="true"
+                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
                     text="{i18n>Preview}"
                     type="Emphasized"
                     press="onPreviewEmployeeInWKOT"
                 />
                 <Button
+                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
                     icon="sap-icon://save"
                     text="{i18n>saveTableEntries}"
                     type="Success"
                     press="onSaveEmployeeInWKOT"
                 />
                 <Button
+                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
                     icon="sap-icon://add"
                     text="{i18n>addNewRow}"
                     press="onAddEmployeeInWKOT"
                 />
                 <Button
+                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
                     icon="sap-icon://delete"
                     text="{i18n>deleteRow}"
                     press="onDeleteEmployeeInWKOT"
+                />
+                <Button
+                    id="PreviewEmployeesInWko"
+                    visible="{= ${appModel>/employeesInWkoMode} === 'Display'}"
+                    text="{i18n>PreviewSignedFile}"
+                    type="Emphasized"
+                    press="onPreviewSignedFile"
                 />
             </OverflowToolbar>
         </table:extension>
@@ -39,7 +50,10 @@
             <table:Column>
                 <Label text="{i18n>contractorName}" />
                 <table:template>
-                    <Input value="{KPOEmployeesWKOModel>contractorName}" />
+                    <Input
+                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                        value="{KPOEmployeesWKOModel>contractorName}"
+                    />
                 </table:template>
             </table:Column>
             <!-- <table:Column>
@@ -51,13 +65,17 @@
             <table:Column>
                 <Label text="{i18n>totalEmployee}" />
                 <table:template>
-                    <Input value="{KPOEmployeesWKOModel>totalEmployees}" />
+                    <Input
+                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                        value="{KPOEmployeesWKOModel>totalEmployees}"
+                    />
                 </table:template>
             </table:Column>
             <table:Column>
                 <Label text="{i18n>rokEmployeeInvolvedInWKO}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
                         value="{KPOEmployeesWKOModel>rokCitizenEmployeesWKO}"
                     />
                 </table:template>
@@ -65,7 +83,10 @@
             <table:Column>
                 <Label text="{i18n>foreignEmployeeInvolvedInWKO}" />
                 <table:template>
-                    <Input value="{KPOEmployeesWKOModel>foreignEmployeesWKO}" />
+                    <Input
+                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                        value="{KPOEmployeesWKOModel>foreignEmployeesWKO}"
+                    />
                 </table:template>
             </table:Column>
         </table:columns>

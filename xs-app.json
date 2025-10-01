@@ -9,6 +9,12 @@
       "authenticationType": "xsuaa"
     },
     {
+      "source": "^/odata/v2/EsignService/(.*)$",
+      "target": "/odata/v2/EsignService/$1",
+      "destination": "AR007_CM_eSign_Backend",
+      "authenticationType": "xsuaa"
+    },
+    {
       "source": "^/v2/resources/(.*)$",
       "target": "/v2/resources/$1",
       "authenticationType": "none",

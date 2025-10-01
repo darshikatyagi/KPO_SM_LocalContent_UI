@@ -4,6 +4,7 @@ sap.ui.define(
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
     "sap/m/MessageBox",
+    "sap/ui/core/ws/WebSocket",
     "sap/ui/export/Spreadsheet",
     "../model/PurchasedGWS",
     "../model/LCCalculation",
@@ -11,6 +12,7 @@ sap.ui.define(
     "../model/KPOEmployeesWKO",
     "../model/RoKCitizen",
     "../model/LocalContentHeader",
+    "../model/Attachments",
     "sap/ui/core/Fragment"
   ],
   function (
@@ -18,6 +20,7 @@ sap.ui.define(
     JSONModel,
     MessageToast,
     MessageBox,
+    WebSocket,
     Spreadsheet,
     PurchasedGWS,
     LCCalculation,
@@ -25,6 +28,7 @@ sap.ui.define(
     KPOEmployeesWKO,
     RoKCitizen,
     LocalContentHeader,
+    Attachments,
     Fragment
   ) {
     "use strict";
@@ -66,6 +70,8 @@ sap.ui.define(
           this.getView().setModel(ROKCitizenModel, "ROKCitizenModel");
           let LCCalculationModel = new JSONModel([new LCCalculation()]);
           this.getView().setModel(LCCalculationModel, "LCCalculationModel");
+          let AttachmentsModel = new JSONModel([new Attachments()]);
+          this.getView().setModel(AttachmentsModel, "AttachmentsModel");
         },
         fetchRecordsForAllReportBasedOnID: function (sObjectId) {
           var oModel = this.getOwnerComponent().getModel(); // ODataModel v2
@@ -76,6 +82,7 @@ sap.ui.define(
           let KPOEmployeesWKOModel = this.getView().getModel("KPOEmployeesWKOModel");
           let ROKCitizenModel = this.getView().getModel("ROKCitizenModel");
           let LCCalculationModel = this.getView().getModel("LCCalculationModel");
+          let AttachmentsModel = this.getView().getModel("AttachmentsModel");
 
           var sPath = "/LocalContentHeader_T('" + sObjectId + "')";
           oModel.read(sPath, {
@@ -85,7 +92,8 @@ sap.ui.define(
                 "lcCalculation",
                 "rokCitizen",
                 "contractorEmployees",
-                "kpoEmployeesWKO"
+                "kpoEmployeesWKO",
+                "attachments"
               ].join(","),
             },
             success: function (oData) {
@@ -103,6 +111,32 @@ sap.ui.define(
                 ? oData.contractorEmployees.results.map(oItem => new ContractorEmployees(oItem))
                 : [];
               ContractorEmployeesModel.setData(aContractorEmployees);
+
+              // Attachments
+              let aAttachments = (oData.attachments && oData.attachments.results)
+                ? oData.attachments.results.map(oItem => new Attachments(oItem))
+                : [];
+              AttachmentsModel.setData(aAttachments);
+
+              let oAppModel = this.getView().getModel("appModel");
+
+              const mFileToProperty = {
+                "Purchase_GWS.pdf": "/purchaseGWSMode",
+                "LC_Calculation.pdf": "/lcCalculationMode",
+                "Contractor_Employees.pdf": "/contractorEmployeesMode",
+                "ROK_CTZ_Employees.pdf": "/rokCtzEmployeesMode",
+                "Employees_In_WKO.pdf": "/employeesInWkoMode"
+              };
+
+              Object.entries(mFileToProperty).forEach(([sFileName, sProperty]) => {
+                let bExists = aAttachments.some(oItem => oItem.fileName === sFileName);
+                if (bExists) {
+                  oAppModel.setProperty(sProperty, "Display");
+                }
+                else {
+                  oAppModel.setProperty(sProperty, "Edit");
+                }
+              });
 
               // KPO Employees WKO
               let aKPOEmployees = (oData.kpoEmployeesWKO && oData.kpoEmployeesWKO.results)
@@ -955,12 +989,13 @@ sap.ui.define(
           });
         },
         onPreviewContractorEmployees: function () {
+          this.getView().setBusy(true);
+          this.getView().getModel("appModel").setProperty("/SignButtonMode", "Visible")
           let oHeaderModelData = this.getView().getModel("LocalContentHeaderModel").getData();
           let localContentId = oHeaderModelData.ID;
 
           let oModel = this.getOwnerComponent().getModel();
 
-          this.getView().setBusy(true);
 
           oModel.callFunction("/contractEmployeesAdobeForm", {
             method: "POST",
@@ -970,11 +1005,13 @@ sap.ui.define(
             success: function (oData) {
               this.getView().setBusy(false);
               const sBase64 = oData.contractEmployeesAdobeForm;
+              this.fileContent = sBase64;
               const sContent = `<iframe style="width:100%;height:100%;border:none;" 
                                     src="data:application/pdf;base64,${sBase64}">
                               </iframe>`;
 
               this.getView().getModel("appModel").setProperty("/iFrame", sContent);
+              this.getView().getModel("appModel").setProperty("/fileName", "Contractor_Employees.pdf");
 
               this._showPreviewDialog(sBase64);
 
@@ -986,12 +1023,13 @@ sap.ui.define(
           });
         },
         onPreviewRokctznEmployee: function () {
+          this.getView().setBusy(true);
+          this.getView().getModel("appModel").setProperty("/SignButtonMode", "Visible")
           let oHeaderModelData = this.getView().getModel("LocalContentHeaderModel").getData();
           let localContentId = oHeaderModelData.ID;
 
           let oModel = this.getOwnerComponent().getModel();
 
-          this.getView().setBusy(true);
 
           oModel.callFunction("/rokCitizenAdobeForm", {
             method: "POST",
@@ -1001,11 +1039,13 @@ sap.ui.define(
             success: function (oData) {
               this.getView().setBusy(false);
               const sBase64 = oData.rokCitizenAdobeForm;
+              this.fileContent = sBase64;
               const sContent = `<iframe style="width:100%;height:100%;border:none;" 
                                     src="data:application/pdf;base64,${sBase64}">
                               </iframe>`;
 
               this.getView().getModel("appModel").setProperty("/iFrame", sContent);
+              this.getView().getModel("appModel").setProperty("/fileName", "ROK_CTZ_Employees.pdf");
 
               this._showPreviewDialog(sBase64);
 
@@ -1017,12 +1057,13 @@ sap.ui.define(
           });
         },
         onPreviewEmployeeInWKOT: function () {
+          this.getView().setBusy(true);
+          this.getView().getModel("appModel").setProperty("/SignButtonMode", "Visible")
           let oHeaderModelData = this.getView().getModel("LocalContentHeaderModel").getData();
           let localContentId = oHeaderModelData.ID;
 
           let oModel = this.getOwnerComponent().getModel();
 
-          this.getView().setBusy(true);
 
           oModel.callFunction("/employeesInvolvedInWKOAdobeForm", {
             method: "POST",
@@ -1032,11 +1073,13 @@ sap.ui.define(
             success: function (oData) {
               this.getView().setBusy(false);
               const sBase64 = oData.employeesInvolvedInWKOAdobeForm;
+              this.fileContent = sBase64;
               const sContent = `<iframe style="width:100%;height:100%;border:none;" 
                                     src="data:application/pdf;base64,${sBase64}">
                               </iframe>`;
 
               this.getView().getModel("appModel").setProperty("/iFrame", sContent);
+              this.getView().getModel("appModel").setProperty("/fileName", "Employees_In_WKO.pdf");
 
               this._showPreviewDialog(sBase64);
 
@@ -1048,12 +1091,13 @@ sap.ui.define(
           });
         },
         onPreviewPurchasedGWS: function () {
+          this.getView().setBusy(true);
+          this.getView().getModel("appModel").setProperty("/SignButtonMode", "Visible")
           let oHeaderModelData = this.getView().getModel("LocalContentHeaderModel").getData();
           let localContentId = oHeaderModelData.ID;
 
           let oModel = this.getOwnerComponent().getModel();
 
-          this.getView().setBusy(true);
 
           oModel.callFunction("/purchaseGWSAdobeForm", {
             method: "POST",
@@ -1063,11 +1107,13 @@ sap.ui.define(
             success: function (oData) {
               this.getView().setBusy(false);
               const sBase64 = oData.purchaseGWSAdobeForm;
+              this.fileContent = sBase64;
               const sContent = `<iframe style="width:100%;height:100%;border:none;" 
                                     src="data:application/pdf;base64,${sBase64}">
                               </iframe>`;
 
               this.getView().getModel("appModel").setProperty("/iFrame", sContent);
+              this.getView().getModel("appModel").setProperty("/fileName", "Purchase_GWS.pdf");
 
               this._showPreviewDialog(sBase64);
 
@@ -1079,12 +1125,13 @@ sap.ui.define(
           });
         },
         onPreviewLCCalculation: function () {
+          this.getView().setBusy(true);
+          this.getView().getModel("appModel").setProperty("/SignButtonMode", "Visible")
           let oHeaderModelData = this.getView().getModel("LocalContentHeaderModel").getData();
           let localContentId = oHeaderModelData.ID;
 
           let oModel = this.getOwnerComponent().getModel();
 
-          this.getView().setBusy(true);
 
           oModel.callFunction("/lcCalculationAdobeForm", {
             method: "POST",
@@ -1094,11 +1141,13 @@ sap.ui.define(
             success: function (oData) {
               this.getView().setBusy(false);
               const sBase64 = oData.lcCalculationAdobeForm;
+              this.fileContent = sBase64;
               const sContent = `<iframe style="width:100%;height:100%;border:none;" 
                                     src="data:application/pdf;base64,${sBase64}">
                               </iframe>`;
 
               this.getView().getModel("appModel").setProperty("/iFrame", sContent);
+              this.getView().getModel("appModel").setProperty("/fileName", "LC_Calculation.pdf");
 
               this._showPreviewDialog(sBase64);
 
@@ -1146,10 +1195,360 @@ sap.ui.define(
           if (this._pdfBase64) {
             const link = document.createElement("a");
             link.href = "data:application/pdf;base64," + this._pdfBase64;
-            link.download = "ContractorEmployees.pdf";
+            link.download = this.getView().getModel("appModel").getProperty("/fileName");
             link.click();
           }
+        },
+        onSignPDF: function () {
+          let that = this;
+          this.connect().then(async function () {
+            let fileContent = that.fileContent;
+            that.requestNCASign(that, fileContent);
+          }).catch(function (err) {
+
+          });
+        },
+
+        connect: function () {
+          let SOCKET_URL = "wss://127.0.0.1:13579/";
+          let callback = null;
+
+          return new Promise(function (resolve, reject) {
+            let webSocket = new WebSocket(SOCKET_URL);
+
+            webSocket.attachOpen(function (oEvent) {
+              resolve(webSocket);
+            });
+
+            webSocket.attachError(function (err) {
+              MessageBox.error("Please Install or run NCA layer on your system")
+              reject(err);
+            });
+
+            webSocket.attachClose(function (event) {
+              if (event.wasClean) {
+              } else {
+              }
+            });
+          });
+        },
+        /**
+         * Request NCA Sign
+         * @param {*} controller 
+         * @param {*} fileContent 
+         * @returns 
+         */
+        requestNCASign: async function (controller, fileContent) {
+          let signatureType;
+
+          let dataToSign = fileContent;
+
+          let decode = true;
+
+          let encapsulate;
+
+          let digested;
+
+          let extKeyUsageOidString = "1.3.6.1.5.5.7.3.2";
+          let extKeyUsageOids;
+
+          let caCertsString;
+          let caCerts;
+
+          let iin;
+          let bin;
+          let serialNumber;
+
+          let signInfo = {
+            module: "kz.gov.pki.knca.basics",
+            method: "sign",
+            args: {
+              allowedStorages: ["PKCS12", "AKKaztokenStore", "AKKZIDCardStore"], //selectedStorages,
+              format: "cms",
+              data: dataToSign,
+              signingParams: { decode },
+              signerParams: {
+                extKeyUsageOids: [extKeyUsageOidString], //extKeyUsageOids,
+                /*"iin": iin,
+                              "bin": bin,
+                              "serialNumber": serialNumber,*/
+                chain: [], //caCerts
+              },
+              locale: "en",
+            },
+          };
+
+          return controller
+            .connect()
+            .then((webSocket) => {
+              webSocket.send(JSON.stringify(signInfo));
+
+              return new Promise((resolve, reject) => {
+                webSocket.attachMessage(function (oEvent) {
+                  let response = JSON.parse(oEvent.mParameters.data);
+                  if (response != null) {
+                    let responseStatus = response["status"];
+                    if (responseStatus === true) {
+                      let responseBody = response["body"];
+                      if (responseBody != null) {
+                        if (responseBody.hasOwnProperty("result")) {
+                          let result = responseBody.result;
+                          controller.cmsString = result;
+                          // MessageBox.success(controller.getResourceBundle().getText("msgSignedLocally"));
+                          controller.SubmitSignedFile();
+                          $("#signature").val(result);
+                          // controller.getSignData();
+                        }
+                      }
+                    } else if (responseStatus === false) {
+                      let responseCode = response["code"];
+                      alert(responseCode);
+                    }
+                  }
+                  resolve(response);
+                });
+              });
+            })
+            .catch(function (err) {
+            });
+        },
+        SubmitSignedFile: async function () {
+          this._oPDFDialog.close();
+          this.getView().setBusy(true);
+          try {
+            let sBase64 = this._getBase64FromCMS(this.cmsString);
+            let sFileName = this.getView().getModel("appModel").getProperty("/fileName");
+
+            let signedBase64 = await this._getEmbeddedPDF(sBase64, sFileName);
+
+            await this._createDocument(signedBase64);
+            await this._createAttachments();
+
+          } catch (oError) {
+            MessageBox.error("Error while submitting signed file");
+            console.error(oError);
+
+          } finally {
+            this.getView().setBusy(false);
+          }
+        },
+
+        _getBase64FromCMS: function (cmsString) {
+          let cmsData = cmsString;
+          cmsData = cmsData[0].replace(
+            /-----BEGIN CMS-----|-----END CMS-----|\s/g,
+            ""
+          );
+
+          const binaryString = atob(cmsData);
+          const bytes = new Uint8Array(binaryString.length);
+
+          for (let i = 0; i < binaryString.length; i++) {
+            bytes[i] = binaryString.charCodeAt(i);
+          }
+          // Convert Uint8Array to base64
+          const base64String = this.arrayBufferToBase64(bytes);
+          return base64String;
+        },
+
+        arrayBufferToBase64: function (buffer) {
+          let binary = "";
+          const bytes = new Uint8Array(buffer);
+          const len = bytes.byteLength;
+          for (let i = 0; i < len; i++) {
+            binary += String.fromCharCode(bytes[i]);
+          }
+          return window.btoa(binary);
+        },
+
+        _getEmbeddedPDF: function (sBase64, sFileExtension) {
+          let that = this;
+          let oModel = that.getOwnerComponent().getModel("EsignModel");
+
+          return new Promise(function (resolve, reject) {
+            oModel.callFunction("/getEmbeddedPDFWithSignee", {
+              refreshAfterChange: true,
+              method: "POST",
+              urlParameters: {
+                cmsString: sBase64,
+                FileName: sFileExtension
+              },
+              success: function (oData) {
+                resolve(oData.getEmbeddedPDFWithSignee);
+              },
+              error: function (oError) {
+                reject(oError);
+              }
+            });
+          });
+        },
+
+        _createDocument: function (sContent) {
+          let localContentHeaderModel = this.getView().getModel("LocalContentHeaderModel");
+          let localContentId = localContentHeaderModel.getProperty("/ID");
+          let fileName = this.getView().getModel("appModel").getProperty("/fileName");
+          let oDataModel = this.getOwnerComponent().getModel();
+
+          let oData = {
+            folderName: localContentId,
+            operation: "W",
+            fileName: fileName,
+            content: sContent
+          };
+
+          return new Promise(function (resolve, reject) {
+            oDataModel.create("/OpenTextDocumentSet", oData, {
+              success: function (oData) {
+                resolve(oData);
+              },
+              error: function (oError) {
+                MessageBox.error("Error while submitting document");
+                reject(oError);
+              }
+            });
+          });
+        },
+
+        _createAttachments: function () {
+          let oModel = this.getOwnerComponent().getModel();
+          let oAppModel = this.getView().getModel("appModel");
+          let localContentHeaderModel = this.getView().getModel("LocalContentHeaderModel");
+          let localContentId = localContentHeaderModel.getProperty("/ID");
+          let fileName = this.getView().getModel("appModel").getProperty("/fileName");
+
+          let oPayload = {
+            Parentkey_ID: localContentId,
+            fileName: fileName,
+            fileType: "PDF"
+          };
+
+          return new Promise(function (resolve, reject) {
+            oModel.create("/LocalContentAttachment_T", oPayload, {
+              success: function () {
+                const mFileToProperty = {
+                  "Purchase_GWS.pdf": "/purchaseGWSMode",
+                  "LC_Calculation.pdf": "/lcCalculationMode",
+                  "Contractor_Employees.pdf": "/contractorEmployeesMode",
+                  "ROK_CTZ_Employees.pdf": "/rokCtzEmployeesMode",
+                  "Employees_In_WKO.pdf": "/employeesInWkoMode"
+                };
+
+                if (mFileToProperty[fileName]) {
+                  oAppModel.setProperty(mFileToProperty[fileName], "Display");
+                }
+                MessageBox.success("File Signed Successfully");
+                resolve();
+              }.bind(this),
+              error: function (err) {
+                MessageBox.error("Error while saving attachments to db", err);
+                reject(err);
+              }
+            });
+          });
+        },
+
+        onPreviewSignedFile: async function (oEvent) {
+          let oView = this.getView();
+          oView.setBusy(true);
+          this.getView().getModel("appModel").setProperty("/SignButtonMode", "Invisible")
+          try {
+            let sButtonId = oEvent.getSource().getId().split("--").pop();
+
+            const mButtonToFile = {
+              "PreviewPurchaseGWS": "Purchase_GWS.pdf",
+              "PreviewLCCalculation": "LC_Calculation.pdf",
+              "PreviewContractorEmployees": "Contractor_Employees.pdf",
+              "PreviewRoKCtzEmployees": "ROK_CTZ_Employees.pdf",
+              "PreviewEmployeesInWko": "Employees_In_WKO.pdf"
+            };
+
+            let sFileName = mButtonToFile[sButtonId];
+
+            let oReadData = await this._readDocument(sFileName);
+            let signedBase64 = oReadData.content;
+
+            const sContent = `<iframe style="width:100%;height:100%;border:none;" 
+                              src="data:application/pdf;base64,${signedBase64}">
+                          </iframe>`;
+
+            oView.getModel("appModel").setProperty("/iFrame", sContent);
+            oView.getModel("appModel").setProperty("/fileName", oReadData.fileName);
+
+            this._showPreviewDialog(signedBase64);
+          } catch (oError) {
+            MessageBox.error("Error while loading preview");
+            console.error(oError);
+          } finally {
+            oView.setBusy(false);
+          }
+        },
+
+        _readDocument: function (sFileName) {
+          let localContentHeaderModel = this.getView().getModel("LocalContentHeaderModel");
+          let localContentId = localContentHeaderModel.getProperty("/ID");
+          let oDataModel = this.getOwnerComponent().getModel();
+
+          let oData = {
+            folderName: localContentId,
+            operation: "R",
+            fileName: sFileName,
+            content: ""
+          };
+
+          return new Promise(function (resolve, reject) {
+            oDataModel.create("/OpenTextDocumentSet", oData, {
+              success: function (oData) {
+                resolve(oData);
+              },
+              error: function (oError) {
+                MessageBox.error("Error while submitting document");
+                reject(oError);
+              }
+            });
+          });
+        },
+
+        onCancel: function () {
+          this.getOwnerComponent().getRouter().navTo("RouteHomePage")
+        },
+
+        onSubmitForApproval: async function () {
+          this.getView().setBusy(true);
+          let oHeaderModelData = this.getView().getModel("LocalContentHeaderModel").getData();
+          delete oHeaderModelData.status;
+          oHeaderModelData.status_ID = "2";
+          let localContentId = oHeaderModelData.ID;
+          let oModel = this.getOwnerComponent().getModel();
+          let sPath = `/LocalContentHeader_T(ID='${localContentId}')`;
+
+          try {
+            await new Promise((resolve, reject) => {
+              oModel.callFunction("/TriggerWorkflow", {
+                method: "POST",
+                urlParameters: {
+                  localContentID: localContentId
+                },
+                success: resolve,
+                error: reject
+              });
+            });
+
+             await new Promise((resolve, reject) => {
+              oModel.update(sPath, oHeaderModelData, {
+                success: resolve,
+                error: reject
+              });
+            });
+
+
+            this.getView().setBusy(false);
+            MessageBox.success("Report sent for approval");
+          } catch (oError) {
+            this.getView().setBusy(false);
+            MessageBox.error(oError.message || oError);
+          }
         }
+
 
       }
     );

@@ -7,31 +7,42 @@
     <table:Table
         id="idlccalculationtable"
         rows="{LCCalculationModel>/}"
+        selectionMode="{= ${appModel>/lcCalculationMode} === 'Edit' ? 'MultiToggle' : 'None'}"
     >
         <table:extension>
             <OverflowToolbar>
                 <ToolbarSpacer />
                 <Button
-                    enabled="true"
+                    visible="{= ${appModel>/lcCalculationMode} === 'Edit'}"
                     text="{i18n>Preview}"
                     type="Emphasized"
                     press="onPreviewLCCalculation"
                 />
                 <Button
+                    visible="{= ${appModel>/lcCalculationMode} === 'Edit'}"
                     icon="sap-icon://save"
                     text="{i18n>saveTableEntries}"
                     type="Success"
                     press="onSaveLCCalculation"
                 />
                 <Button
+                    visible="{= ${appModel>/lcCalculationMode} === 'Edit'}"
                     icon="sap-icon://add"
                     text="{i18n>addNewRow}"
                     press="onAddLCCalculation"
                 />
                 <Button
+                    visible="{= ${appModel>/lcCalculationMode} === 'Edit'}"
                     icon="sap-icon://delete"
                     text="{i18n>deleteRow}"
                     press="onDeleteLCCalculation"
+                />
+                <Button
+                    id="PreviewLCCalculation"
+                    visible="{= ${appModel>/lcCalculationMode} === 'Display'}"
+                    text="{i18n>PreviewSignedFile}"
+                    type="Emphasized"
+                    press="onPreviewSignedFile"
                 />
             </OverflowToolbar>
         </table:extension>
@@ -40,21 +51,30 @@
             <table:Column width="10rem">
                 <Label text="{i18n>companyName}" />
                 <table:template>
-                    <Input value="{LCCalculationModel>contractName}" />
+                    <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        value="{LCCalculationModel>contractName}"
+                    />
                 </table:template>
             </table:Column>
 
             <table:Column width="12rem">
                 <Label text="{i18n>nameofGoodandService}" />
                 <table:template>
-                    <Input value="{LCCalculationModel>goodsWorksServiceName}" />
+                    <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        value="{LCCalculationModel>goodsWorksServiceName}"
+                    />
                 </table:template>
             </table:Column>
 
             <table:Column width="6rem">
                 <Label text="{i18n>uom}" />
                 <table:template>
-                    <Input value="{LCCalculationModel>unit}" />
+                    <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        value="{LCCalculationModel>unit}"
+                    />
                 </table:template>
             </table:Column>
 
@@ -62,6 +82,7 @@
                 <Label text="{i18n>volumeofPurchase}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>purchaseVolumePhysical', type:'sap.ui.model.type.Float', formatOptions:{ minFractionDigits:3, maxFractionDigits:3 } }"
                     />
                 </table:template>
@@ -71,6 +92,7 @@
                 <Label text="{i18n>actualVolumeExVAT}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>actualPurchaseValue', type:'sap.ui.model.type.Float', formatOptions:{ minFractionDigits:3, maxFractionDigits:3 } }"
                     />
                 </table:template>
@@ -80,6 +102,7 @@
                 <Label text="{i18n>localContentMI}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>mi', type:'sap.ui.model.type.Float', formatOptions:{ minFractionDigits:3, maxFractionDigits:3 } }"
                     />
                 </table:template>
@@ -89,6 +112,7 @@
                 <Label text="{i18n>localContentRJ}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>rj', type:'sap.ui.model.type.Float', formatOptions:{ minFractionDigits:3, maxFractionDigits:3 } }"
                     />
                 </table:template>
@@ -98,6 +122,7 @@
                 <Label text="{i18n>localContentinGoodsPercentage}" />
                 <table:template>
                     <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>localContentValue', type:'sap.ui.model.type.Float', formatOptions:{ minFractionDigits:3, maxFractionDigits:3 } }"
                     />
                 </table:template>
@@ -106,21 +131,30 @@
             <table:Column width="12rem">
                 <Label text="{i18n>localGoodsManufacturer}" />
                 <table:template>
-                    <Input value="{LCCalculationModel>manufacturerName}" />
+                    <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        value="{LCCalculationModel>manufacturerName}"
+                    />
                 </table:template>
             </table:Column>
 
             <table:Column width="12rem">
                 <Label text="{i18n>localGoodsManufacturerBin}" />
                 <table:template>
-                    <Input value="{LCCalculationModel>manufacturerBIN_IIN}" />
+                    <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        value="{LCCalculationModel>manufacturerBIN_IIN}"
+                    />
                 </table:template>
             </table:Column>
 
             <table:Column width="12rem">
                 <Label text="{i18n>localGoodsCertNum}" />
                 <table:template>
-                    <Input value="{LCCalculationModel>stKzCertificateNo}" />
+                    <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        value="{LCCalculationModel>stKzCertificateNo}"
+                    />
                 </table:template>
             </table:Column>
 
@@ -128,6 +162,7 @@
                 <Label text="{i18n>localGoodsCertIssueDate}" />
                 <table:template>
                     <DatePicker
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>stKzCertificateDate', type:'sap.ui.model.type.Date', formatOptions:{ style:'medium' } }"
                     />
                 </table:template>
@@ -136,14 +171,20 @@
             <table:Column width="10rem">
                 <Label text="{i18n>GWSCodeSCP}" />
                 <table:template>
-                    <Input value="{LCCalculationModel>gwsCodeSkp}" />
+                    <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        value="{LCCalculationModel>gwsCodeSkp}"
+                    />
                 </table:template>
             </table:Column>
 
             <table:Column width="12rem">
                 <Label text="{i18n>regionofManufacturer}" />
                 <table:template>
-                    <Input value="{LCCalculationModel>manufacturerRegion}" />
+                    <Input
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        value="{LCCalculationModel>manufacturerRegion}"
+                    />
                 </table:template>
             </table:Column>
         </table:columns>

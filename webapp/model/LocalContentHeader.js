@@ -19,15 +19,9 @@ sap.ui.define(["./BaseObject"], function (BaseObject) {
       this.contractDescription = data.contractDescription || "";
       this.supplierName = data.supplierName || "";
       this.reportingPeriod = data.reportingPeriod || "";
-      this.status = this.statusMap(data.status_ID) || "";
+      this.status = data.statusDesc || "";
+      this.status_ID = data.status_ID || "";
     },
-    statusMap: function (statusId) {
-      if (statusId == "1") {
-        return "Requested";
-      }
-      if (statusId == "2") {
-        return "Under Review";
-      }
-    },
+   
   });
 });
