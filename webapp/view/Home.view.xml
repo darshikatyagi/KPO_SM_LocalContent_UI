@@ -70,7 +70,6 @@
                             press=".onCreateButtonPress"
                             text="Manual Trigger"
                             tooltip="{i18n>showdetails}"
-                            visible="{= ${appModel>/Mode} === 'Edit' }"
                         />
                         <m:Button
                             press=".onEditButtonPress"

@@ -14,6 +14,12 @@
                 <ToolbarSpacer />
                 <Button
                     visible="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                    text="{i18n>ManualSign}"
+                    press="onManualSignPurchasedGWS"
+                    type="Emphasized"
+                />
+                <Button
+                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
                     text="{i18n>Preview}"
                     press="onPreviewPurchasedGWS"
                     type="Emphasized"
@@ -84,10 +90,23 @@
             <table:Column width="8rem">
                 <Label text="{i18n>contractSubject}" />
                 <table:template>
-                    <Input
-                        value="{PurchasedGoodsWorksServiceModel>contractSubject}"
+                    <ComboBox
+                        selectedKey="{PurchasedGoodsWorksServiceModel>contractSubject}"
                         editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
-                    />
+                    >
+                        <core:Item
+                            key="0"
+                            text="Goods"
+                        />
+                        <core:Item
+                            key="1"
+                            text="Works"
+                        />
+                        <core:Item
+                            key="2"
+                            text="Services"
+                        />
+                    </ComboBox>
                 </table:template>
             </table:Column>
 
@@ -306,6 +325,12 @@
                         formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}
                     }"
                     />
+                </table:template>
+            </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>comment}" />
+                <table:template>
+                    <Input value="{PurchasedGoodsWorksServiceModel>comment}" />
                 </table:template>
             </table:Column>
         </table:columns>

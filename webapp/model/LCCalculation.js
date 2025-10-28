@@ -21,18 +21,19 @@ sap.ui.define([
             this.contractName = data.contractName || "";
             this.goodsWorksServiceName = data.goodsWorksServiceName || "";
             this.unit = data.unit || "";
-            this.purchaseVolumePhysical = data.purchaseVolumePhysical ?? 0.0; // Decimal(15,3)
-            this.actualPurchaseValue = data.actualPurchaseValue ?? 0.0;       // Decimal(15,3)
-            this.mi = data.mi ?? 0.0;                                         // Decimal(15,3)
-            this.rj = data.rj ?? 0.0;                                         // Decimal(15,3)
-            this.localContentValue = data.localContentValue ?? 0.0;           // Decimal(15,3)
-            this.localContentServicePerc = data.localContentServicePerc ?? 0.0; // Decimal(5,2)
+            this.purchaseVolumePhysical = data.purchaseVolumePhysical ?? null; // Decimal(15,3)
+            this.actualPurchaseValue = data.actualPurchaseValue ?? null;       // Decimal(15,3)
+            this.mi = data.mi ?? null;                                         // Decimal(15,3)
+            this.rj = data.rj ?? null;                                         // Decimal(15,3)
+            this.localContentValue = data.localContentValue ?? null;           // Decimal(15,3)
+            this.localContentServicePerc = data.localContentServicePerc ?? null; // Decimal(5,2)
             this.manufacturerName = data.manufacturerName || "";
             this.manufacturerBIN_IIN = data.manufacturerBIN_IIN || "";
             this.stKzCertificateNo = data.stKzCertificateNo || "";
             this.stKzCertificateDate = data.stKzCertificateDate || null;      // Edm.DateTime (Date)
             this.gwsCodeSkp = data.gwsCodeSkp || "";
             this.manufacturerRegion = data.manufacturerRegion || "";
+            this.comment = data.comment || ""
         }
     });
 });

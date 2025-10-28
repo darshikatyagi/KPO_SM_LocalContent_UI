@@ -18,8 +18,11 @@ sap.ui.define([
             this.modifiedBy = data.modifiedBy || "";
 
             // Business fields (note: strings per metadata)
+            this.contractorName = data.contractorName || "";       // Edm.String
             this.totalEmployees = data.totalEmployees || "";       // Edm.String
             this.rokCitizenEmployees = data.rokCitizenEmployees || ""; // Edm.String
+            this.foreignEmployees = data.foreignEmployees || ""; // Edm.String
+            this.comment = data.comment || ""
         }
     });
 });

@@ -19,9 +19,10 @@ sap.ui.define([
 
             // Business fields
             this.contractorName = data.contractorName || "";
-            this.totalEmployees = data.totalEmployees ?? 0;                 // Edm.Int32
-            this.rokCitizenEmployeesWKO = data.rokCitizenEmployeesWKO ?? 0; // Edm.Int32
-            this.foreignEmployeesWKO = data.foreignEmployeesWKO ?? 0;       // Edm.Int32
+            this.totalEmployees = data.totalEmployees ?? null;                 // Edm.Int32
+            this.rokCitizenEmployeesWKO = data.rokCitizenEmployeesWKO ?? null; // Edm.Int32
+            this.foreignEmployeesWKO = data.foreignEmployeesWKO ?? null;       // Edm.Int32
+            this.comment = data.comment || ""
         }
     });
 });

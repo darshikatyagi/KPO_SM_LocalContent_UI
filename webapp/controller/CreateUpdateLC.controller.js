@@ -484,13 +484,98 @@ sap.ui.define(
 
 
         onSavePurchasedGWS: function () {
-          let oView = this.getView();
+          const oView = this.getView();
           let oODataModel = this.getOwnerComponent().getModel();
+          const oTable = oView.byId("purchasedGoodsWorksServiceTable");
           let oParentModel = oView.getModel("LocalContentHeaderModel");
-          let oChildModel = oView.getModel("PurchasedGoodsWorksServiceModel");
-
           let oParentData = oParentModel.getData();
-          let aChildRecords = oChildModel.getData() || [];
+          const oChildModel = oView.getModel("PurchasedGoodsWorksServiceModel");
+          const aChildRecords = oChildModel.getData() || [];
+          const oBinding = oTable.getBinding("rows");
+          if (!oBinding) return;
+
+          const aContexts = oBinding.getContexts();
+          const aRows = oTable.getRows();
+          let bHasError = false;
+
+          // Helper function to check if a value is empty
+          const isEmpty = (val) =>
+            val === null ||
+            val === undefined ||
+            val === "" ||
+            val === 0.000 ||
+            val === 0 ||
+            val === 0.00;
+
+          // Loop through each visible row
+          aContexts.forEach((oContext, rowIndex) => {
+            const oData = oContext.getObject();
+            const oRow = aRows[rowIndex];
+            if (!oRow) return;
+
+            const aCells = oRow.getCells();
+
+            // Reset all value states first
+            aCells.forEach((cell) => {
+              if (cell.setValueState) cell.setValueState("None");
+            });
+
+            // --- Mandatory fields ---
+            const aMandatoryFields = [
+              "contractNumber",           // Contract No
+              "purchaseMethod",            // Purchase Method
+              "contractSubject",           // Contract Subject
+              "contractAwardDate",         // Contract Award Date
+              "contractExpiryDate",        // Contract Expiry Date
+              "totalContractValue",        // Total Contract Value
+              "countryOfResidency",        // Country of Residency
+              "supplierName",              // Supplier Name
+              "gwsDescription",            // GWS Description
+              "actualProcurementAmount"    // Actual Procurement Amount
+            ];
+
+            aMandatoryFields.forEach((sField) => {
+              if (isEmpty(oData[sField])) {
+                const oCell = aCells.find(
+                  (c) =>
+                    (c.getBindingInfo("value")?.parts?.[0]?.path === sField) ||
+                    (c.getBindingInfo("selectedKey")?.parts?.[0]?.path === sField)
+                );
+                if (oCell && oCell.setValueState) {
+                  oCell.setValueState("Error");
+                  oCell.setValueStateText("This field is mandatory");
+                  bHasError = true;
+                }
+              }
+            });
+
+            // --- Conditional fields when Contract Subject = '0' (Goods) ---
+            if (oData.contractSubject === "0") {
+              const oUnitMeasureCell = aCells.find(
+                (c) => c.getBindingInfo("value")?.parts?.[0]?.path === "unitMeasureCode"
+              );
+              const oScopeCell = aCells.find(
+                (c) => c.getBindingInfo("value")?.parts?.[0]?.path === "procurementScopeVolume"
+              );
+
+              if (isEmpty(oData.unitMeasureCode) && oUnitMeasureCell) {
+                oUnitMeasureCell.setValueState("Error");
+                oUnitMeasureCell.setValueStateText("Mandatory for Goods");
+                bHasError = true;
+              }
+
+              if (isEmpty(oData.procurementScopeVolume) && oScopeCell) {
+                oScopeCell.setValueState("Error");
+                oScopeCell.setValueStateText("Mandatory for Goods");
+                bHasError = true;
+              }
+            }
+          });
+
+          if (bHasError) {
+            sap.m.MessageToast.show("Please correct highlighted fields before saving.");
+            return;
+          }
 
           if (!oParentData || !oParentData.ID) {
             MessageToast.show("Parent LocalContentHeader must be created first.");
@@ -614,13 +699,70 @@ sap.ui.define(
           });
         },
         onSaveContractorReportT: function () {
-          let oView = this.getView();
+          const oView = this.getView();
           let oODataModel = this.getOwnerComponent().getModel();
+          const oTable = oView.byId("idcontractortable");
           let oParentModel = oView.getModel("LocalContentHeaderModel");
-          let oChildModel = oView.getModel("ContractorEmployeesModel");
-
           let oParentData = oParentModel.getData();
-          let aChildRecords = oChildModel.getData() || [];
+          const oChildModel = oView.getModel("ContractorEmployeesModel");
+
+          const aChildRecords = oChildModel.getData() || [];
+          let bHasError = false;
+
+          const aRows = oTable.getRows();
+
+          aRows.forEach((oRow) => {
+            const oContext = oRow.getBindingContext("ContractorEmployeesModel");
+            if (!oContext) return;
+
+            const oData = oContext.getObject();
+            const aCells = oRow.getCells();
+
+            // --- contractorName ---
+            const oContractorNameInput = aCells[0];
+            if (!oData.contractorName) {
+              oContractorNameInput.setValueState("Error");
+              oContractorNameInput.setValueStateText("Contractor Name is required");
+              bHasError = true;
+            } else {
+              oContractorNameInput.setValueState("None");
+            }
+
+            // --- totalEmployees ---
+            const oTotalEmpInput = aCells[1]; // assuming totalEmployees is 2nd column
+            if (!oData.totalEmployees && oData.totalEmployees !== 0) {
+              oTotalEmpInput.setValueState("Error");
+              oTotalEmpInput.setValueStateText("Total number of employees is required");
+              bHasError = true;
+            } else {
+              oTotalEmpInput.setValueState("None");
+            }
+
+            // --- rokCitizenEmployees ---
+            const oRokEmpInput = aCells[2]; // assuming rokCitizenEmployees is 3rd column
+            if (!oData.rokCitizenEmployees && oData.rokCitizenEmployees !== 0) {
+              oRokEmpInput.setValueState("Error");
+              oRokEmpInput.setValueStateText("Number of RoK citizen employees is required");
+              bHasError = true;
+            } else {
+              oRokEmpInput.setValueState("None");
+            }
+
+            // --- foreignEmployees ---
+            const oForeignEmpInput = aCells[3]; // assuming foreignEmployees is 4th column
+            if (!oData.foreignEmployees && oData.foreignEmployees !== 0) {
+              oForeignEmpInput.setValueState("Error");
+              oForeignEmpInput.setValueStateText("Number of foreign employees is required");
+              bHasError = true;
+            } else {
+              oForeignEmpInput.setValueState("None");
+            }
+          });
+
+          if (bHasError) {
+            sap.m.MessageToast.show("Please fill all mandatory fields in Contractor Employees table.");
+            return;
+          }
 
           if (!oParentData || !oParentData.ID) {
             MessageToast.show("Parent LocalContentHeader must be created first.");
@@ -681,13 +823,80 @@ sap.ui.define(
           });
         },
         onSaveRokctnemployee: function () {
-          let oView = this.getView();
+          const oView = this.getView();
           let oODataModel = this.getOwnerComponent().getModel();
+          const oTable = oView.byId("idRokctznemployeetable");
           let oParentModel = oView.getModel("LocalContentHeaderModel");
-          let oChildModel = oView.getModel("ROKCitizenModel");
-
           let oParentData = oParentModel.getData();
-          let aChildRecords = oChildModel.getData() || [];
+          const oChildModel = oView.getModel("ROKCitizenModel");
+
+          const aChildRecords = oChildModel.getData() || [];
+          let bHasError = false;
+
+          const aRows = oTable.getRows();
+
+          aRows.forEach((oRow) => {
+            const oContext = oRow.getBindingContext("ROKCitizenModel");
+            if (!oContext) return;
+
+            const oData = oContext.getObject();
+            const aCells = oRow.getCells();
+
+            // --- companyName ---
+            const oCompanyNameInput = aCells[0]; // assuming companyName is 1st column
+            if (!oData.companyName) {
+              oCompanyNameInput.setValueState("Error");
+              oCompanyNameInput.setValueStateText("Company Name is required");
+              bHasError = true;
+            } else {
+              oCompanyNameInput.setValueState("None");
+            }
+
+            // --- reportingPeriod ---
+            const oReportingPeriodInput = aCells[1]; // assuming reportingPeriod is 2nd column
+            if (!oData.reportingPeriod) {
+              oReportingPeriodInput.setValueState("Error");
+              oReportingPeriodInput.setValueStateText("Reporting Period is required");
+              bHasError = true;
+            } else {
+              oReportingPeriodInput.setValueState("None");
+            }
+
+            // --- totalPayrollPercent ---
+            const oTotalPayrollInput = aCells[2]; // assuming totalPayrollPercent is 3rd column
+            if (
+              oData.totalPayrollPercent === undefined ||
+              oData.totalPayrollPercent === null ||
+              oData.totalPayrollPercent === ""
+            ) {
+              oTotalPayrollInput.setValueState("Error");
+              oTotalPayrollInput.setValueStateText("Total payroll (%) is required");
+              bHasError = true;
+            } else {
+              oTotalPayrollInput.setValueState("None");
+            }
+
+            // --- kazakhCitizenPayrollPercent ---
+            const oKazakhPayrollInput = aCells[3]; // assuming kazakhCitizenPayrollPercent is 4th column
+            if (
+              oData.kazakhCitizenPayrollPercent === undefined ||
+              oData.kazakhCitizenPayrollPercent === null ||
+              oData.kazakhCitizenPayrollPercent === ""
+            ) {
+              oKazakhPayrollInput.setValueState("Error");
+              oKazakhPayrollInput.setValueStateText(
+                "Kazakh citizen payroll share (%) is required"
+              );
+              bHasError = true;
+            } else {
+              oKazakhPayrollInput.setValueState("None");
+            }
+          });
+
+          if (bHasError) {
+            sap.m.MessageToast.show("Please fill all mandatory fields in ROK Citizen Employees table.");
+            return;
+          }
 
           if (!oParentData || !oParentData.ID) {
             MessageToast.show("Parent LocalContentHeader must be created first.");
@@ -716,12 +925,38 @@ sap.ui.define(
             throw new Error(`Invalid value in field: ${fieldName}`);
           }
 
+          function toIsoDateString(val, fieldName) {
+            if (!val && val !== 0) return null;
+
+            function parseDateUTC(d) {
+              return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            }
+
+            if (val instanceof Date) {
+              if (isNaN(val.getTime())) throw new Error(`Invalid date in field: ${fieldName}`);
+              return parseDateUTC(val).toISOString();
+            }
+            if (typeof val === "string") {
+              const parsed = new Date(val);
+              if (!isNaN(parsed.getTime())) return parseDateUTC(parsed).toISOString();
+              throw new Error(`Invalid date string in field: ${fieldName}`);
+            }
+            if (typeof val === "number") {
+              const d = new Date(val);
+              if (!isNaN(d.getTime())) return parseDateUTC(d).toISOString();
+              throw new Error(`Invalid numeric date in field: ${fieldName}`);
+            }
+            throw new Error(`Unsupported date type in field: ${fieldName}`);
+          }
+
           function normalizeRecord(oChild) {
             const oNormalized = Object.assign({}, oChild);
 
             // Normalize only the 2 decimal fields
             oNormalized.totalPayrollPercent = toDecimalString(oChild.totalPayrollPercent, 2, "totalPayrollPercent");
             oNormalized.kazakhCitizenPayrollPercent = toDecimalString(oChild.kazakhCitizenPayrollPercent, 2, "kazakhCitizenPayrollPercent");
+
+            oNormalized.reportingPeriod = toIsoDateString(oChild.reportingPeriod, "reportingPeriod");
 
             // Always set parent key
             oNormalized.parentKey_ID = oChild.parentKey_ID || oParentData.ID;
@@ -779,13 +1014,79 @@ sap.ui.define(
           });
         },
         onSaveEmployeeInWKOT: function () {
-          let oView = this.getView();
+          const oView = this.getView();
           let oODataModel = this.getOwnerComponent().getModel();
+          const oTable = oView.byId("idEmployeeInWKOTtable");
           let oParentModel = oView.getModel("LocalContentHeaderModel");
-          let oChildModel = oView.getModel("KPOEmployeesWKOModel");
-
           let oParentData = oParentModel.getData();
-          let aChildRecords = oChildModel.getData() || [];
+          const oChildModel = oView.getModel("KPOEmployeesWKOModel");
+
+          const aChildRecords = oChildModel.getData() || [];
+          let bHasError = false;
+
+          const aRows = oTable.getRows();
+
+          aRows.forEach((oRow) => {
+            const oContext = oRow.getBindingContext("KPOEmployeesWKOModel");
+            if (!oContext) return;
+
+            const oData = oContext.getObject();
+            const aCells = oRow.getCells();
+
+            const oContractorNameInput = aCells[0];
+            if (!oData.contractorName) {
+              oContractorNameInput.setValueState("Error");
+              oContractorNameInput.setValueStateText("Contractor Name is required");
+              bHasError = true;
+            } else {
+              oContractorNameInput.setValueState("None");
+            }
+            const oTotalEmpInput = aCells[1];
+            if (
+              oData.totalEmployees === undefined ||
+              oData.totalEmployees === null ||
+              oData.totalEmployees === ""
+            ) {
+              oTotalEmpInput.setValueState("Error");
+              oTotalEmpInput.setValueStateText("Total Employees is required");
+              bHasError = true;
+            } else {
+              oTotalEmpInput.setValueState("None");
+            }
+
+            // --- rokCitizenEmployeesWKO ---
+            const oRokEmpInput = aCells[2];
+            if (
+              oData.rokCitizenEmployeesWKO === undefined ||
+              oData.rokCitizenEmployeesWKO === null ||
+              oData.rokCitizenEmployeesWKO === ""
+            ) {
+              oRokEmpInput.setValueState("Error");
+              oRokEmpInput.setValueStateText("RoK Citizen Employees is required");
+              bHasError = true;
+            } else {
+              oRokEmpInput.setValueState("None");
+            }
+
+            // --- foreignEmployeesWKO ---
+            const oForeignEmpInput = aCells[3];
+            if (
+              oData.foreignEmployeesWKO === undefined ||
+              oData.foreignEmployeesWKO === null ||
+              oData.foreignEmployeesWKO === ""
+            ) {
+              oForeignEmpInput.setValueState("Error");
+              oForeignEmpInput.setValueStateText("Foreign Employees is required");
+              bHasError = true;
+            } else {
+              oForeignEmpInput.setValueState("None");
+            }
+          });
+
+          if (bHasError) {
+            sap.m.MessageToast.show("Please fill all mandatory fields in Employees in WKO table.");
+            return;
+          }
 
           if (!oParentData || !oParentData.ID) {
             MessageToast.show("Parent LocalContentHeader must be created first.");
@@ -800,6 +1101,7 @@ sap.ui.define(
               ID: oChild.ID || null,
               parentKey_ID: oChild.parentKey_ID || oParentData.ID,
               contractorName: oChild.contractorName || "",
+              comment: oChild.comment || "",
               totalEmployees: parseInt(oChild.totalEmployees, 10) || 0,
               rokCitizenEmployeesWKO: parseInt(oChild.rokCitizenEmployeesWKO, 10) || 0,
               foreignEmployeesWKO: parseInt(oChild.foreignEmployeesWKO, 10) || 0,
@@ -860,13 +1162,60 @@ sap.ui.define(
           });
         },
         onSaveLCCalculation: function () {
-          let oView = this.getView();
+          const oView = this.getView();
           let oODataModel = this.getOwnerComponent().getModel();
           let oParentModel = oView.getModel("LocalContentHeaderModel");
-          let oChildModel = oView.getModel("LCCalculationModel");
-
           let oParentData = oParentModel.getData();
-          let aChildRecords = oChildModel.getData() || [];
+          const oChildModel = oView.getModel("LCCalculationModel");
+          const aChildRecords = oChildModel.getData() || [];
+          const oTable = oView.byId("idlccalculationtable");
+          let bHasError = false;
+
+          // Get all rows currently rendered in the table
+          const aRows = oTable.getRows();
+
+          // Loop through each row and validate mandatory fields
+          aRows.forEach((oRow, iIndex) => {
+            const oContext = oRow.getBindingContext("LCCalculationModel");
+            if (!oContext) return;
+
+            const oData = oContext.getObject();
+
+            // --- Validate contractName ---
+            const oContractInput = oRow.getCells()[0];
+            if (!oData.contractName) {
+              oContractInput.setValueState("Error");
+              oContractInput.setValueStateText("Contract Name is required");
+              bHasError = true;
+            } else {
+              oContractInput.setValueState("None");
+            }
+
+            // --- Validate goodsWorksServiceName ---
+            const oGWSInput = oRow.getCells()[1];
+            if (!oData.goodsWorksServiceName) {
+              oGWSInput.setValueState("Error");
+              oGWSInput.setValueStateText("Goods/Works/Service Name is required");
+              bHasError = true;
+            } else {
+              oGWSInput.setValueState("None");
+            }
+
+            // --- Validate localContentValue ---
+            const oLCValueInput = oRow.getCells()[7];
+            if (!oData.localContentValue && oData.localContentValue !== 0.000) {
+              oLCValueInput.setValueState("Error");
+              oLCValueInput.setValueStateText("Local Content Value is required");
+              bHasError = true;
+            } else {
+              oLCValueInput.setValueState("None");
+            }
+          });
+
+          if (bHasError) {
+            sap.m.MessageToast.show("Please fill all mandatory fields in LC Calculation table.");
+            return;
+          }
 
           if (!oParentData || !oParentData.ID) {
             MessageToast.show("Parent LocalContentHeader must be created first.");
@@ -988,6 +1337,8 @@ sap.ui.define(
             },
           });
         },
+
+
         onPreviewContractorEmployees: function () {
           this.getView().setBusy(true);
           this.getView().getModel("appModel").setProperty("/SignButtonMode", "Visible")
@@ -1402,7 +1753,6 @@ sap.ui.define(
                 resolve(oData);
               },
               error: function (oError) {
-                MessageBox.error("Error while submitting document");
                 reject(oError);
               }
             });
@@ -1501,7 +1851,6 @@ sap.ui.define(
                 resolve(oData);
               },
               error: function (oError) {
-                MessageBox.error("Error while submitting document");
                 reject(oError);
               }
             });
@@ -1533,7 +1882,7 @@ sap.ui.define(
               });
             });
 
-             await new Promise((resolve, reject) => {
+            await new Promise((resolve, reject) => {
               oModel.update(sPath, oHeaderModelData, {
                 success: resolve,
                 error: reject
@@ -1547,7 +1896,98 @@ sap.ui.define(
             this.getView().setBusy(false);
             MessageBox.error(oError.message || oError);
           }
-        }
+        },
+        onManualSignPurchasedGWS: function () {
+          this.getView().getModel("appModel").setProperty("/fileName", "Purchase_GWS.pdf");
+          this._openManualSignDialog()
+        },
+        onManualSignLCCalculation: function () {
+          this.getView().getModel("appModel").setProperty("/fileName", "LC_Calculation.pdf");
+          this._openManualSignDialog()
+        },
+        onManualSignContractorEmployees: function () {
+          this.getView().getModel("appModel").setProperty("/fileName", "Contractor_Employees.pdf");
+          this._openManualSignDialog()
+        },
+        onManualSignRokCtzEmployees: function () {
+          this.getView().getModel("appModel").setProperty("/fileName", "ROK_CTZ_Employees.pdf");
+          this._openManualSignDialog()
+        },
+        onManualSignEmployeesInWko: function () {
+          this.getView().getModel("appModel").setProperty("/fileName", "Employees_In_WKO.pdf");
+          this._openManualSignDialog()
+        },
+        _openManualSignDialog: function () {
+          if (!this.oManualSignDialog) {
+            Fragment.load({
+              id: this.getView().getId(),
+              name: "com.kpo.supplierreport.fragments.ManualSignDialog",
+              controller: this
+            }).then((oDialog) => {
+              this.oManualSignDialog = oDialog;
+              this.getView().addDependent(this.oManualSignDialog);
+              this._resetManualSignDialog();
+              oDialog.open();
+            });
+          } else {
+            this._resetManualSignDialog();
+            this.oManualSignDialog.open();
+          }
+        },
+        _resetManualSignDialog: function () {
+          this._oManualSelectedFile = null;
+
+          const oFileUploader = Fragment.byId(this.getView().getId(), "fileUploader");
+          if (oFileUploader) {
+            oFileUploader.clear();
+            oFileUploader.setValue("");
+          }
+        },
+
+        onManualFileChange: function (oEvent) {
+          const oFile = oEvent.getParameter("files")[0];
+          if (oFile) {
+            this._oManualSelectedFile = oFile;
+            sap.m.MessageToast.show("File selected: " + oFile.name);
+          }
+        },
+
+        onSubmitManualSignDialog: async function () {
+          if (!this._oManualSelectedFile) {
+            MessageToast.show("Please upload a file before submitting.");
+            return;
+          }
+
+          this.oManualSignDialog.setBusy(true);
+
+          try {
+            const signedBase64 = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = (e) => resolve(e.target.result.split(",")[1]);
+              reader.onerror = (err) => reject(err);
+              reader.readAsDataURL(this._oManualSelectedFile);
+            });
+
+            await this._createDocument(signedBase64);
+            await this._createAttachments();
+
+            MessageToast.show("File submitted successfully!");
+            this.oManualSignDialog.close();
+
+          } catch (oError) {
+            MessageBox.error("Error while submitting signed file");
+            console.error(oError);
+
+          } finally {
+            this.oManualSignDialog.setBusy(false); // stop busy indicator
+          }
+        },
+
+        onCancelManualSignDialog: function () {
+          this.oManualSignDialog.close();
+        },
+
+
 
 
       }

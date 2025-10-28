@@ -14,6 +14,12 @@
                 <ToolbarSpacer />
                 <Button
                     visible="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                    text="{i18n>ManualSign}"
+                    press="onManualSignEmployeesInWko"
+                    type="Emphasized"
+                />
+                <Button
+                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
                     text="{i18n>Preview}"
                     type="Emphasized"
                     press="onPreviewEmployeeInWKOT"
@@ -87,6 +93,12 @@
                         editable="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
                         value="{KPOEmployeesWKOModel>foreignEmployeesWKO}"
                     />
+                </table:template>
+            </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>comment}" />
+                <table:template>
+                    <Input value="{KPOEmployeesWKOModel>comment}" />
                 </table:template>
             </table:Column>
         </table:columns>

@@ -14,6 +14,12 @@
                 <ToolbarSpacer />
                 <Button
                     visible="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                    text="{i18n>ManualSign}"
+                    press="onManualSignContractorEmployees"
+                    type="Emphasized"
+                />
+                <Button
+                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
                     text="{i18n>Preview}"
                     type="Emphasized"
                     press="onPreviewContractorEmployees"
@@ -49,6 +55,15 @@
 
         <table:columns>
             <table:Column>
+                <Label text="{i18n>contractorName}" />
+                <table:template>
+                    <Input
+                        value="{ContractorEmployeesModel>contractorName}"
+                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                    />
+                </table:template>
+            </table:Column>
+            <table:Column>
                 <Label text="{i18n>totalEmployee}" />
                 <table:template>
                     <Input
@@ -64,6 +79,21 @@
                         value="{ContractorEmployeesModel>rokCitizenEmployees}"
                         editable="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
                     />
+                </table:template>
+            </table:Column>
+            <table:Column>
+                <Label text="{i18n>foreignEmployees}" />
+                <table:template>
+                    <Input
+                        value="{ContractorEmployeesModel>foreignEmployees}"
+                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                    />
+                </table:template>
+            </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>comment}" />
+                <table:template>
+                    <Input value="{ContractorEmployeesModel>comment}" />
                 </table:template>
             </table:Column>
         </table:columns>

@@ -14,6 +14,12 @@
                 <ToolbarSpacer />
                 <Button
                     visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                    text="{i18n>ManualSign}"
+                    press="onManualSignRokCtzEmployees"
+                    type="Emphasized"
+                />
+                <Button
+                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
                     text="{i18n>Preview}  "
                     type="Emphasized"
                     press="onPreviewRokctznEmployee"
@@ -47,18 +53,24 @@
             </OverflowToolbar>
         </table:extension>
         <table:columns>
-            <!-- <table:Column>
-                                            <Label text="{i18n>companyName}" />
-                                            <table:template>
-                                                <Input value="{ROKCitizenModel>companyName}" />
-                                            </table:template>
-                                        </table:Column>
-                                        <table:Column>
-                                            <Label text="{i18n>reportingPeriod}" />
-                                            <table:template>
-                                                <Input value="{ROKCitizenModel>reportingPeriod}" />
-                                            </table:template>
-                                        </table:Column> -->
+            <table:Column>
+                <Label text="{i18n>companyName}" />
+                <table:template>
+                    <Input
+                        value="{ROKCitizenModel>companyName}"
+                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                    />
+                </table:template>
+            </table:Column>
+            <table:Column>
+                <Label text="{i18n>reportingPeriod}" />
+                <table:template>
+                    <DatePicker
+                        value="{ path:'ROKCitizenModel>reportingPeriod', type:'sap.ui.model.type.Date', formatOptions:{ style:'medium' } }"
+                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                    />
+                </table:template>
+            </table:Column>
             <table:Column>
                 <Label text="{i18n>totalPayrollEmployePercentage}" />
                 <table:template>
@@ -75,6 +87,12 @@
                         editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
                         value="{path:'ROKCitizenModel>kazakhCitizenPayrollPercent', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}"
                     />
+                </table:template>
+            </table:Column>
+            <table:Column width="8rem">
+                <Label text="{i18n>comment}" />
+                <table:template>
+                    <Input value="{ROKCitizenModel>comment}" />
                 </table:template>
             </table:Column>
         </table:columns>

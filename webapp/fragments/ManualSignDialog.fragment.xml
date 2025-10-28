@@ -1,0 +1,41 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+     xmlns:u="sap.ui.unified">
+
+    <Dialog
+        id="manualSignDialog"
+        title="Manual Sign - Upload File"
+        class="sapUiContentPadding"
+        contentWidth="50%"
+        contentHeight="40%"
+        >
+
+        <VBox class="sapUiSmallMargin">
+            <Label text="Upload Signed File" />
+            <u:FileUploader
+                id="fileUploader"
+                name="uploadedFile"
+                width="50%"
+                placeholder="Choose a file to upload"
+                fileType="pdf"
+                icon="sap-icon://upload"
+                change=".onManualFileChange" />
+        </VBox>
+
+        <endButton>
+            <Button
+                text="Cancel"
+                type="Reject"
+                press=".onCancelManualSignDialog" />
+        </endButton>
+
+        <beginButton>
+            <Button
+                text="Submit"
+                type="Emphasized"
+                press=".onSubmitManualSignDialog" />
+        </beginButton>
+    </Dialog>
+
+</core:FragmentDefinition>

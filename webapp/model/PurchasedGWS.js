@@ -24,7 +24,7 @@ sap.ui.define([
             this.contractSubject = data.contractSubject || "";
             this.contractAwardDate = data.contractAwardDate || null;   // Edm.DateTime (Date)
             this.contractExpiryDate = data.contractExpiryDate || null; // Edm.DateTime (Date)
-            this.totalContractValue = data.totalContractValue ?? 0.0;  // Edm.Decimal(15,3)
+            this.totalContractValue = data.totalContractValue ?? null;  // Edm.Decimal(15,3)
             this.supplierEntityForm = data.supplierEntityForm || "";
             this.countryOfResidency = data.countryOfResidency || "";
             this.supplierName = data.supplierName || "";
@@ -33,14 +33,15 @@ sap.ui.define([
             this.gwsCode = data.gwsCode || "";
             this.gwsDescription = data.gwsDescription || "";
             this.unitMeasureCode = data.unitMeasureCode || "";
-            this.procurementScopeVolume = data.procurementScopeVolume ?? 0.0; // Decimal(15,3)
-            this.actualProcurementAmount = data.actualProcurementAmount ?? 0.0; // Decimal(15,3)
+            this.procurementScopeVolume = data.procurementScopeVolume ?? null; // Decimal(15,3)
+            this.actualProcurementAmount = data.actualProcurementAmount ?? null; // Decimal(15,3)
             this.stateRegActNumber = data.stateRegActNumber || "";
             this.localManufacturerBIN_IIN = data.localManufacturerBIN_IIN || "";
             this.ctKzCertificateNo = data.ctKzCertificateNo || "";
             this.ctKzCertificateDate = data.ctKzCertificateDate || null;      // Edm.DateTime (Date)
-            this.localContentGoods = data.localContentGoods ?? 0.0;           // Decimal(5,2)
-            this.localContentServices = data.localContentServices ?? 0.0;     // Decimal(5,2)
+            this.localContentGoods = data.localContentGoods ?? null;           // Decimal(5,2)
+            this.localContentServices = data.localContentServices ?? null;     // Decimal(5,2)
+            this.comment = data.comment || ""
         }
     });
 });

@@ -18,8 +18,11 @@ sap.ui.define([
             this.modifiedBy = data.modifiedBy || "";
 
             // Business fields
+            this.companyName = data.totalPayrollPercent || "";
+            this.reportingPeriod = data.reportingPeriod || null;
             this.totalPayrollPercent = data.totalPayrollPercent;
             this.kazakhCitizenPayrollPercent = data.kazakhCitizenPayrollPercent;
+            this.comment = data.comment || ""
         }
     });
 });
