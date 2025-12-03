@@ -98,7 +98,10 @@
             <table:Column width="8rem">
                 <Label text="{i18n>comment}" />
                 <table:template>
-                    <Input value="{KPOEmployeesWKOModel>comment}" />
+                    <Input
+                        value="{KPOEmployeesWKOModel>comment}"
+                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                    />
                 </table:template>
             </table:Column>
         </table:columns>

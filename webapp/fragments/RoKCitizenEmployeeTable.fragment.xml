@@ -92,7 +92,10 @@
             <table:Column width="8rem">
                 <Label text="{i18n>comment}" />
                 <table:template>
-                    <Input value="{ROKCitizenModel>comment}" />
+                    <Input
+                        value="{ROKCitizenModel>comment}"
+                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                    />
                 </table:template>
             </table:Column>
         </table:columns>

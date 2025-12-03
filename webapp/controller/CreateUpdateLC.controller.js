@@ -99,6 +99,8 @@ sap.ui.define(
             success: function (oData) {
               // Set Header
               LocalContentHeaderModel.setData(new LocalContentHeader(oData));
+              debugger
+              let sStatus = oData.status_ID
 
               // Purchased GWS
               let aPurchasedGWS = (oData.purchasedGWS && oData.purchasedGWS.results)
@@ -527,7 +529,6 @@ sap.ui.define(
               "contractSubject",           // Contract Subject
               "contractAwardDate",         // Contract Award Date
               "contractExpiryDate",        // Contract Expiry Date
-              "totalContractValue",        // Total Contract Value
               "countryOfResidency",        // Country of Residency
               "supplierName",              // Supplier Name
               "gwsDescription",            // GWS Description
@@ -662,7 +663,10 @@ sap.ui.define(
               if (!oChild.ID) {
                 oODataModel.create("/PurchasedGoodsWorksService_T", oPayload, {
                   groupId: "batchSave",
-                  success: function () { console.log("Child created"); },
+                  success: function (oCreated, oResponse) {
+                    console.log("Child created", oCreated);
+                    oChild.ID = oCreated.ID;
+                  },
                   error: function (err) { throw new Error(err.message || "Error creating child"); }
                 });
               } else {
@@ -705,10 +709,9 @@ sap.ui.define(
           let oParentModel = oView.getModel("LocalContentHeaderModel");
           let oParentData = oParentModel.getData();
           const oChildModel = oView.getModel("ContractorEmployeesModel");
-
           const aChildRecords = oChildModel.getData() || [];
-          let bHasError = false;
 
+          let bHasError = false;
           const aRows = oTable.getRows();
 
           aRows.forEach((oRow) => {
@@ -718,49 +721,99 @@ sap.ui.define(
             const oData = oContext.getObject();
             const aCells = oRow.getCells();
 
-            // --- contractorName ---
             const oContractorNameInput = aCells[0];
+            const oTotalEmpInput = aCells[1];
+            const oRokEmpInput = aCells[2];
+            const oForeignEmpInput = aCells[3];
+
+            let rowHasError = false;
+
             if (!oData.contractorName) {
               oContractorNameInput.setValueState("Error");
               oContractorNameInput.setValueStateText("Contractor Name is required");
               bHasError = true;
+              rowHasError = true;
             } else {
               oContractorNameInput.setValueState("None");
             }
 
-            // --- totalEmployees ---
-            const oTotalEmpInput = aCells[1]; // assuming totalEmployees is 2nd column
-            if (!oData.totalEmployees && oData.totalEmployees !== 0) {
+            if (oData.totalEmployees === "" || oData.totalEmployees === null || oData.totalEmployees === undefined) {
               oTotalEmpInput.setValueState("Error");
               oTotalEmpInput.setValueStateText("Total number of employees is required");
               bHasError = true;
+              rowHasError = true;
             } else {
               oTotalEmpInput.setValueState("None");
             }
 
-            // --- rokCitizenEmployees ---
-            const oRokEmpInput = aCells[2]; // assuming rokCitizenEmployees is 3rd column
-            if (!oData.rokCitizenEmployees && oData.rokCitizenEmployees !== 0) {
+            if (oData.rokCitizenEmployees === "" || oData.rokCitizenEmployees === null || oData.rokCitizenEmployees === undefined) {
               oRokEmpInput.setValueState("Error");
               oRokEmpInput.setValueStateText("Number of RoK citizen employees is required");
               bHasError = true;
+              rowHasError = true;
             } else {
               oRokEmpInput.setValueState("None");
             }
 
-            // --- foreignEmployees ---
-            const oForeignEmpInput = aCells[3]; // assuming foreignEmployees is 4th column
-            if (!oData.foreignEmployees && oData.foreignEmployees !== 0) {
+            if (oData.foreignEmployees === "" || oData.foreignEmployees === null || oData.foreignEmployees === undefined) {
               oForeignEmpInput.setValueState("Error");
               oForeignEmpInput.setValueStateText("Number of foreign employees is required");
               bHasError = true;
+              rowHasError = true;
             } else {
+              oForeignEmpInput.setValueState("None");
+            }
+
+            if (rowHasError) return;
+
+            const iTotal = parseInt(oData.totalEmployees);
+            const iRok = parseInt(oData.rokCitizenEmployees);
+            const iForeign = parseInt(oData.foreignEmployees);
+
+            if (isNaN(iTotal)) {
+              oTotalEmpInput.setValueState("Error");
+              oTotalEmpInput.setValueStateText("Enter numeric value");
+              bHasError = true;
+              return;
+            } else {
+              oTotalEmpInput.setValueState("None");
+            }
+
+            if (isNaN(iRok)) {
+              oRokEmpInput.setValueState("Error");
+              oRokEmpInput.setValueStateText("Enter numeric value");
+              bHasError = true;
+              return;
+            } else {
+              oRokEmpInput.setValueState("None");
+            }
+
+            if (isNaN(iForeign)) {
+              oForeignEmpInput.setValueState("Error");
+              oForeignEmpInput.setValueStateText("Enter numeric value");
+              bHasError = true;
+              return;
+            } else {
+              oForeignEmpInput.setValueState("None");
+            }
+
+            if (iRok + iForeign > iTotal) {
+              oTotalEmpInput.setValueState("Error");
+              oTotalEmpInput.setValueStateText("ROK + Foreign cannot exceed Total");
+
+              oRokEmpInput.setValueState("Error");
+              oForeignEmpInput.setValueState("Error");
+
+              bHasError = true;
+            } else {
+              oTotalEmpInput.setValueState("None");
+              oRokEmpInput.setValueState("None");
               oForeignEmpInput.setValueState("None");
             }
           });
 
           if (bHasError) {
-            sap.m.MessageToast.show("Please fill all mandatory fields in Contractor Employees table.");
+            sap.m.MessageToast.show("Please fix validation errors in Contractor Employees table.");
             return;
           }
 
@@ -769,7 +822,6 @@ sap.ui.define(
             return;
           }
 
-          // Enable batching
           oODataModel.setUseBatch(true);
 
           try {
@@ -777,38 +829,40 @@ sap.ui.define(
               let oChild = aChildRecords[index];
               oChild.parentKey_ID = oParentData.ID;
 
-              // Since all fields are strings, just clone payload
               let oPayload = Object.assign({}, oChild);
 
               if (!oChild.ID) {
-                // --- Create new child row ---
                 oODataModel.create("/ContractorEmployees_T", oPayload, {
                   groupId: "batchSave",
-                  success: function () { console.log("Child created"); },
-                  error: function (err) { throw new Error(err.message || "Error creating child"); }
+                  success: (oCreated) => {
+                    oChild.ID = oCreated.ID;
+                  },
+                  error: (err) => {
+                    throw new Error(err.message || "Error creating child");
+                  }
                 });
               } else {
-                // --- Update existing child row ---
                 let sPath =
                   "/ContractorEmployees_T(ID=guid'" +
                   oChild.ID +
                   "',parentKey_ID='" +
                   oChild.parentKey_ID +
                   "')";
+
                 oODataModel.update(sPath, oPayload, {
                   groupId: "batchSave",
-                  success: function () { console.log("Child updated:", sPath); },
-                  error: function (err) { throw new Error(err.message || "Error updating child"); }
+                  success: () => { },
+                  error: (err) => {
+                    throw new Error(err.message || "Error updating child");
+                  }
                 });
               }
             }
           } catch (e) {
             MessageToast.show("Save failed: " + e.message);
-            console.error(e);
             return;
           }
 
-          // --- Submit all in ONE $batch ---
           oODataModel.submitChanges({
             groupId: "batchSave",
             success: function () {
@@ -818,10 +872,10 @@ sap.ui.define(
             },
             error: function (err) {
               MessageToast.show("Error saving data.");
-              console.error(err);
-            },
+            }
           });
         },
+
         onSaveRokctnemployee: function () {
           const oView = this.getView();
           let oODataModel = this.getOwnerComponent().getModel();
@@ -975,7 +1029,10 @@ sap.ui.define(
                 // --- Create new ---
                 oODataModel.create("/ROKCitizen_T", oPayload, {
                   groupId: "batchSave",
-                  success: function () { console.log("Child created"); },
+                  success: function (oCreated, oResponse) {
+                    console.log("Child created", oCreated);
+                    oChild.ID = oCreated.ID;
+                  },
                   error: function (err) { throw new Error(err.message || "Error creating child"); }
                 });
               } else {
@@ -1123,7 +1180,10 @@ sap.ui.define(
                 // --- Create new child row ---
                 oODataModel.create("/KPOEmployeesWKO_T", oPayload, {
                   groupId: "batchSave",
-                  success: function () { console.log("Child created"); },
+                  success: function (oCreated, oResponse) {
+                    console.log("Child created", oCreated);
+                    oChild.ID = oCreated.ID;
+                  },
                   error: function (err) { throw new Error(err.message || "Error creating child"); }
                 });
               } else {
@@ -1301,7 +1361,10 @@ sap.ui.define(
               if (!oChild.ID) {
                 oODataModel.create("/LCCalculation_T", oPayload, {
                   groupId: "batchSave",
-                  success: function () { console.log("Child created"); },
+                  success: function (oCreated, oResponse) {
+                    console.log("Child created", oCreated);
+                    oChild.ID = oCreated.ID;
+                  },
                   error: function (err) { throw new Error(err.message || "Error creating child"); }
                 });
               } else {

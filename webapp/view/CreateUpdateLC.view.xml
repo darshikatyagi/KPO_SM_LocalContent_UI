@@ -116,7 +116,7 @@
                     </IconTabBar>
                 </f:mainContent>
 
-                <f:items>
+                <!-- <f:items>
                     <f:SidePanelItem
                         icon="sap-icon://feedback"
                         text="{i18n>reviewComments}"
@@ -146,7 +146,7 @@
                         text=""
                         enabled="false"
                     />
-                </f:items>
+                </f:items> -->
             </f:SidePanel>
         </content>
         <footer>
@@ -158,7 +158,7 @@
                &amp;&amp; ${appModel>/contractorEmployeesMode} === 'Display' 
                &amp;&amp; ${appModel>/rokCtzEmployeesMode} === 'Display' 
                &amp;&amp; ${appModel>/employeesInWkoMode} === 'Display'
-               &amp;&amp; ${LocalContentHeaderModel>/status_ID} === '1'}"
+               &amp;&amp; ( ${LocalContentHeaderModel>/status_ID} === '1' || ${LocalContentHeaderModel>/status_ID} === '4' ) }"
                     press="onSubmitForApproval"
                     text="{i18n>submitforApproval}"
                     type="Emphasized"

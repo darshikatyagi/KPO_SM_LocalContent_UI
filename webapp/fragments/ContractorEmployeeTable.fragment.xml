@@ -93,7 +93,10 @@
             <table:Column width="8rem">
                 <Label text="{i18n>comment}" />
                 <table:template>
-                    <Input value="{ContractorEmployeesModel>comment}" />
+                    <Input
+                        value="{ContractorEmployeesModel>comment}"
+                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                    />
                 </table:template>
             </table:Column>
         </table:columns>

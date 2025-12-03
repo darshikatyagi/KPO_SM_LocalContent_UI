@@ -83,7 +83,10 @@
                             <Text text="Contract Description" />
                         </Column>
                         <Column>
-                            <Text text="Contract Date" />
+                            <Text text="Reporting Year" />
+                        </Column>
+                        <Column>
+                            <Text text="Supplier Email" />
                         </Column>
                     </columns>
 
@@ -95,6 +98,7 @@
                                 <Text text="{oModel>ContractNumber}" />
                                 <Text text="{oModel>ContractDescription}" />
                                 <Text text="{oModel>ContractDate}" />
+                                <Text text="{oModel>Email}" />
                             </cells>
                         </ColumnListItem>
                     </items>

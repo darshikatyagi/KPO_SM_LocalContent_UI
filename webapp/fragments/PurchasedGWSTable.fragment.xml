@@ -330,7 +330,10 @@
             <table:Column width="8rem">
                 <Label text="{i18n>comment}" />
                 <table:template>
-                    <Input value="{PurchasedGoodsWorksServiceModel>comment}" />
+                    <Input
+                        value="{PurchasedGoodsWorksServiceModel>comment}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                    />
                 </table:template>
             </table:Column>
         </table:columns>
