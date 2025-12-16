@@ -25,16 +25,22 @@
                 >
                     <sfb:controlConfiguration>
                         <sfb:ControlConfiguration
+                            key="ID"
+                            label="Local Content ID"
+                            visibleInAdvancedArea="true"
+                            index="0"
+                        />
+                        <sfb:ControlConfiguration
                             key="contractNumber"
                             label="Contract Number"
                             visibleInAdvancedArea="true"
-                            index="0"
+                            index="1"
                         />
                         <sfb:ControlConfiguration
                             key="statusDesc"
                             label="Status"
                             visibleInAdvancedArea="true"
-                            index="1"
+                            index="2"
                         />
                     </sfb:controlConfiguration>
                 </sfb:SmartFilterBar>

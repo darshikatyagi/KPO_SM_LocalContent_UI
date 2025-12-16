@@ -4,11 +4,11 @@
     xmlns:f="sap.f"
     xmlns="sap.m"
     xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core"
 >
     <Page showHeader="false">
         <content>
             <VBox fitContainer="true">
-                <!-- Filter Bar -->
                 <fb:FilterBar
                     id="idFilterBar"
                     showClearButton="true"
@@ -16,31 +16,52 @@
                     filterChange="onFilterChange"
                 >
                     <fb:filterGroupItems>
+                        <!-- Quarter Dropdown -->
                         <fb:FilterGroupItem
-                            name="ReportingPeriodFrom"
-                            label="Reporting Period from"
+                            name="Quarter"
+                            label="Quarter"
                             visibleInFilterBar="true"
                             groupName="Group1"
                         >
                             <fb:control>
-                                <DatePicker
-                                    id="idDateFrom"
+                                <ComboBox
+                                    id="idQuarter"
                                     width="100%"
-                                />
+                                >
+                                    <core:Item
+                                        key="01"
+                                        text="01"
+                                    />
+                                    <core:Item
+                                        key="02"
+                                        text="02"
+                                    />
+                                    <core:Item
+                                        key="03"
+                                        text="03"
+                                    />
+                                    <core:Item
+                                        key="04"
+                                        text="04"
+                                    />
+                                </ComboBox>
                             </fb:control>
                         </fb:FilterGroupItem>
 
-                        <!-- Reporting Period To -->
+                        <!-- Year Picker -->
                         <fb:FilterGroupItem
-                            name="ReportingPeriodTo"
-                            label="Reporting Period To"
-                            groupName="Group1"
+                            name="Year"
+                            label="Year"
                             visibleInFilterBar="true"
+                            groupName="Group1"
                         >
                             <fb:control>
                                 <DatePicker
-                                    id="idDateTo"
+                                    id="idYearPicker"
                                     width="100%"
+                                    displayFormat="yyyy"
+                                    valueFormat="yyyy"
+                                    placeholder="Select Year"
                                 />
                             </fb:control>
                         </fb:FilterGroupItem>
@@ -52,7 +73,8 @@
                 <Table
                     id="idSupplierTable"
                     mode="MultiSelect"
-                    inset="false"
+                    growing="true"
+                    growingScrollToLoad="true"
                     items="{
                     path: 'oModel>/Suppliers'
                 }"
@@ -97,7 +119,7 @@
                                 <Text text="{oModel>SupplierName}" />
                                 <Text text="{oModel>ContractNumber}" />
                                 <Text text="{oModel>ContractDescription}" />
-                                <Text text="{oModel>ContractDate}" />
+                                <Text text="{oModel>Year}" />
                                 <Text text="{oModel>Email}" />
                             </cells>
                         </ColumnListItem>

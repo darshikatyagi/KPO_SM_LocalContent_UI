@@ -33,6 +33,24 @@
           "localUri": "localService/metadata.xml",
           "odataVersion": "2.0"
         }
+      },
+      "lcErpService": {
+        "uri": "/sap/opu/odata/sap/ZGW_AR024_LOCAL_CONTENT_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "CostEstimateERP": {
+        "uri": "/sap/opu/odata/sap/ZGW_AR010_SA_COSTESTIMATE_SRV",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
       }
     },
     "crossNavigation": {
@@ -100,12 +118,28 @@
           "autoExpandSelect": true,
           "earlyRequests": true,
           "useBatch": true,
-          "deferredGroups": ["batchSave"]
+          "deferredGroups": [
+            "batchSave"
+          ]
         }
       },
       "EsignModel": {
         "dataSource": "esignService",
-         "preload": true,
+        "preload": true,
+        "settings": {
+          "useBatch": true
+        }
+      },
+      "lcErpModel": {
+        "dataSource": "lcErpService",
+        "preload": true,
+        "settings": {
+          "useBatch": true
+        }
+      },
+      "ceERPModel": {
+        "dataSource": "CostEstimateERP",
+        "preload": true,
         "settings": {
           "useBatch": true
         }

@@ -66,7 +66,18 @@ sap.ui.define(
               contractDescription: oObj.ContractDescription,
               supplierId: oObj.SupplierId,
               supplierName: oObj.SupplierName,
-              supplierEmail: oObj.Email
+              supplierEmail: oObj.Email,
+              reportingYear: oObj.Year,
+              reportingQuarter: oObj.Quarter,
+              invoiceId: oObj.InvoiceId,
+              invoiceAmount: oObj.InvoiceAmount,
+              contractAwardDate: new Date(oObj.contractAwardDate),
+              contractExpireDate: new Date(oObj.contractExpireDate),
+              purchaseType: oObj.purchaseType,
+              bin: oObj.bin,
+              address: oObj.address,
+              // totalContractValue: oObj.totalContractValue,
+              currencyExchangeRate: "",
             };
           });
 
@@ -109,70 +120,49 @@ sap.ui.define(
         },
 
         onSearch: function () {
-          this.getView().setBusy(true);
-
-          let oDateFrom = this.getView().byId("idDateFrom").getDateValue();
-          let oDateTo = this.getView().byId("idDateTo").getDateValue();
-
-          // ----------- VALIDATION -----------
-          if (!oDateFrom || !oDateTo) {
-            this.getView().setBusy(false);
-            MessageBox.error("Please select both Reporting Period From and Reporting Period To.");
+          const oView = this.getView();
+          const oModel = this.getOwnerComponent().getModel("lcErpModel");
+          let sQuarter = this.byId("idQuarter").getSelectedKey();
+          let sYear = this.byId("idYearPicker").getValue();
+          if (!sQuarter || !sYear) {
+            MessageBox.error("Please select both Quarter and Year.");
             return;
           }
+          let sPeriod = sQuarter + sYear;
 
-          if (oDateFrom > oDateTo) {
-            this.getView().setBusy(false);
-            MessageBox.error("Reporting Period From cannot be greater than Reporting Period To.");
-            return;
-          }
+          oView.setBusy(true);
 
-          // ----------- CHECK SAME QUARTER -----------
-          let fromQuarter = this.getQuarter(oDateFrom);
-          let toQuarter = this.getQuarter(oDateTo);
-
-          let fromYear = oDateFrom.getFullYear();
-          let toYear = oDateTo.getFullYear();
-
-          if (fromQuarter !== toQuarter || fromYear !== toYear) {
-            this.getView().setBusy(false);
-            MessageBox.error("Please select a date range belonging to the SAME QUARTER and SAME YEAR.");
-            return;
-          }
-
-          let sQuarter = fromQuarter.toString().padStart(2, "0");
-          let sYear = fromYear.toString();
-
-          // ----------- CALL ACTION WITH PARAMETERS -----------
-          let oODataModel = this.getOwnerComponent().getModel();
-
-          oODataModel.callFunction("/getManualTriggerData", {
-            method: "POST",
+          oModel.read("/GetVendorInvoice", {
             urlParameters: {
-              quarter: sQuarter,
-              year: sYear
+              "IvReportingPeriod": `'${sPeriod}'`
             },
 
             success: function (oData) {
-              this.getView().setBusy(false);
-              debugger;
-              let aParsedData = JSON.parse(oData.getManualTriggerData);
+              oView.setBusy(false);
+              let aResults = oData.results || [];
 
-              if (aParsedData.ErrorCode) {
-                MessageBox.error(aParsedData.ErrorMessage);
-                return;
-              }
+              let aSuppliers = aResults.map(item => ({
+                SupplierId: item.Supplier || "",
+                SupplierName: item.VendorName || "",
+                ContractNumber: item.PurchasingDoc || "",
+                ContractDescription: item.ContractHeaderText || "",
+                Year: sYear,
+                Email: item.E_mail || "",
+                Quarter: sQuarter,
+                InvoiceId: item.PostedInvoiceID,
+                InvoiceAmount: item.PostedInvoiceAmount,
+                contractAwardDate: item.ConAwardDate,
+                contractExpireDate: item.ConExpireDate,
+                purchaseType: item.TypePurchase,
+                bin: item.BIN,
+                address: item.Address,
+                totalContractValue: item.ContractValue,
+                currencyExchangeRate: "",
 
-              let aSuppliers = aParsedData.map(item => ({
-                SupplierId: item.supplierId || "",
-                SupplierName: item.supplierName || "",
-                ContractNumber: item.contractNumber || "",
-                ContractDescription: item.contractDescription || "",
-                ContractDate: item.reportingPeriod || "",
-                Email: item.Email || ""
               }));
 
               let oJsonModel = this.getView().getModel("oModel");
+
               if (oJsonModel) {
                 oJsonModel.setProperty("/Suppliers", aSuppliers);
               } else {
@@ -183,11 +173,93 @@ sap.ui.define(
             }.bind(this),
 
             error: function (oError) {
-              this.getView().setBusy(false);
-              console.error("Action failed:", oError);
+              oView.setBusy(false);
+              console.error("Read failed:", oError);
+              MessageBox.error("Failed to fetch invoice data.");
             }.bind(this)
           });
         },
+
+        // onSearch: function () {
+        //   this.getView().setBusy(true);
+
+        //   let oDateFrom = this.getView().byId("idDateFrom").getDateValue();
+        //   let oDateTo = this.getView().byId("idDateTo").getDateValue();
+
+        //   // ----------- VALIDATION -----------
+        //   if (!oDateFrom || !oDateTo) {
+        //     this.getView().setBusy(false);
+        //     MessageBox.error("Please select both Reporting Period From and Reporting Period To.");
+        //     return;
+        //   }
+
+        //   if (oDateFrom > oDateTo) {
+        //     this.getView().setBusy(false);
+        //     MessageBox.error("Reporting Period From cannot be greater than Reporting Period To.");
+        //     return;
+        //   }
+
+        //   // ----------- CHECK SAME QUARTER -----------
+        //   let fromQuarter = this.getQuarter(oDateFrom);
+        //   let toQuarter = this.getQuarter(oDateTo);
+
+        //   let fromYear = oDateFrom.getFullYear();
+        //   let toYear = oDateTo.getFullYear();
+
+        //   if (fromQuarter !== toQuarter || fromYear !== toYear) {
+        //     this.getView().setBusy(false);
+        //     MessageBox.error("Please select a date range belonging to the SAME QUARTER and SAME YEAR.");
+        //     return;
+        //   }
+
+        //   let sQuarter = fromQuarter.toString().padStart(2, "0");
+        //   let sYear = fromYear.toString();
+
+        //   // ----------- CALL ACTION WITH PARAMETERS -----------
+        //   let oODataModel = this.getOwnerComponent().getModel();
+
+        //   oODataModel.callFunction("/getManualTriggerData", {
+        //     method: "POST",
+        //     urlParameters: {
+        //       quarter: sQuarter,
+        //       year: sYear
+        //     },
+
+        //     success: function (oData) {
+        //       this.getView().setBusy(false);
+        //       debugger;
+        //       let aParsedData = JSON.parse(oData.getManualTriggerData);
+
+        //       if (aParsedData.ErrorCode) {
+        //         MessageBox.error(aParsedData.ErrorMessage);
+        //         return;
+        //       }
+
+        //       let aSuppliers = aParsedData.map(item => ({
+        //         SupplierId: item.supplierId || "",
+        //         SupplierName: item.supplierName || "",
+        //         ContractNumber: item.contractNumber || "",
+        //         ContractDescription: item.contractDescription || "",
+        //         ContractDate: item.reportingPeriod || "",
+        //         Email: item.Email || ""
+        //       }));
+
+        //       let oJsonModel = this.getView().getModel("oModel");
+        //       if (oJsonModel) {
+        //         oJsonModel.setProperty("/Suppliers", aSuppliers);
+        //       } else {
+        //         oJsonModel = new sap.ui.model.json.JSONModel({ Suppliers: aSuppliers });
+        //         this.getView().setModel(oJsonModel, "oModel");
+        //       }
+
+        //     }.bind(this),
+
+        //     error: function (oError) {
+        //       this.getView().setBusy(false);
+        //       console.error("Action failed:", oError);
+        //     }.bind(this)
+        //   });
+        // },
         getQuarter: function (date) {
           let month = date.getMonth() + 1;  // Jan = 1
           if (month >= 1 && month <= 3) return 1;

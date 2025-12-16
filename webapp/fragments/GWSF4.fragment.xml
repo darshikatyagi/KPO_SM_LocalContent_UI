@@ -1,0 +1,32 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        title="{i18n>GWSDialogTitle}"
+        contentWidth="30%"
+    >
+        <content>
+            <SearchField
+                change=".onSearchGWS"
+                width="95%"
+                class="sapUiTinyMarginBegin "
+            />
+            <List
+                id="GWS"
+                selectionChange=".onSelectGWS"
+                mode="SingleSelectLeft"
+                noDataText="{i18n>noDataSearchText}"
+                growing="true"
+                growingThreshold="50"
+                includeItemInSelection="true"
+            />
+        </content>
+        <endButton>
+            <Button
+                text="{i18n>btnCancel}"
+                press=".closeGWS"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

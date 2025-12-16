@@ -13,7 +13,10 @@ sap.ui.define(
     "../model/RoKCitizen",
     "../model/LocalContentHeader",
     "../model/Attachments",
-    "sap/ui/core/Fragment"
+    "sap/ui/core/Fragment",
+    "sap/m/StandardListItem",
+    "sap/ui/model/Filter",
+    "sap/ui/model/FilterOperator",
   ],
   function (
     Controller,
@@ -29,7 +32,10 @@ sap.ui.define(
     RoKCitizen,
     LocalContentHeader,
     Attachments,
-    Fragment
+    Fragment,
+    StandardListItem,
+    Filter,
+    FilterOperator
   ) {
     "use strict";
 
@@ -202,23 +208,38 @@ sap.ui.define(
          */
         _addRowToModel: function (sModelName, ConstructorFn) {
           let oModel = this.getView().getModel(sModelName);
-          if (!oModel) {
-            console.error("Model not found:", sModelName);
-            return;
-          }
+          let oHeader = this.getView().getModel("LocalContentHeaderModel").getData();
 
           let aRecords = oModel.getData();
-
-          // Always ensure it's an array
           if (!Array.isArray(aRecords)) {
             aRecords = [];
           }
 
-          // Create and push new row
-          let oNewRecord = new ConstructorFn();
+          let oNewRecord;
+
+          // If model is Purchase GWS → preload header fields
+          if (sModelName === "PurchasedGoodsWorksServiceModel") {
+
+            oNewRecord = new ConstructorFn();
+
+            oNewRecord.contractNumber = oHeader.contractNumber;
+            oNewRecord.contractAwardDate = oHeader.contractAwardDate;
+            oNewRecord.contractExpiryDate = oHeader.contractExpireDate;
+            oNewRecord.purchaseMethod = oHeader.purchaseType;
+            oNewRecord.supplierName = oHeader.supplierName;
+            oNewRecord.supplierBIN_IIN = oHeader.bin;
+            oNewRecord.supplierAddress = oHeader.address;
+            oNewRecord.totalContractValue = oHeader.totalContractValue;
+            oNewRecord.stateRegActNumber = "381";
+
+          }
+
+          else {
+            oNewRecord = new ConstructorFn();
+          }
+
           aRecords.push(oNewRecord);
 
-          // Update model
           oModel.setData(aRecords);
           oModel.refresh();
         },
@@ -532,7 +553,6 @@ sap.ui.define(
               "countryOfResidency",        // Country of Residency
               "supplierName",              // Supplier Name
               "gwsDescription",            // GWS Description
-              "actualProcurementAmount"    // Actual Procurement Amount
             ];
 
             aMandatoryFields.forEach((sField) => {
@@ -635,7 +655,6 @@ sap.ui.define(
             const decimalMap = {
               totalContractValue: 3,
               procurementScopeVolume: 3,
-              actualProcurementAmount: 3,
               localContentGoods: 2,
               localContentServices: 2
             };
@@ -906,16 +925,6 @@ sap.ui.define(
               oCompanyNameInput.setValueState("None");
             }
 
-            // --- reportingPeriod ---
-            const oReportingPeriodInput = aCells[1]; // assuming reportingPeriod is 2nd column
-            if (!oData.reportingPeriod) {
-              oReportingPeriodInput.setValueState("Error");
-              oReportingPeriodInput.setValueStateText("Reporting Period is required");
-              bHasError = true;
-            } else {
-              oReportingPeriodInput.setValueState("None");
-            }
-
             // --- totalPayrollPercent ---
             const oTotalPayrollInput = aCells[2]; // assuming totalPayrollPercent is 3rd column
             if (
@@ -1010,7 +1019,6 @@ sap.ui.define(
             oNormalized.totalPayrollPercent = toDecimalString(oChild.totalPayrollPercent, 2, "totalPayrollPercent");
             oNormalized.kazakhCitizenPayrollPercent = toDecimalString(oChild.kazakhCitizenPayrollPercent, 2, "kazakhCitizenPayrollPercent");
 
-            oNormalized.reportingPeriod = toIsoDateString(oChild.reportingPeriod, "reportingPeriod");
 
             // Always set parent key
             oNormalized.parentKey_ID = oChild.parentKey_ID || oParentData.ID;
@@ -2049,8 +2057,437 @@ sap.ui.define(
         onCancelManualSignDialog: function () {
           this.oManualSignDialog.close();
         },
+        onUploadCompleted: function (oEvent) {
+          let oFiles = oEvent.getParameter("files");
+          let oFileUploader = this.getView().byId("fileUploaderId");
+
+          if (!oFiles || oFiles.length === 0) {
+            return;
+          }
+
+          let oFile = oFiles[0];
+
+          let oModel = this.getView().getModel("appModel");
+          let lcrAttachmentsModel = this.getView().getModel("AttachmentsModel")
+          let oReader = new FileReader();
+
+          oReader.onload = function (e) {
+            let sBase64 = e.target.result.split(",")[1];
+
+            let oPayload = {
+              fileName: oFile.name,
+              fileType: oFile.type,
+              content: sBase64
+            };
+
+            let aAttachments = oModel.getProperty("/Attachments") || [];
+            aAttachments.push(oPayload);
+            oModel.setProperty("/Attachments", aAttachments);
+            debugger
+
+            let oPayloadWithoutContent = {
+              fileName: oFile.name,
+              fileType: oFile.type
+            };
+
+            let aLCRAttachments = lcrAttachmentsModel.getData() || [];
+            aLCRAttachments.push(oPayloadWithoutContent);
+            lcrAttachmentsModel.setData(aLCRAttachments);
+
+            oModel.updateBindings(true);
+            if (oFileUploader) {
+              oFileUploader.setValue("");
+            }
+          };
+
+          oReader.readAsDataURL(oFile);
+        },
+        onSaveAttachments: async function () {
+          let oView = this.getView();
+          let oAppModel = oView.getModel("appModel");
+          let aAttachments = oAppModel.getProperty("/Attachments");
+
+          if (!aAttachments || aAttachments.length === 0) {
+            MessageBox.error("Please upload new files to save");
+            return;
+          }
+
+          oView.setBusy(true);
+
+          try {
+            await this._createDocumentsForUploadedFiles();
+            await this._createAttachmentsForUploadedFiles();
+            MessageToast.show("Attachments saved successfully");
+            oAppModel.setProperty("/Attachments", [])
+          }
+          catch (error) {
+            MessageBox.error("Failed to save attachments to OpenText");
+            console.error("OpenText Error:", error);
+          }
+          finally {
+            oView.setBusy(false);
+          }
+        },
+
+        _createDocumentsForUploadedFiles: function () {
+          let oView = this.getView();
+          let localContentHeaderModel = oView.getModel("LocalContentHeaderModel");
+          let localContentId = localContentHeaderModel.getProperty("/ID");
+
+          let oDataModel = this.getOwnerComponent().getModel();
+          let aAttachmentsData = oView.getModel("appModel").getProperty("/Attachments");
+
+          let aPromises = aAttachmentsData.map(item => {
+            let fileName = item.fileName;
+            let content = item.content;
+
+            let oData = {
+              folderName: localContentId,
+              operation: "W",
+              fileName: fileName,
+              content: content
+            };
+
+            return new Promise(function (resolve, reject) {
+              oDataModel.create("/OpenTextDocumentSet", oData, {
+                success: resolve,
+                error: reject
+              });
+            });
+          });
+
+          return Promise.all(aPromises);
+        },
+
+        _createAttachmentsForUploadedFiles: function () {
+          const oModel = this.getOwnerComponent().getModel();
+          const localContentHeaderModel = this.getView().getModel("LocalContentHeaderModel");
+          const localContentId = localContentHeaderModel.getProperty("/ID");
+
+          const aAttachments = this.getView().getModel("appModel").getProperty("/Attachments");
+
+          const aPromises = aAttachments.map((oItem) => {
+            const oPayload = {
+              Parentkey_ID: localContentId,
+              fileName: oItem.fileName,
+              fileType: oItem.fileType
+            };
+
+            return new Promise((resolve, reject) => {
+              oModel.create("/LocalContentAttachment_T", oPayload, {
+                success: resolve,
+                error: reject
+              });
+            });
+          });
+
+          return Promise.all(aPromises);
+        },
+        onDownloadAttachment: async function (oEvent) {
+          const oView = this.getView();
+          oView.setBusy(true);
+
+          try {
+            const oContext = oEvent.getSource().getBindingContext("AttachmentsModel");
+            const sFileName = oContext.getProperty("fileName");
+            const sFileType = oContext.getProperty("fileType");
+
+            const oReadData = await this._readDocument(sFileName);
+            const sBase64 = oReadData.content;
+
+            this._downloadBase64File(sBase64, sFileName, sFileType);
+          } catch (oError) {
+            MessageBox.error("Failed to download file");
+          } finally {
+            oView.setBusy(false);
+          }
+        },
+
+        _downloadBase64File: function (sBase64, sFileName, sFileType) {
+          const byteCharacters = atob(sBase64);
+          const byteNumbers = new Array(byteCharacters.length);
+
+          for (let i = 0; i < byteCharacters.length; i++) {
+            byteNumbers[i] = byteCharacters.charCodeAt(i);
+          }
+
+          const byteArray = new Uint8Array(byteNumbers);
+
+          let mimeType = "application/octet-stream";
+          if (sFileType === "PDF") mimeType = "application/pdf";
+          if (sFileType === "pdf") mimeType = "application/pdf";
+          if (sFileType === "png") mimeType = "image/png";
+          if (sFileType === "jpg" || sFileType === "jpeg") mimeType = "image/jpeg";
+          if (sFileType === "txt") mimeType = "text/plain";
+          if (sFileType === "docx") mimeType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+          const blob = new Blob([byteArray], { type: mimeType });
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(blob);
+          link.download = sFileName;
+          link.click();
+          URL.revokeObjectURL(link.href);
+        },
+        onDeleteSelectedFiles: function (oEvent) {
+          const oContext = oEvent.getSource().getBindingContext("AttachmentsModel");
+          const oData = oContext.getObject();
+          const sFileName = oData.fileName;
+
+          MessageBox.confirm(
+            `Delete file '${sFileName}'?`,
+            {
+              actions: [MessageBox.Action.DELETE, MessageBox.Action.CANCEL],
+              onClose: (sAction) => {
+                if (sAction === MessageBox.Action.DELETE) {
+                  this._deleteAttachmentDecision(oData, oContext);
+                }
+              }
+            }
+          );
+        },
+
+        _deleteAttachmentDecision: async function (oData, oContext) {
+          const oView = this.getView();
+          oView.setBusy(true);
+
+          try {
+            // If there's a DB ID -> do the full server delete (OpenText + DB) then remove locally
+            if (oData.ID) {
+              await this._deleteFromOpenText(oData.fileName);
+              await this._deleteFromDbAttachment(oData.ID);
+              this._removeFromJsonModels(oData, oContext);
+              MessageToast.show("File deleted successfully");
+              return;
+            }
+
+            // Otherwise it's only client-side — just remove it locally
+            this._removeFromJsonModels(oData, oContext);
+            MessageToast.show("File deleted successfully");
+          }
+          catch (err) {
+            console.error("Delete error:", err);
+            MessageBox.error("Failed to delete attachment. See console for details.");
+          }
+          finally {
+            oView.setBusy(false);
+          }
+        },
+
+        /* --- helper: delete from OpenText by fileName + parent folder (use parent ID) --- */
+        _deleteFromOpenText: function (fileName) {
+          const parentId = this.getView().getModel("LocalContentHeaderModel").getProperty("/ID");
+          const oDataModel = this.getOwnerComponent().getModel();
+
+          let oData = {
+            folderName: parentId,
+            operation: "D",
+            fileName: fileName,
+            content: ""
+          };
+
+          return new Promise(function (resolve, reject) {
+            oDataModel.create("/OpenTextDocumentSet", oData, {
+              success: function (oData) {
+                resolve(oData);
+              },
+              error: function (oError) {
+                reject(oError);
+              }
+            });
+          });
+        },
+
+        /* --- helper: delete DB attachment by ID (key) --- */
+        _deleteFromDbAttachment: function (sDbId) {
+          const parentId = this.getView().getModel("LocalContentHeaderModel").getProperty("/ID");
+          const oDataModel = this.getOwnerComponent().getModel();
+
+          // Adjust key formatting to match your service metadata (single-key or composite)
+          const sPath = `/LocalContentAttachment_T(ID='${sDbId}',Parentkey_ID='${parentId}')`;
+
+          return new Promise((resolve, reject) => {
+            oDataModel.remove(sPath, {
+              success: resolve,
+              error: reject
+            });
+          });
+        },
+
+        /* --- helper: remove from frontend models (AttachmentsModel and appModel /Attachments) --- */
+        _removeFromJsonModels: function (oData, oContext) {
+          const oAttachmentsModel = this.getView().getModel("AttachmentsModel");
+          const oAppModel = this.getView().getModel("appModel");
+
+          // Remove from AttachmentsModel (list bound to table)
+          const aAttachmentsView = oAttachmentsModel.getData() || [];
+          const iIndexView = aAttachmentsView.indexOf(oContext.getObject());
+          if (iIndexView > -1) {
+            aAttachmentsView.splice(iIndexView, 1);
+            oAttachmentsModel.setData(aAttachmentsView);
+          } else {
+            // fallback: try to find by filename
+            const iFallback = aAttachmentsView.findIndex(x => x.fileName === oData.fileName && x.fileType === oData.fileType);
+            if (iFallback > -1) {
+              aAttachmentsView.splice(iFallback, 1);
+              oAttachmentsModel.setData(aAttachmentsView);
+            }
+          }
+
+          // Remove from appModel /Attachments (where you store content/base64)
+          const aAttachmentsApp = oAppModel.getProperty("/Attachments") || [];
+          const iIndexApp = aAttachmentsApp.findIndex(x => x.fileName === oData.fileName && x.fileType === oData.fileType);
+          if (iIndexApp > -1) {
+            aAttachmentsApp.splice(iIndexApp, 1);
+            oAppModel.setProperty("/Attachments", aAttachmentsApp);
+          }
+        },
+
+        onUomValueHelp: function (oEvent) {
+          this.sInput = oEvent.getSource();
+
+          if (!this.oUOMF4Dialog) {
+            Fragment.load({
+              id: this.getView().getId(),
+              name: "com.kpo.supplierreport.fragments.UOMF4",
+              controller: this,
+            }).then((oDialog) => {
+              this.oUOMF4Dialog = oDialog;
+              this.getView().addDependent(this.oUOMF4Dialog);
+              let oFilter = new Filter(
+                "Spras",
+                FilterOperator.EQ,
+                sap.ui.getCore().getConfiguration().getLanguage().substring(0, 1).toUpperCase()  // Only 'E' instead of 'EN'
+              );
+
+              this.getView().byId("UOM").bindAggregation("items", {
+                path: "ceERPModel>/UOMSet",
+                template: new StandardListItem({
+                  title: "{ceERPModel>Msehi}"
+                }),
+                filters: [oFilter]
+              });
+
+              oDialog.open();
+            });
+          } else {
+            this.oUOMF4Dialog.open();
+          }
+
+        },
+        closeUOM: function () {
+          this.oUOMF4Dialog.close();
+          this.oUOMF4Dialog.destroy();
+          delete this.oUOMF4Dialog;
+
+        },
+
+        onSelectUOM: function (oEvent) {
+          const sItemNumber = oEvent.getParameter("listItem").getTitle();
+          this.sInput.setValue(sItemNumber);
+          this.closeUOM();
+        },
+        onSearchUOM: function (oEvent) {
+          let sSearchString = oEvent.getSource().getValue();
+          sSearchString = sSearchString.replace(/\*/g, "");
+
+          let aFilter = [];
+
+          // Filter for Msehi (UOM)
+          let oFilterMsehi = new Filter("Msehi", FilterOperator.Contains, sSearchString);
+          aFilter.push(oFilterMsehi);
+
+          // Filter for language (English)
+          let oFilterLanguage = new Filter("Spras", FilterOperator.EQ, "E"); // 'E' represents English
+          aFilter.push(oFilterLanguage);
+
+          const oFinalFilter = new Filter(aFilter, true);
+
+          this.byId("UOM").bindItems({
+            path: "ceERPModel>/UOMSet",
+            template: new StandardListItem({
+              title: "{ceERPModel>Msehi}"
+            }),
+            filters: [oFinalFilter]
+          });
+        },
+
+        onGWSValueHelp: function (oEvent) {
+          this.sInput = oEvent.getSource();
+          this.oRowContext = this.sInput.getBindingContext("PurchasedGoodsWorksServiceModel");
+
+          if (!this.oGWSDialog) {
+            Fragment.load({
+              id: this.getView().getId(),
+              name: "com.kpo.supplierreport.fragments.GWSF4",
+              controller: this,
+            }).then((oDialog) => {
+              this.oGWSDialog = oDialog;
+              this.getView().addDependent(this.oGWSDialog);
+
+              this.byId("GWS").bindItems({
+                path: "ceERPModel>/MaterialGroupSet",
+                template: new StandardListItem({
+                  title: "{ceERPModel>Matkl}",
+                  description: "{ceERPModel>Wgbez}"
+                })
+              });
+
+              this.oGWSDialog.open();
+            });
+          } else {
+            this.oGWSDialog.open();
+          }
+        },
 
 
+        closeGWS: function () {
+          if (this.oGWSDialog) {
+            this.oGWSDialog.close();
+            this.oGWSDialog.destroy();
+            this.oGWSDialog = null;
+          }
+        },
+
+        onSelectGWS: function (oEvent) {
+          const sItemNumber = oEvent.getParameter("listItem").getTitle();
+          const sGWSDesc = oEvent.getParameter("listItem").getDescription();
+          this.sInput.setValue(sItemNumber);
+          const oModel = this.getView().getModel("PurchasedGoodsWorksServiceModel");
+
+          let sRowPath = this.oRowContext.getPath();
+          oModel.setProperty(sRowPath + "/gwsDescription", sGWSDesc);
+          this.closeGWS();
+        },
+
+        onSearchGWS: function (oEvent) {
+          let sSearchString = oEvent.getSource().getValue().replace(/\*/g, "");
+
+          let oFilter = new Filter({
+            path: "Matkl",
+            operator: FilterOperator.Contains,
+            value1: sSearchString
+          });
+
+          this.byId("GWS").bindItems({
+            path: "ceERPModel>/MaterialGroupSet",
+            template: new StandardListItem({
+              title: "{ceERPModel>Matkl}",
+              description: "{ceERPModel>Wgbez}"
+            }),
+            filters: [oFilter]
+          });
+        },
+        onCertNoLiveChange: function (oEvent) {
+          let sValue = oEvent.getParameter("value");
+
+          sValue = sValue.replace(/\D/g, "");
+
+          if (sValue.length > 5) {
+            sValue = sValue.substring(0, 5);
+          }
+
+          oEvent.getSource().setValue(sValue);
+        }
 
 
       }

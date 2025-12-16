@@ -16,55 +16,132 @@
                 toggle="onToggle"
             >
                 <f:mainContent>
-                    <form:SimpleForm
-                        id="SimpleFormChange354"
+                    <form:Form
                         editable="true"
-                        layout="ResponsiveGridLayout"
-                        labelSpanXL="2"
-                        labelSpanL="2"
-                        labelSpanM="2"
-                        labelSpanS="12"
-                        adjustLabelSpan="false"
-                        emptySpanXL="5"
-                        emptySpanL="5"
-                        emptySpanM="5"
-                        emptySpanS="0"
-                        columnsXL="1"
-                        columnsL="1"
-                        columnsM="1"
-                        singleContainerFullSize="false"
+                        xmlns:core="sap.ui.core"
+                        xmlns="sap.m"
+                        xmlns:form="sap.ui.layout.form"
                     >
-                        <Label text="{i18n>LocalContentID}" />
-                        <Text text="{LocalContentHeaderModel>/ID}" />
-                        <!-- LC<QuarterOfYear><YEAR><000-999> -->
+                        <form:layout>
+                            <form:ResponsiveGridLayout
+                                labelSpanXL="4"
+                                labelSpanL="4"
+                                labelSpanM="4"
+                                labelSpanS="12"
+                                adjustLabelSpan="false"
+                                emptySpanXL="0"
+                                emptySpanL="3"
+                                emptySpanM="0"
+                                emptySpanS="0"
+                                columnsXL="2"
+                                columnsL="2"
+                                columnsM="1"
+                                singleContainerFullSize="false"
+                            />
+                        </form:layout>
 
-                        <Label text="{i18n>contractNumber}" />
-                        <Text
-                            text="{LocalContentHeaderModel>/contractNumber}"
-                        />
+                        <form:formContainers>
+                            <form:FormContainer>
+                                <form:formElements>
+                                    <!-- Local Content ID -->
+                                    <form:FormElement
+                                        label="{i18n>LocalContentID}"
+                                    >
+                                        <form:fields>
+                                            <Text
+                                                text="{LocalContentHeaderModel>/ID}"
+                                            />
+                                        </form:fields>
+                                    </form:FormElement>
 
-                        <Label text="{i18n>Contract Description}" />
-                        <Text
-                            text="{LocalContentHeaderModel>/contractDescription}"
-                        />
+                                    <!-- Contract Number -->
+                                    <form:FormElement
+                                        label="{i18n>contractNumber}"
+                                    >
+                                        <form:fields>
+                                            <Text
+                                                text="{LocalContentHeaderModel>/contractNumber}"
+                                            />
+                                        </form:fields>
+                                    </form:FormElement>
 
-                        <Label text="{i18n>CompanyName}" />
-                        <Text text="{LocalContentHeaderModel>/supplierName}" />
+                                    <!-- Contract Description -->
+                                    <form:FormElement
+                                        label="{i18n>Contract Description}"
+                                    >
+                                        <form:fields>
+                                            <Text
+                                                text="{LocalContentHeaderModel>/contractDescription}"
+                                            />
+                                        </form:fields>
+                                    </form:FormElement>
 
-                        <Label text="{i18n>reportingPeriod}" />
-                        <Text
-                            text="{LocalContentHeaderModel>/reportingPeriod}"
-                        />
+                                    <!-- Company Name -->
+                                    <form:FormElement
+                                        label="{i18n>CompanyName}"
+                                    >
+                                        <form:fields>
+                                            <Text
+                                                text="{LocalContentHeaderModel>/supplierName}"
+                                            />
+                                        </form:fields>
+                                    </form:FormElement>
 
-                        <Label
-                            text="{i18n>status}"
-                            required="true"
-                        />
-                        <ObjectStatus
-                            text="{LocalContentHeaderModel>/status}"
-                            state="Error"
-                        />
-                    </form:SimpleForm>
+                                    <!-- Reporting Period -->
+                                    <form:FormElement
+                                        label="{i18n>reportingPeriod}"
+                                    >
+                                        <form:fields>
+                                            <Text
+                                                text="{LocalContentHeaderModel>/reportingQuarter} - {LocalContentHeaderModel>/reportingYear}"
+                                            />
+                                        </form:fields>
+                                    </form:FormElement>
+
+                                    <!-- Status -->
+                                    <form:FormElement>
+                                        <form:label>
+                                            <Label
+                                                text="{i18n>status}"
+                                                required="true"
+                                            />
+                                        </form:label>
+                                        <form:fields>
+                                            <ObjectStatus
+                                                text="{LocalContentHeaderModel>/status}"
+                                                state="Error"
+                                            />
+                                        </form:fields>
+                                    </form:FormElement>
+                                </form:formElements>
+                            </form:FormContainer>
+
+                            <form:FormContainer>
+                                <form:formElements>
+                                    <form:FormElement
+                                        label="{i18n>postedInvoicesID}"
+                                    >
+                                        <form:fields>
+                                            <Text
+                                                text="{LocalContentHeaderModel>/invoiceId}"
+                                            />
+                                        </form:fields>
+                                    </form:FormElement>
+
+                                    <form:FormElement
+                                        label="{i18n>postedInvoiceAmount}"
+                                    >
+                                        <form:fields>
+                                            <Text
+                                                text="{LocalContentHeaderModel>/invoiceAmount}"
+                                            />
+                                        </form:fields>
+                                    </form:FormElement>
+                                </form:formElements>
+                            </form:FormContainer>
+                        </form:formContainers>
+                    </form:Form>
+
                     <IconTabBar>
                         <items>
                             <!-- First Tab -->
@@ -114,41 +191,23 @@
                             </IconTabFilter>
                         </items>
                     </IconTabBar>
-                </f:mainContent>
 
-                <!-- <f:items>
-                    <f:SidePanelItem
-                        icon="sap-icon://feedback"
-                        text="{i18n>reviewComments}"
+                    <Panel
+                        id="AttachmentPanel"
+                        expandable="true"
+                        expanded="true"
+                        headerText="{i18n>attachments}"
+                        class="sapUiSmallMarginTop"
                     >
-                        <VBox>
-                            <time:Timeline
-                                id="idTimeline"
-                                enableDoubleSided="true"
-                                groupBy="CreatedAt"
-                                sortOldestFirst="true"
-                                content="{SubmitcommentsModel>/}"
-                            >
-                                <time:content>
-                                    <time:TimelineItem
-                                        id="idTemplateItem"
-                                        dateTime="{SubmitcommentsModel>createdAt}"
-                                        title="{i18n>reviewComments}"
-                                        userName="{SubmitcommentsModel>createdBy}"
-                                        text="{SubmitcommentsModel>Comment}"
-                                    />
-                                </time:content>
-                            </time:Timeline>
-                        </VBox>
-                    </f:SidePanelItem>
-                    <f:SidePanelItem
-                        icon=""
-                        text=""
-                        enabled="false"
-                    />
-                </f:items> -->
+                        <core:Fragment
+                            fragmentName="com.kpo.supplierreport.fragments.AttachmentsTable"
+                            type="XML"
+                        />
+                    </Panel>
+                </f:mainContent>
             </f:SidePanel>
         </content>
+
         <footer>
             <Toolbar>
                 <ToolbarSpacer />
@@ -163,9 +222,9 @@
                     text="{i18n>submitforApproval}"
                     type="Emphasized"
                 />
-                <Button 
-                text="{i18n>Cancel}"
-                press="onCancel"
+                <Button
+                    text="{i18n>Cancel}"
+                    press="onCancel"
                 />
             </Toolbar>
         </footer>

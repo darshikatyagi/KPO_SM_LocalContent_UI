@@ -1,0 +1,86 @@
+<c:FragmentDefinition
+    xmlns:c="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:Plugins="sap.m.plugins"
+    xmlns:upload="sap.m.upload"
+    xmlns:u="sap.ui.unified"
+>
+    <Table
+        id="UploadTable"
+        sticky="ColumnHeaders,HeaderToolbar"
+        width="auto"
+        mode="None"
+        fixedLayout="false"
+        inset="false"
+        autoPopinMode="true"
+        hiddenInPopin="None"
+        items="{path: 'AttachmentsModel>/'}"
+    >
+        <headerToolbar>
+            <Toolbar>
+                <ToolbarSpacer />
+                <u:FileUploader
+                    id="fileUploaderId"
+                    change="onUploadCompleted"
+                    icon="sap-icon://upload"
+                    buttonOnly="true"
+                    enabled="{= ${LocalContentHeaderModel>/status_ID} === '1' || ${LocalContentHeaderModel>/status_ID} === '4' }"
+                />
+                <Button
+                    text="{i18n>save}"
+                    press="onSaveAttachments"
+                    enabled="{= ${LocalContentHeaderModel>/status_ID} === '1' || ${LocalContentHeaderModel>/status_ID} === '4' }"
+                />
+            </Toolbar>
+        </headerToolbar>
+
+        <columns>
+            <Column>
+                <header>
+                    <Label text="{i18n>labelFileName}" />
+                </header>
+            </Column>
+            <Column>
+                <header>
+                    <Label text="{i18n>labelFileType}" />
+                </header>
+            </Column>
+            <Column>
+                <header>
+                    <Label text="{i18n>labelDownload}" />
+                </header>
+            </Column>
+            <Column>
+                <header>
+                    <Label text="{i18n>labelDelete}" />
+                </header>
+            </Column>
+        </columns>
+
+        <items>
+            <ColumnListItem>
+                <cells>
+                    <Link
+                        text="{AttachmentsModel>fileName}"
+                        press="onDownloadAttachment"
+                    />
+                    <Text text="{AttachmentsModel>fileType}" />
+                    <Button
+                        class="sapUiTinyMarginBegin"
+                        type="Transparent"
+                        icon="sap-icon://download"
+                        press="onDownloadAttachment"
+                    />
+                    <Button
+                        class="sapUiTinyMarginBegin"
+                        type="Transparent"
+                        icon="sap-icon://delete"
+                        press="onDeleteSelectedFiles"
+                        enabled="{= ${LocalContentHeaderModel>/status_ID} === '1' || ${LocalContentHeaderModel>/status_ID} === '4' }"
+                    />
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</c:FragmentDefinition>

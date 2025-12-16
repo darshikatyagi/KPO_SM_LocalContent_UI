@@ -18,7 +18,17 @@ sap.ui.define(["./BaseObject"], function (BaseObject) {
       this.contractNumber = data.contractNumber || "";
       this.contractDescription = data.contractDescription || "";
       this.supplierName = data.supplierName || "";
-      this.reportingPeriod = data.reportingPeriod || "";
+      this.reportingYear = data.reportingYear || "";
+      this.invoiceId = data.invoiceId || "";
+      this.invoiceAmount = data.invoiceAmount || "";
+      this.reportingQuarter = data.reportingQuarter || "";
+      this.contractAwardDate = data.contractAwardDate || null;
+      this.contractExpireDate = data.contractExpireDate || null;;
+      this.purchaseType = data.purchaseType || "";
+      this.bin = data.bin || "";
+      this.address = data.address || "";
+      this.totalContractValue = data.totalContractValue || "";
+      this.currencyExchangeRate = data.currencyExchangeRate || "";
       this.status = data.statusDesc || "";
       this.status_ID = data.status_ID || "";
     },

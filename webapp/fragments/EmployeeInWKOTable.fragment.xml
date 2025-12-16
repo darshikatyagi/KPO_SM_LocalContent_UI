@@ -95,7 +95,7 @@
                     />
                 </table:template>
             </table:Column>
-            <table:Column width="8rem">
+            <!-- <table:Column width="8rem">
                 <Label text="{i18n>comment}" />
                 <table:template>
                     <Input
@@ -103,7 +103,7 @@
                         editable="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
                     />
                 </table:template>
-            </table:Column>
+            </table:Column> -->
         </table:columns>
     </table:Table>
 </core:FragmentDefinition>

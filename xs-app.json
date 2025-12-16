@@ -3,6 +3,20 @@
   "authenticationMethod": "route",
   "routes": [
     {
+      "source": "^/sap/opu/odata/sap/ZGW_AR010_SA_COSTESTIMATE_SRV/(.*)$",
+      "target": "/sap/opu/odata/sap/ZGW_AR010_SA_COSTESTIMATE_SRV/$1",
+      "destination": "KT1-EXTEN",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/sap/opu/odata/sap/ZGW_AR024_LOCAL_CONTENT_SRV/(.*)$",
+      "target": "/sap/opu/odata/sap/ZGW_AR024_LOCAL_CONTENT_SRV/$1",
+      "destination": "PB1",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+    {
       "source": "^/odata/v2/lc/(.*)$",
       "target": "/odata/v2/lc/$1",
       "destination": "AR024_SM_LOCAL_CONTENT_BACKEND",

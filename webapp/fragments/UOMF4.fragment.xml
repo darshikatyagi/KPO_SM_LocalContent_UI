@@ -1,0 +1,32 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        title="{i18n>UomDialogTitle}"
+        contentWidth="30%"
+    >
+        <content>
+            <SearchField
+                change=".onSearchUOM"
+                width="95%"
+                class="sapUiTinyMarginBegin "
+            />
+            <List
+                id="UOM"
+                selectionChange=".onSelectUOM"
+                mode="SingleSelectLeft"
+                noDataText="{i18n>noDataSearchText}"
+                growing="true"
+                growingThreshold="50"
+                includeItemInSelection="true"
+            />
+        </content>
+        <endButton>
+            <Button
+                text="{i18n>btnCancel}"
+                press=".closeUOM"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
