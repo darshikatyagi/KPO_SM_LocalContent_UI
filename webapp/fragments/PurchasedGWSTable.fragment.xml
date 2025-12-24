@@ -310,7 +310,7 @@
                 <Label text="{i18n>%ofLcInGoods}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${LocalContentHeaderModel>/contractSubject} === 'Goods'}"
                         value="{
                         path:'PurchasedGoodsWorksServiceModel>localContentGoods',
                         type: 'sap.ui.model.type.Float',
@@ -324,7 +324,7 @@
                 <Label text="{i18n>%ofLcInWs}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${LocalContentHeaderModel>/contractSubject} === 'Services'}"
                         value="{
                         path:'PurchasedGoodsWorksServiceModel>localContentServices',
                         type: 'sap.ui.model.type.Float',

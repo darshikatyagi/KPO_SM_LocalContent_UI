@@ -12,7 +12,7 @@
     {
       "source": "^/sap/opu/odata/sap/ZGW_AR024_LOCAL_CONTENT_SRV/(.*)$",
       "target": "/sap/opu/odata/sap/ZGW_AR024_LOCAL_CONTENT_SRV/$1",
-      "destination": "PB1",
+      "destination": "KT1-EXTEN",
       "authenticationType": "xsuaa",
       "csrfProtection": false
     },

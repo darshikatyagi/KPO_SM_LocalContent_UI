@@ -212,16 +212,25 @@
             <Toolbar>
                 <ToolbarSpacer />
                 <Button
-                    enabled="{= ${appModel>/purchaseGWSMode} === 'Display' 
-               &amp;&amp; ${appModel>/lcCalculationMode} === 'Display' 
-               &amp;&amp; ${appModel>/contractorEmployeesMode} === 'Display' 
-               &amp;&amp; ${appModel>/rokCtzEmployeesMode} === 'Display' 
-               &amp;&amp; ${appModel>/employeesInWkoMode} === 'Display'
-               &amp;&amp; ( ${LocalContentHeaderModel>/status_ID} === '1' || ${LocalContentHeaderModel>/status_ID} === '4' ) }"
+                    enabled="{=
+        ${appModel>/purchaseGWSMode} === 'Display'
+        &amp;&amp; (
+            ${appModel>/lcCalculationMode} === 'Display'
+            || ${LocalContentHeaderModel>/contractSubject} === 'Services'
+        )
+        &amp;&amp; ${appModel>/contractorEmployeesMode} === 'Display'
+        &amp;&amp; ${appModel>/rokCtzEmployeesMode} === 'Display'
+        &amp;&amp; ${appModel>/employeesInWkoMode} === 'Display'
+        &amp;&amp; (
+            ${LocalContentHeaderModel>/status_ID} === '1'
+            || ${LocalContentHeaderModel>/status_ID} === '4'
+        )
+    }"
                     press="onSubmitForApproval"
                     text="{i18n>submitforApproval}"
                     type="Emphasized"
                 />
+
                 <Button
                     text="{i18n>Cancel}"
                     press="onCancel"

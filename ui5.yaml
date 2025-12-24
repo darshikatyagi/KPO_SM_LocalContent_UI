@@ -17,11 +17,11 @@ server:
           url: https://ui5.sap.com
         backend:
           - path: /sap/opu/odata/
-            destination: PB1
+            destination: KT1-EXTEN
           - path: /sap/opu/odata/
             destination: KT1-EXTEN
           - path: /odata/v2/lc/
-            url: http://localhost:4004
+            url: http://localhost:4004/
           - path: /odata
             destination: AR007_CM_eSign_Backend
             

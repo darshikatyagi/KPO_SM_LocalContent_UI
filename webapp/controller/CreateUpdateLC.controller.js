@@ -103,9 +103,10 @@ sap.ui.define(
               ].join(","),
             },
             success: function (oData) {
+         
               // Set Header
               LocalContentHeaderModel.setData(new LocalContentHeader(oData));
-              debugger
+      
               let sStatus = oData.status_ID
 
               // Purchased GWS
@@ -2083,7 +2084,6 @@ sap.ui.define(
             let aAttachments = oModel.getProperty("/Attachments") || [];
             aAttachments.push(oPayload);
             oModel.setProperty("/Attachments", aAttachments);
-            debugger
 
             let oPayloadWithoutContent = {
               fileName: oFile.name,

@@ -17,6 +17,7 @@ sap.ui.define(["./BaseObject"], function (BaseObject) {
       // Business fields
       this.contractNumber = data.contractNumber || "";
       this.contractDescription = data.contractDescription || "";
+      this.contractSubject = data.contractSubject || "";
       this.supplierName = data.supplierName || "";
       this.reportingYear = data.reportingYear || "";
       this.invoiceId = data.invoiceId || "";
