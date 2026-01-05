@@ -3,6 +3,7 @@
     xmlns:core="sap.ui.core"
     class="sapUiSizeCompact"
     xmlns:table="sap.ui.table"
+    xmlns:unified="sap.ui.unified"
 >
     <table:Table
         id="idlccalculationtable"
@@ -12,6 +13,17 @@
         <table:extension>
             <OverflowToolbar>
                 <ToolbarSpacer />
+                <unified:FileUploader
+                    id="lcExcelUploader"
+                    visible="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                    icon="sap-icon://attachment-e-pub"
+                    buttonText="{i18n>inportFromExcel}"
+                    fileType="xlsx,xls"
+                    useMultipart="false"
+                    buttonOnly="true"
+                    change="onExcelFileChange"
+                />
+
                 <Button
                     visible="{= ${appModel>/lcCalculationMode} === 'Edit'}"
                     text="{i18n>ManualSign}"

@@ -16,34 +16,7 @@ sap.ui.define(
           var oModel = new JSONModel();
           oModel.setData({
             Suppliers: [
-              // {
-              //   SupplierId: "S000001",
-              //   SupplierName: "ABC Industries",
-              //   ContractNumber: "CW1001",
-              //   ContractDescription: "Supply of raw materials",
-              //   ContractDate: "2025-02-15",
-              // },
-              // {
-              //   SupplierId: "S000002",
-              //   SupplierName: "XYZ Manufacturing",
-              //   ContractNumber: "CW1002",
-              //   ContractDescription: "Maintenance services",
-              //   ContractDate: "2025-03-05",
-              // },
-              // {
-              //   SupplierId: "S000003",
-              //   SupplierName: "Global Traders",
-              //   ContractNumber: "CW1003",
-              //   ContractDescription: "Logistics and shipping",
-              //   ContractDate: "2025-01-20",
-              // },
-              // {
-              //   SupplierId: "S000004",
-              //   SupplierName: "Tech Solutions Ltd.",
-              //   ContractNumber: "CW1004",
-              //   ContractDescription: "IT infrastructure support",
-              //   ContractDate: "2025-02-28",
-              // },
+              
             ],
           });
 
@@ -77,7 +50,6 @@ sap.ui.define(
               purchaseType: oObj.purchaseType,
               bin: oObj.bin,
               address: oObj.address,
-              // totalContractValue: oObj.totalContractValue,
               currencyExchangeRate: "",
             };
           });
@@ -96,7 +68,6 @@ sap.ui.define(
 
           } catch (error) {
             this.getView().setBusy(false);
-            console.error("Error while sending requests:", error);
             MessageToast.show("Error while sending one or more requests.");
           }
         },
@@ -109,11 +80,9 @@ sap.ui.define(
           return new Promise((resolve, reject) => {
             oModel.create("/LocalContentHeader_T", oPayload, {
               success: function (oResponse) {
-                console.log("Created:", oResponse);
                 resolve(oResponse);
               },
               error: function (oError) {
-                console.error("Error creating entry:", oError);
                 reject(oError);
               }
             });
@@ -176,7 +145,6 @@ sap.ui.define(
 
             error: function (oError) {
               oView.setBusy(false);
-              console.error("Read failed:", oError);
               MessageBox.error("Failed to fetch invoice data.");
             }.bind(this)
           });

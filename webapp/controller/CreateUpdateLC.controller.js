@@ -103,10 +103,10 @@ sap.ui.define(
               ].join(","),
             },
             success: function (oData) {
-         
+
               // Set Header
               LocalContentHeaderModel.setData(new LocalContentHeader(oData));
-      
+
               let sStatus = oData.status_ID
 
               // Purchased GWS
@@ -684,7 +684,6 @@ sap.ui.define(
                 oODataModel.create("/PurchasedGoodsWorksService_T", oPayload, {
                   groupId: "batchSave",
                   success: function (oCreated, oResponse) {
-                    console.log("Child created", oCreated);
                     oChild.ID = oCreated.ID;
                   },
                   error: function (err) { throw new Error(err.message || "Error creating child"); }
@@ -698,7 +697,7 @@ sap.ui.define(
                   "')";
                 oODataModel.update(sPath, oPayload, {
                   groupId: "batchSave",
-                  success: function () { console.log("Child updated:", sPath); },
+                  success: function () {  },
                   error: function (err) { throw new Error(err.message || "Error updating child"); }
                 });
               }
@@ -1039,7 +1038,6 @@ sap.ui.define(
                 oODataModel.create("/ROKCitizen_T", oPayload, {
                   groupId: "batchSave",
                   success: function (oCreated, oResponse) {
-                    console.log("Child created", oCreated);
                     oChild.ID = oCreated.ID;
                   },
                   error: function (err) { throw new Error(err.message || "Error creating child"); }
@@ -1054,7 +1052,7 @@ sap.ui.define(
                   "')";
                 oODataModel.update(sPath, oPayload, {
                   groupId: "batchSave",
-                  success: function () { console.log("Child updated:", sPath); },
+                  success: function () {  },
                   error: function (err) { throw new Error(err.message || "Error updating child"); }
                 });
               }
@@ -1190,7 +1188,6 @@ sap.ui.define(
                 oODataModel.create("/KPOEmployeesWKO_T", oPayload, {
                   groupId: "batchSave",
                   success: function (oCreated, oResponse) {
-                    console.log("Child created", oCreated);
                     oChild.ID = oCreated.ID;
                   },
                   error: function (err) { throw new Error(err.message || "Error creating child"); }
@@ -1205,7 +1202,7 @@ sap.ui.define(
                   "')";
                 oODataModel.update(sPath, oPayload, {
                   groupId: "batchSave",
-                  success: function () { console.log("Child updated:", sPath); },
+                  success: function () {  },
                   error: function (err) { throw new Error(err.message || "Error updating child"); }
                 });
               }
@@ -1371,7 +1368,6 @@ sap.ui.define(
                 oODataModel.create("/LCCalculation_T", oPayload, {
                   groupId: "batchSave",
                   success: function (oCreated, oResponse) {
-                    console.log("Child created", oCreated);
                     oChild.ID = oCreated.ID;
                   },
                   error: function (err) { throw new Error(err.message || "Error creating child"); }
@@ -1385,7 +1381,7 @@ sap.ui.define(
                   "')";
                 oODataModel.update(sPath, oPayload, {
                   groupId: "batchSave",
-                  success: function () { console.log("Child updated:", sPath); },
+                  success: function () {  },
                   error: function (err) { throw new Error(err.message || "Error updating child"); }
                 });
               }
@@ -2487,7 +2483,83 @@ sap.ui.define(
           }
 
           oEvent.getSource().setValue(sValue);
+        },
+        _loadSheetJS: function () {
+          return new Promise((resolve, reject) => {
+            if (window.XLSX) {
+              resolve();
+              return;
+            }
+
+            const script = document.createElement("script");
+            script.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+            script.onload = () => resolve();
+            script.onerror = () => reject("Failed to load XLSX library");
+            document.head.appendChild(script);
+          });
+        },
+
+        onExcelFileChange: async function (oEvent) {
+          const oUploader = oEvent.getSource();
+          const file = oEvent.getParameter("files")[0];
+          if (!file) {
+            return;
+          }
+
+          try {
+            await this._loadSheetJS();
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              const data = e.target.result;
+
+              const workbook = XLSX.read(data, { type: "binary" });
+              const sheetName = workbook.SheetNames[0];
+              const worksheet = workbook.Sheets[sheetName];
+
+              const aExcelData = XLSX.utils.sheet_to_json(worksheet);
+              this._mapExcelDataToTable(aExcelData);
+
+              oUploader.clear();
+            };
+
+            reader.readAsBinaryString(file);
+
+          } catch (err) {
+            sap.m.MessageBox.error("Unable to load Excel parser library");
+            oUploader.clear();
+          }
+        },
+
+
+        _mapExcelDataToTable: function (aExcelData) {
+          const oModel = this.getView().getModel("LCCalculationModel");
+          let aTableData = oModel.getData() || [];
+
+          aExcelData.forEach(oRow => {
+            aTableData.push({
+              contractName: oRow["Company Name"],
+              goodsWorksServiceName: oRow["Goods/Service"],
+              unit: oRow["UOM"],
+              purchaseVolumePhysical: oRow["Volume"],
+              actualPurchaseValue: oRow["Actual Value"],
+              mi: oRow["MI"],
+              rj: oRow["RJ"],
+              localContentValue: oRow["Local Content Value"],
+              localContentServicePerc: oRow["LC %"],
+              manufacturerName: oRow["Manufacturer"],
+              manufacturerBIN_IIN: oRow["BIN"],
+              stKzCertificateNo: oRow["Certificate No"],
+              stKzCertificateDate: oRow["Certificate Date"] ? new Date(oRow["Certificate Date"]) : null,
+              gwsCodeSkp: oRow["GWS Code"],
+              manufacturerRegion: oRow["Region"]
+            });
+          });
+
+          oModel.setData(aTableData);
+          oModel.refresh(true);
         }
+
 
 
       }
