@@ -16,10 +16,10 @@ server:
             - /test-resources
           url: https://ui5.sap.com
         backend:
-          - path: /sap/opu/odata/
-            destination: KT1-EXTEN
-          - path: /sap/opu/odata/
-            destination: KT1-EXTEN
+          - path: /sap
+            destination: PB1
+          - path: /sap
+            destination: PB1
           - path: /odata/v2/lc/
             url: http://localhost:4004/
           - path: /odata

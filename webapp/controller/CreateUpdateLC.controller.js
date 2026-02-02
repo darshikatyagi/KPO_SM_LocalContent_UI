@@ -52,6 +52,28 @@ sap.ui.define(
           this.getRouter()
             .getRoute("DisplayLC")
             .attachMatched(this._onDisplayRouterMatched, this);
+          this._callSecurityRolesAction();
+        },
+        _callSecurityRolesAction: function () {
+          let oModel = this.getOwnerComponent().getModel();
+          oModel.callFunction("/securityAction", {
+            method: "POST",
+            success: function (oData) {
+              console.log("Security roles data", oData)
+              let securityRoles = JSON.parse(oData.securityAction)
+              if (
+                securityRoles.Create === true 
+              ) {
+                this.getView().getModel("appModel").setProperty("/Mode", "Display")
+              }
+              else {
+                this.getView().getModel("appModel").setProperty("/Mode", "Edit")
+              }
+            }.bind(this),
+            error: function (oError) {
+              console.error("Action call failed:", oError);
+            }
+          });
         },
         _initializeLocalModels: function () {
           let LocalContentHeaderModel = new JSONModel(new LocalContentHeader());
@@ -697,7 +719,7 @@ sap.ui.define(
                   "')";
                 oODataModel.update(sPath, oPayload, {
                   groupId: "batchSave",
-                  success: function () {  },
+                  success: function () { },
                   error: function (err) { throw new Error(err.message || "Error updating child"); }
                 });
               }
@@ -1052,7 +1074,7 @@ sap.ui.define(
                   "')";
                 oODataModel.update(sPath, oPayload, {
                   groupId: "batchSave",
-                  success: function () {  },
+                  success: function () { },
                   error: function (err) { throw new Error(err.message || "Error updating child"); }
                 });
               }
@@ -1202,7 +1224,7 @@ sap.ui.define(
                   "')";
                 oODataModel.update(sPath, oPayload, {
                   groupId: "batchSave",
-                  success: function () {  },
+                  success: function () { },
                   error: function (err) { throw new Error(err.message || "Error updating child"); }
                 });
               }
@@ -1381,7 +1403,7 @@ sap.ui.define(
                   "')";
                 oODataModel.update(sPath, oPayload, {
                   groupId: "batchSave",
-                  success: function () {  },
+                  success: function () { },
                   error: function (err) { throw new Error(err.message || "Error updating child"); }
                 });
               }

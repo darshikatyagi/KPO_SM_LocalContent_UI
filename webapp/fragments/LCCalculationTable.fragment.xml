@@ -8,14 +8,14 @@
     <table:Table
         id="idlccalculationtable"
         rows="{LCCalculationModel>/}"
-        selectionMode="{= ${appModel>/lcCalculationMode} === 'Edit' ? 'MultiToggle' : 'None'}"
+        selectionMode="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit' ? 'MultiToggle' : 'None'}"
     >
         <table:extension>
             <OverflowToolbar>
                 <ToolbarSpacer />
                 <unified:FileUploader
                     id="lcExcelUploader"
-                    visible="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                    visible="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://attachment-e-pub"
                     buttonText="{i18n>inportFromExcel}"
                     fileType="xlsx,xls"
@@ -25,32 +25,32 @@
                 />
 
                 <Button
-                    visible="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                    visible="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     text="{i18n>ManualSign}"
                     press="onManualSignLCCalculation"
                     type="Emphasized"
                 />
                 <Button
-                    visible="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                    visible="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     text="{i18n>Preview}"
                     type="Emphasized"
                     press="onPreviewLCCalculation"
                 />
                 <Button
-                    visible="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                    visible="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://save"
                     text="{i18n>saveTableEntries}"
                     type="Success"
                     press="onSaveLCCalculation"
                 />
                 <Button
-                    visible="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                    visible="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://add"
                     text="{i18n>addNewRow}"
                     press="onAddLCCalculation"
                 />
                 <Button
-                    visible="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                    visible="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://delete"
                     text="{i18n>deleteRow}"
                     press="onDeleteLCCalculation"
@@ -70,7 +70,7 @@
                 <Label text="{i18n>companyName}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{LCCalculationModel>contractName}"
                     />
                 </table:template>
@@ -80,7 +80,7 @@
                 <Label text="{i18n>nameofGoodandService}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{LCCalculationModel>goodsWorksServiceName}"
                     />
                 </table:template>
@@ -90,7 +90,7 @@
                 <Label text="{i18n>uom}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{LCCalculationModel>unit}"
                     />
                 </table:template>
@@ -100,7 +100,7 @@
                 <Label text="{i18n>volumeofPurchase}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>purchaseVolumePhysical', type:'sap.ui.model.type.Float', formatOptions:{ minFractionDigits:3, maxFractionDigits:3 } }"
                     />
                 </table:template>
@@ -110,7 +110,7 @@
                 <Label text="{i18n>actualVolumeExVAT}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>actualPurchaseValue', type:'sap.ui.model.type.Float', formatOptions:{ minFractionDigits:3, maxFractionDigits:3 } }"
                     />
                 </table:template>
@@ -120,7 +120,7 @@
                 <Label text="{i18n>localContentMI}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>mi', type:'sap.ui.model.type.Float', formatOptions:{ minFractionDigits:3, maxFractionDigits:3 } }"
                     />
                 </table:template>
@@ -130,7 +130,7 @@
                 <Label text="{i18n>localContentRJ}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>rj', type:'sap.ui.model.type.Float', formatOptions:{ minFractionDigits:3, maxFractionDigits:3 } }"
                     />
                 </table:template>
@@ -140,7 +140,7 @@
                 <Label text="{i18n>localContentInThousandTenge}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>localContentValue', type:'sap.ui.model.type.Float', formatOptions:{ minFractionDigits:3, maxFractionDigits:3 } }"
                     />
                 </table:template>
@@ -150,7 +150,7 @@
                 <Label text="{i18n>localContentinGoodsPercentage}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>localContentServicePerc', type:'sap.ui.model.type.Float', formatOptions:{ minFractionDigits:2, maxFractionDigits:2 } }"
                     />
                 </table:template>
@@ -160,7 +160,7 @@
                 <Label text="{i18n>localGoodsManufacturer}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{LCCalculationModel>manufacturerName}"
                     />
                 </table:template>
@@ -170,7 +170,7 @@
                 <Label text="{i18n>localGoodsManufacturerBin}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{LCCalculationModel>manufacturerBIN_IIN}"
                     />
                 </table:template>
@@ -180,7 +180,7 @@
                 <Label text="{i18n>localGoodsCertNum}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{LCCalculationModel>stKzCertificateNo}"
                     />
                 </table:template>
@@ -190,7 +190,7 @@
                 <Label text="{i18n>localGoodsCertIssueDate}" />
                 <table:template>
                     <DatePicker
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{ path:'LCCalculationModel>stKzCertificateDate', type:'sap.ui.model.type.Date', formatOptions:{ style:'medium' } }"
                     />
                 </table:template>
@@ -200,7 +200,7 @@
                 <Label text="{i18n>GWSCodeSCP}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{LCCalculationModel>gwsCodeSkp}"
                     />
                 </table:template>
@@ -210,7 +210,7 @@
                 <Label text="{i18n>regionofManufacturer}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/lcCalculationMode} === 'Edit'}"
+                        editable="{= ${appModel>/lcCalculationMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{LCCalculationModel>manufacturerRegion}"
                     />
                 </table:template>

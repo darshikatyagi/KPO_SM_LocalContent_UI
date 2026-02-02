@@ -7,38 +7,38 @@
     <table:Table
         id="idcontractortable"
         rows="{ContractorEmployeesModel>/}"
-        selectionMode="{= ${appModel>/contractorEmployeesMode} === 'Edit' ? 'MultiToggle' : 'None'}"
+        selectionMode="{= ${appModel>/contractorEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit' ? 'MultiToggle' : 'None'}"
     >
         <table:extension>
             <OverflowToolbar>
                 <ToolbarSpacer />
                 <Button
-                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     text="{i18n>ManualSign}"
                     press="onManualSignContractorEmployees"
                     type="Emphasized"
                 />
                 <Button
-                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     text="{i18n>Preview}"
                     type="Emphasized"
                     press="onPreviewContractorEmployees"
                 />
                 <Button
-                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://save"
                     text="{i18n>saveTableEntries}"
                     type="Success"
                     press="onSaveContractorReportT"
                 />
                 <Button
-                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://add"
                     text="{i18n>addNewRow}"
                     press="onAddContractorReportT"
                 />
                 <Button
-                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                    visible="{= ${appModel>/contractorEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://delete"
                     text="{i18n>deleteRow}"
                     press="onDeleteContractorReportT"
@@ -59,7 +59,7 @@
                 <table:template>
                     <Input
                         value="{ContractorEmployeesModel>contractorName}"
-                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column>
@@ -68,7 +68,7 @@
                 <table:template>
                     <Input
                         value="{ContractorEmployeesModel>totalEmployees}"
-                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column>
@@ -77,7 +77,7 @@
                 <table:template>
                     <Input
                         value="{ContractorEmployeesModel>rokCitizenEmployees}"
-                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column>
@@ -86,7 +86,7 @@
                 <table:template>
                     <Input
                         value="{ContractorEmployeesModel>foreignEmployees}"
-                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column>
@@ -95,7 +95,7 @@
                 <table:template>
                     <Input
                         value="{ContractorEmployeesModel>comment}"
-                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit'}"
+                        editable="{= ${appModel>/contractorEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column> -->

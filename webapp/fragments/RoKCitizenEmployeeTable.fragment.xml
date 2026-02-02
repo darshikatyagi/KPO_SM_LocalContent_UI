@@ -7,38 +7,38 @@
     <table:Table
         id="idRokctznemployeetable"
         rows="{ROKCitizenModel>/}"
-        selectionMode="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' ? 'MultiToggle' : 'None'}"
+        selectionMode="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit' ? 'MultiToggle' : 'None'}"
     >
         <table:extension>
             <OverflowToolbar>
                 <ToolbarSpacer />
                 <Button
-                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     text="{i18n>ManualSign}"
                     press="onManualSignRokCtzEmployees"
                     type="Emphasized"
                 />
                 <Button
-                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     text="{i18n>Preview}  "
                     type="Emphasized"
                     press="onPreviewRokctznEmployee"
                 />
                 <Button
-                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://save"
                     text="{i18n>saveTableEntries}"
                     type="Success"
                     press="onSaveRokctnemployee"
                 />
                 <Button
-                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://add"
                     text="{i18n>addNewRow}"
                     press="onAddRokCtznEmployee"
                 />
                 <Button
-                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                    visible="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://delete"
                     text="{i18n>deleteRow}"
                     press="onDeleteRokctnemployee"
@@ -58,7 +58,7 @@
                 <table:template>
                     <Input
                         value="{ROKCitizenModel>companyName}"
-                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column>
@@ -67,7 +67,7 @@
                 <table:template>
                     <DatePicker
                         value="{ path:'ROKCitizenModel>reportingPeriod', type:'sap.ui.model.type.Date', formatOptions:{ style:'medium' } }"
-                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column> -->
@@ -75,7 +75,7 @@
                 <Label text="{i18n>totalPayrollEmployePercentage}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{path:'ROKCitizenModel>totalPayrollPercent', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}"
                     />
                 </table:template>
@@ -84,7 +84,7 @@
                 <Label text="{i18n>shareofRokCitizenEmployePayroll}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{path:'ROKCitizenModel>kazakhCitizenPayrollPercent', type: 'sap.ui.model.type.Float', formatOptions: {minFractionDigits: 2, maxFractionDigits: 2}}"
                     />
                 </table:template>
@@ -94,7 +94,7 @@
                 <table:template>
                     <Input
                         value="{ROKCitizenModel>comment}"
-                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit'}"
+                        editable="{= ${appModel>/rokCtzEmployeesMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column> -->

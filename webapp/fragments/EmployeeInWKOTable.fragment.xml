@@ -7,38 +7,38 @@
     <table:Table
         id="idEmployeeInWKOTtable"
         rows="{KPOEmployeesWKOModel>/}"
-        selectionMode="{= ${appModel>/employeesInWkoMode} === 'Edit' ? 'MultiToggle' : 'None'}"
+        selectionMode="{= ${appModel>/employeesInWkoMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit' ? 'MultiToggle' : 'None'}"
     >
         <table:extension>
             <OverflowToolbar>
                 <ToolbarSpacer />
                 <Button
-                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     text="{i18n>ManualSign}"
                     press="onManualSignEmployeesInWko"
                     type="Emphasized"
                 />
                 <Button
-                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     text="{i18n>Preview}"
                     type="Emphasized"
                     press="onPreviewEmployeeInWKOT"
                 />
                 <Button
-                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://save"
                     text="{i18n>saveTableEntries}"
                     type="Success"
                     press="onSaveEmployeeInWKOT"
                 />
                 <Button
-                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://add"
                     text="{i18n>addNewRow}"
                     press="onAddEmployeeInWKOT"
                 />
                 <Button
-                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                    visible="{= ${appModel>/employeesInWkoMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     icon="sap-icon://delete"
                     text="{i18n>deleteRow}"
                     press="onDeleteEmployeeInWKOT"
@@ -57,7 +57,7 @@
                 <Label text="{i18n>contractorName}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{KPOEmployeesWKOModel>contractorName}"
                     />
                 </table:template>
@@ -72,7 +72,7 @@
                 <Label text="{i18n>totalEmployee}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{KPOEmployeesWKOModel>totalEmployees}"
                     />
                 </table:template>
@@ -81,7 +81,7 @@
                 <Label text="{i18n>rokEmployeeInvolvedInWKO}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{KPOEmployeesWKOModel>rokCitizenEmployeesWKO}"
                     />
                 </table:template>
@@ -90,7 +90,7 @@
                 <Label text="{i18n>foreignEmployeeInvolvedInWKO}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{KPOEmployeesWKOModel>foreignEmployeesWKO}"
                     />
                 </table:template>
@@ -100,7 +100,7 @@
                 <table:template>
                     <Input
                         value="{KPOEmployeesWKOModel>comment}"
-                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit'}"
+                        editable="{= ${appModel>/employeesInWkoMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column> -->

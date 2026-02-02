@@ -2,7 +2,32 @@ sap.ui.define(["sap/ui/core/mvc/Controller"], function (BaseController) {
   "use strict";
 
   return BaseController.extend("com.kpo.supplierreport.controller.Home", {
-    onInit: function () { },
+    onInit: function () {
+      this._callSecurityRolesAction();
+    },
+    _callSecurityRolesAction: function () {
+      let oModel = this.getOwnerComponent().getModel();
+      oModel.callFunction("/securityAction", {
+        method: "POST",
+        success: function (oData) {
+          console.log("Security roles data", oData)
+          let securityRoles = JSON.parse(oData.securityAction)
+          if (
+            securityRoles.Update === true &&
+            securityRoles.Workflow === true &&
+            !securityRoles.Create 
+          ) {
+            this.getView().getModel("appModel").setProperty("/ModeManualTrigger", "Invisible")
+          }
+          else{
+            this.getView().getModel("appModel").setProperty("/ModeManualTrigger", "Visible")
+          }
+        }.bind(this),
+        error: function (oError) {
+          console.error("Action call failed:", oError);
+        }
+      });
+    },
     onCreateButtonPress: function () {
       this.getOwnerComponent().getRouter().navTo("CreateLC");
     },

@@ -7,19 +7,19 @@
     <table:Table
         id="purchasedGoodsWorksServiceTable"
         rows="{PurchasedGoodsWorksServiceModel>/}"
-        selectionMode="{= ${appModel>/purchaseGWSMode} === 'Edit' ? 'MultiToggle' : 'None'}"
+        selectionMode="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit' ? 'MultiToggle' : 'None'}"
     >
         <table:extension>
             <OverflowToolbar>
                 <ToolbarSpacer />
                 <Button
-                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     text="{i18n>ManualSign}"
                     press="onManualSignPurchasedGWS"
                     type="Emphasized"
                 />
                 <Button
-                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     text="{i18n>Preview}"
                     press="onPreviewPurchasedGWS"
                     type="Emphasized"
@@ -32,19 +32,19 @@
                     text="{i18n>saveTableEntries}"
                     type="Success"
                     press="onSavePurchasedGWS"
-                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                 />
                 <Button
                     icon="sap-icon://add"
                     text="{i18n>addNewRow}"
                     press="onAddRowForPurchasedGWS"
-                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                 />
                 <Button
                     icon="sap-icon://delete"
                     text="{i18n>deleteRow}"
                     press="onDeleteRowForPurchasedGWS"
-                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                    visible="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                 />
                 <Button
                     id="PreviewPurchaseGWS"
@@ -62,7 +62,7 @@
                 <table:template>
                     <Input
                         value="{PurchasedGoodsWorksServiceModel>purchaseCode}"
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     />
                 </table:template>
             </table:Column>
@@ -92,7 +92,7 @@
                 <table:template>
                     <ComboBox
                         selectedKey="{PurchasedGoodsWorksServiceModel>contractSubject}"
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                     >
                         <core:Item
                             key="0"
@@ -142,7 +142,7 @@
                 <Label text="{i18n>totalContractValue}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{
                         path:'PurchasedGoodsWorksServiceModel>totalContractValue',
                         type: 'sap.ui.model.type.Float',
@@ -156,7 +156,7 @@
                 <Label text="{i18n>legalEntity}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>supplierEntityForm}"
                     />
                 </table:template>
@@ -166,7 +166,7 @@
                 <Label text="{i18n>country}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>countryOfResidency}"
                     />
                 </table:template>
@@ -206,7 +206,7 @@
                 <Label text="{i18n>gwsCode}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>gwsCode}"
                         showValueHelp="true"
                         valueHelpRequest="onGWSValueHelp"
@@ -218,7 +218,7 @@
                 <Label text="{i18n>gwsDesc}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>gwsDescription}"
                     />
                 </table:template>
@@ -228,7 +228,7 @@
                 <Label text="{i18n>uom}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>unitMeasureCode}"
                         showValueHelp="true"
                         valueHelpRequest="onUomValueHelp"
@@ -240,7 +240,7 @@
                 <Label text="{i18n>scope}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>procurementScopeVolume}"
                     />
                 </table:template>
@@ -250,7 +250,7 @@
                 <Label text="{i18n>actualAmount}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{
                         path:'PurchasedGoodsWorksServiceModel>actualProcurementAmount',
                         type: 'sap.ui.model.type.Float',
@@ -274,7 +274,7 @@
                 <Label text="{i18n>lcGoodsManufbin}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>localManufacturerBIN_IIN}"
                     />
                 </table:template>
@@ -284,7 +284,7 @@
                 <Label text="{i18n>ctKzCertNum}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>ctKzCertificateNo}"
                         maxLength="5"
                         liveChange=".onCertNoLiveChange"
@@ -296,7 +296,7 @@
                 <Label text="{i18n>dateofCertIssue}" />
                 <table:template>
                     <DatePicker
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{ 
                 path:'PurchasedGoodsWorksServiceModel>ctKzCertificateDate', 
                 type:'sap.ui.model.type.Date', 
@@ -310,7 +310,7 @@
                 <Label text="{i18n>%ofLcInGoods}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${LocalContentHeaderModel>/contractSubject} === 'Goods'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit' &amp;&amp; ${PurchasedGoodsWorksServiceModel>contractSubject} === '0'}"
                         value="{
                         path:'PurchasedGoodsWorksServiceModel>localContentGoods',
                         type: 'sap.ui.model.type.Float',
@@ -324,7 +324,7 @@
                 <Label text="{i18n>%ofLcInWs}" />
                 <table:template>
                     <Input
-                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${LocalContentHeaderModel>/contractSubject} === 'Services'}"
+                        editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit' &amp;&amp; (${PurchasedGoodsWorksServiceModel>contractSubject} === '2' || ${PurchasedGoodsWorksServiceModel>contractSubject} === '1') }"
                         value="{
                         path:'PurchasedGoodsWorksServiceModel>localContentServices',
                         type: 'sap.ui.model.type.Float',
