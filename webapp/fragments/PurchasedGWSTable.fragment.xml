@@ -158,6 +158,8 @@
                     <Input
                         editable="{= ${appModel>/purchaseGWSMode} === 'Edit' &amp;&amp; ${appModel>/Mode} === 'Edit'}"
                         value="{PurchasedGoodsWorksServiceModel>supplierEntityForm}"
+                        showValueHelp="true"
+                        valueHelpRequest=".onLegalEntityValueHelp"
                     />
                 </table:template>
             </table:Column>
@@ -210,6 +212,7 @@
                         value="{PurchasedGoodsWorksServiceModel>gwsCode}"
                         showValueHelp="true"
                         valueHelpRequest="onGWSValueHelp"
+                        valueHelpOnly="true"
                     />
                 </table:template>
             </table:Column>

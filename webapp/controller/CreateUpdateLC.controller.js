@@ -62,7 +62,7 @@ sap.ui.define(
               console.log("Security roles data", oData)
               let securityRoles = JSON.parse(oData.securityAction)
               if (
-                securityRoles.Create === true 
+                securityRoles.Create === true
               ) {
                 this.getView().getModel("appModel").setProperty("/Mode", "Display")
               }
@@ -2361,73 +2361,137 @@ sap.ui.define(
         },
 
         onUomValueHelp: function (oEvent) {
-          this.sInput = oEvent.getSource();
-
-          if (!this.oUOMF4Dialog) {
-            Fragment.load({
-              id: this.getView().getId(),
-              name: "com.kpo.supplierreport.fragments.UOMF4",
-              controller: this,
-            }).then((oDialog) => {
-              this.oUOMF4Dialog = oDialog;
-              this.getView().addDependent(this.oUOMF4Dialog);
-              let oFilter = new Filter(
-                "Spras",
-                FilterOperator.EQ,
-                sap.ui.getCore().getConfiguration().getLanguage().substring(0, 1).toUpperCase()  // Only 'E' instead of 'EN'
-              );
-
-              this.getView().byId("UOM").bindAggregation("items", {
-                path: "ceERPModel>/UOMSet",
-                template: new StandardListItem({
-                  title: "{ceERPModel>Msehi}"
-                }),
-                filters: [oFilter]
-              });
-
-              oDialog.open();
+    this._oUomInput = oEvent.getSource();
+ 
+    if (!this._oUomDialog) {
+ 
+        Fragment.load({
+            id: this.getView().getId(),
+            name: "com.kpo.supplierreport.fragments.UOMF4",
+            controller: this
+        }).then(function (oDialog) {
+ 
+            this._oUomDialog = oDialog;
+            this.getView().addDependent(this._oUomDialog);
+ 
+            this.byId("UOM").bindItems({
+                path: "/UOM_T",
+                template: new sap.m.StandardListItem({
+                    title: "{Code}",
+                    description: "{Desc}"
+                })
             });
-          } else {
-            this.oUOMF4Dialog.open();
-          }
-
-        },
-        closeUOM: function () {
-          this.oUOMF4Dialog.close();
-          this.oUOMF4Dialog.destroy();
-          delete this.oUOMF4Dialog;
-
-        },
-
-        onSelectUOM: function (oEvent) {
-          const sItemNumber = oEvent.getParameter("listItem").getTitle();
-          this.sInput.setValue(sItemNumber);
-          this.closeUOM();
-        },
-        onSearchUOM: function (oEvent) {
-          let sSearchString = oEvent.getSource().getValue();
-          sSearchString = sSearchString.replace(/\*/g, "");
-
-          let aFilter = [];
-
-          // Filter for Msehi (UOM)
-          let oFilterMsehi = new Filter("Msehi", FilterOperator.Contains, sSearchString);
-          aFilter.push(oFilterMsehi);
-
-          // Filter for language (English)
-          let oFilterLanguage = new Filter("Spras", FilterOperator.EQ, "E"); // 'E' represents English
-          aFilter.push(oFilterLanguage);
-
-          const oFinalFilter = new Filter(aFilter, true);
-
-          this.byId("UOM").bindItems({
-            path: "ceERPModel>/UOMSet",
-            template: new StandardListItem({
-              title: "{ceERPModel>Msehi}"
-            }),
-            filters: [oFinalFilter]
-          });
-        },
+ 
+            this._oUomDialog.open();
+ 
+        }.bind(this));
+ 
+    } else {
+        this._oUomDialog.open();
+    }
+},
+ 
+onSelectUOM: function (oEvent) {
+    const oItem = oEvent.getParameter("listItem");
+    const oCtx = oItem.getBindingContext();
+ 
+    this._oUomInput.setValue(oCtx.getProperty("Code"));
+ 
+    this._closeUomDialog();
+},
+ 
+onSearchUOM: function (oEvent) {
+    const sValue = oEvent.getSource().getValue().replace(/\*/g, "");
+ 
+    const oFilter = new Filter({
+        filters: [
+            new Filter("Code", FilterOperator.Contains, sValue),
+            new Filter("Desc", FilterOperator.Contains, sValue)
+        ],
+        and: false
+    });
+ 
+    const oBinding = this.byId("UOM").getBinding("items");
+ 
+    if (oBinding) {
+        oBinding.filter(oFilter);
+    }
+},
+ 
+onCloseUOM: function () {
+    this._closeUomDialog();
+},
+ 
+_closeUomDialog: function () {
+    if (this._oUomDialog) {
+        this._oUomDialog.close();
+        this._oUomDialog.destroy();
+        this._oUomDialog = null;
+    }
+},
+    onLegalEntityValueHelp: function (oEvent) {
+    this._oLegalEntityInput = oEvent.getSource();
+    console.log("Legal Entity F4 clicked");
+ 
+    if (!this._oLegalEntityDialog) {
+        Fragment.load({
+            id: this.getView().getId(),
+            name: "com.kpo.supplierreport.fragments.LegalEntityF4",
+            controller: this
+        }).then(function (oDialog) {
+            this._oLegalEntityDialog = oDialog;
+            this.getView().addDependent(oDialog);
+ 
+            this.byId("LegalEntity").bindItems({
+                path: "/LegalEntity_T",
+                template: new sap.m.StandardListItem({
+                    title: "{Code}",
+                    description: "{Desc}"
+                })
+            });
+ 
+            oDialog.open();
+        }.bind(this));
+    } else {
+        this._oLegalEntityDialog.open();
+    }
+},
+ 
+onSelectLegalEntity: function (oEvent) {
+    const oItem = oEvent.getParameter("listItem");
+    const oCtx = oItem.getBindingContext();
+    this._oLegalEntityInput.setValue(oCtx.getProperty("Code"));
+    this._closeLegalEntityDialog();
+},
+ 
+onSearchLegalEntity: function (oEvent) {
+    const sValue = oEvent.getSource().getValue().replace(/\*/g, "");
+ 
+    const oFilter = new sap.ui.model.Filter({
+        filters: [
+            new sap.ui.model.Filter("Code", sap.ui.model.FilterOperator.Contains, sValue),
+            new sap.ui.model.Filter("Desc", sap.ui.model.FilterOperator.Contains, sValue)
+        ],
+        and: false
+    });
+ 
+    const oBinding = this.byId("LegalEntity").getBinding("items");
+    if (oBinding) {
+        oBinding.filter(oFilter);
+    }
+},
+ 
+onCloseLegalEntity: function () {
+    this._closeLegalEntityDialog();
+},
+ 
+_closeLegalEntityDialog: function () {
+    if (this._oLegalEntityDialog) {
+        this._oLegalEntityDialog.close();
+        this._oLegalEntityDialog.destroy();
+        this._oLegalEntityDialog = null;
+    }
+},
 
         onGWSValueHelp: function (oEvent) {
           this.sInput = oEvent.getSource();
@@ -2437,16 +2501,16 @@ sap.ui.define(
             Fragment.load({
               id: this.getView().getId(),
               name: "com.kpo.supplierreport.fragments.GWSF4",
-              controller: this,
+              controller: this
             }).then((oDialog) => {
               this.oGWSDialog = oDialog;
               this.getView().addDependent(this.oGWSDialog);
 
               this.byId("GWS").bindItems({
-                path: "ceERPModel>/MaterialGroupSet",
+                path: "/GwsCode_T",
                 template: new StandardListItem({
-                  title: "{ceERPModel>Matkl}",
-                  description: "{ceERPModel>Wgbez}"
+                  title: "{GwsCode}",
+                  description: "{GwsDescription}"
                 })
               });
 
@@ -2467,33 +2531,39 @@ sap.ui.define(
         },
 
         onSelectGWS: function (oEvent) {
-          const sItemNumber = oEvent.getParameter("listItem").getTitle();
-          const sGWSDesc = oEvent.getParameter("listItem").getDescription();
-          this.sInput.setValue(sItemNumber);
-          const oModel = this.getView().getModel("PurchasedGoodsWorksServiceModel");
+          const oItem = oEvent.getParameter("listItem");
+          const oCtx = oItem.getBindingContext(); // default model
 
-          let sRowPath = this.oRowContext.getPath();
-          oModel.setProperty(sRowPath + "/gwsDescription", sGWSDesc);
+          const sGwsCode = oCtx.getProperty("GwsCode");
+          const sGwsDesc = oCtx.getProperty("GwsDescription");
+
+          this.sInput.setValue(sGwsCode);
+
+          const oPModel = this.getView().getModel("PurchasedGoodsWorksServiceModel");
+          const sRowPath = this.oRowContext.getPath();
+
+          oPModel.setProperty(sRowPath + "/gwsDescription", sGwsDesc);
+
           this.closeGWS();
         },
 
         onSearchGWS: function (oEvent) {
-          let sSearchString = oEvent.getSource().getValue().replace(/\*/g, "");
+          const sValue = oEvent.getSource().getValue().replace(/\*/g, "");
 
-          let oFilter = new Filter({
-            path: "Matkl",
-            operator: FilterOperator.Contains,
-            value1: sSearchString
+          const oFilter = new Filter({
+            filters: [
+              new Filter("GwsCode", FilterOperator.Contains, sValue),
+              new Filter("GwsDescription", FilterOperator.Contains, sValue)
+            ],
+            and: false
           });
 
-          this.byId("GWS").bindItems({
-            path: "ceERPModel>/MaterialGroupSet",
-            template: new StandardListItem({
-              title: "{ceERPModel>Matkl}",
-              description: "{ceERPModel>Wgbez}"
-            }),
-            filters: [oFilter]
-          });
+          const oList = this.byId("GWS");
+          const oBinding = oList.getBinding("items");
+
+          if (oBinding) {
+            oBinding.filter(oFilter);
+          }
         },
         onCertNoLiveChange: function (oEvent) {
           let sValue = oEvent.getParameter("value");
