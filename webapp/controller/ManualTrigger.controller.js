@@ -16,7 +16,7 @@ sap.ui.define(
           var oModel = new JSONModel();
           oModel.setData({
             Suppliers: [
-              
+
             ],
           });
 
@@ -51,9 +51,10 @@ sap.ui.define(
               bin: oObj.bin,
               address: oObj.address,
               currencyExchangeRate: "",
+              invoiceDetails: oObj.InvoiceDetails
             };
           });
-
+          debugger
           this.getView().setBusy(true);
 
           try {
@@ -111,26 +112,54 @@ sap.ui.define(
               oView.setBusy(false);
               let aResults = oData.results || [];
 
-              let aSuppliers = aResults.map(item => ({
-                SupplierId: item.Supplier || "",
-                SupplierName: item.VendorName || "",
-                ContractNumber: item.PurchasingDoc || "",
-                ContractDescription: item.ContractHeaderText || "",
-                Year: sYear,
-                Email: item.E_mail || "",
-                Quarter: sQuarter,
-                InvoiceId: item.PostedInvoiceID,
-                InvoiceAmount: item.PostedInvoiceAmount,
-                contractAwardDate: item.ConAwardDate,
-                contractExpireDate: item.ConExpireDate,
-                ContractSubject: item.ContractSubject,
-                purchaseType: item.TypePurchase,
-                bin: item.BIN,
-                address: item.Address,
-                totalContractValue: item.ContractValue,
-                currencyExchangeRate: "",
+              let aSuppliers = aResults.map(item => {
 
-              }));
+                // Parse InvoiceDetails (it is a string)
+                let aInvoiceDetails = [];
+                if (item.InvoiceDetails) {
+                  try {
+                    aInvoiceDetails = JSON.parse(item.InvoiceDetails);
+                  } catch (e) {
+                    console.error("Error parsing InvoiceDetails", e);
+                  }
+                }
+
+                // Extract only INV_NO and REFRENCE
+                let aInvoices = aInvoiceDetails.map(inv => ({
+                  invoiceNumber: inv.INV_NO,
+                  paperInvoiceNumber: inv.REFRENCE,
+                  postedInvoiceAmount: parseFloat(inv.INV_GROSS_AMT || 0).toFixed(2)
+                }));
+
+                let totalAmountNumber = aInvoices.reduce((sum, inv) => {
+                  return sum + parseFloat(inv.postedInvoiceAmount);
+                }, 0);
+
+                let totalAmount = totalAmountNumber.toFixed(2);
+
+                return {
+                  SupplierId: item.Supplier || "",
+                  SupplierName: item.VendorName || "",
+                  ContractNumber: item.PurchasingDoc || "",
+                  ContractDescription: item.ContractHeaderText || "",
+                  Year: sYear,
+                  Email: item.E_mail || "",
+                  Quarter: sQuarter,
+                  InvoiceId: item.PostedInvoiceID,
+                  InvoiceAmount: totalAmount.toString(),
+                  contractAwardDate: item.ConAwardDate,
+                  contractExpireDate: item.ConExpireDate,
+                  ContractSubject: item.ContractSubject,
+                  purchaseType: item.TypePurchase,
+                  bin: item.BIN,
+                  address: item.Address,
+                  totalContractValue: item.ContractValue,
+                  currencyExchangeRate: "",
+
+                  InvoiceDetails: aInvoices
+                };
+
+              });
 
               let oJsonModel = this.getView().getModel("oModel");
 
@@ -142,7 +171,6 @@ sap.ui.define(
               }
 
             }.bind(this),
-
             error: function (oError) {
               oView.setBusy(false);
               MessageBox.error("Failed to fetch invoice data.");

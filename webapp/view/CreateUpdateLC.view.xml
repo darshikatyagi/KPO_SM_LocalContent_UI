@@ -118,7 +118,7 @@
 
                             <form:FormContainer>
                                 <form:formElements>
-                                    <form:FormElement
+                                    <!-- <form:FormElement
                                         label="{i18n>postedInvoicesID}"
                                     >
                                         <form:fields>
@@ -134,6 +134,17 @@
                                         <form:fields>
                                             <Text
                                                 text="{LocalContentHeaderModel>/invoiceAmount}"
+                                            />
+                                        </form:fields>
+                                    </form:FormElement> -->
+                                    <form:FormElement
+                                        label=""
+                                    >
+                                        <form:fields>
+                                            <Button
+                                                text="{i18n>showInvoiceDetails}"
+                                                width="12rem"
+                                                press="onShowInvoiceDetails"
                                             />
                                         </form:fields>
                                     </form:FormElement>

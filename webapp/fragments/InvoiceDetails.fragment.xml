@@ -1,0 +1,68 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="invoiceDialog"
+        title="Invoice Details"
+        contentWidth="500px"
+        contentHeight="400px"
+        draggable="true"
+        resizable="true"
+    >
+        <content>
+            <VBox width="100%">
+                
+                <Table
+                    id="invoiceTable"
+                    items="{InvoiceDetailsModel>/}"
+                >
+                    <columns>
+                        <Column>
+                            <Text text="Invoice No" />
+                        </Column>
+                        <Column>
+                            <Text text="Paper Invoice No" />
+                        </Column>
+                        <Column>
+                            <Text text="Posted Invoice Amount" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{InvoiceDetailsModel>invoiceNumber}" />
+                                <Text text="{InvoiceDetailsModel>paperInvoiceNumber}" />
+                                <Text text="{InvoiceDetailsModel>postedInvoiceAmount}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <!-- Total Sum Section -->
+                <HBox
+                    justifyContent="End"
+                    alignItems="Center"
+                    class="sapUiSmallMarginTop"
+                >
+                    <Text
+                        text="Total Sum:"
+                        class="sapUiSmallMarginEnd sapMTextBold"
+                    />
+                    <Text text="{LocalContentHeaderModel>/invoiceAmount}" 
+                     class="sapUiSmallMargin"
+                    />
+                </HBox>
+
+            </VBox>
+        </content>
+
+        <buttons>
+            <Button
+                text="Close"
+                press="onCloseInvoiceDialog"
+            />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

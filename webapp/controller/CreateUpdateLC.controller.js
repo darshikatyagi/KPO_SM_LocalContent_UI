@@ -8,6 +8,7 @@ sap.ui.define(
     "sap/ui/export/Spreadsheet",
     "../model/PurchasedGWS",
     "../model/LCCalculation",
+    "../model/InvoiceDetails",
     "../model/ContractorEmployees",
     "../model/KPOEmployeesWKO",
     "../model/RoKCitizen",
@@ -27,6 +28,7 @@ sap.ui.define(
     Spreadsheet,
     PurchasedGWS,
     LCCalculation,
+    InvoiceDetails,
     ContractorEmployees,
     KPOEmployeesWKO,
     RoKCitizen,
@@ -98,6 +100,9 @@ sap.ui.define(
           this.getView().setModel(ROKCitizenModel, "ROKCitizenModel");
           let LCCalculationModel = new JSONModel([new LCCalculation()]);
           this.getView().setModel(LCCalculationModel, "LCCalculationModel");
+
+          let InvoiceDetailsModel = new JSONModel([new InvoiceDetails()]);
+          this.getView().setModel(InvoiceDetailsModel, "InvoiceDetailsModel");
           let AttachmentsModel = new JSONModel([new Attachments()]);
           this.getView().setModel(AttachmentsModel, "AttachmentsModel");
         },
@@ -110,6 +115,7 @@ sap.ui.define(
           let KPOEmployeesWKOModel = this.getView().getModel("KPOEmployeesWKOModel");
           let ROKCitizenModel = this.getView().getModel("ROKCitizenModel");
           let LCCalculationModel = this.getView().getModel("LCCalculationModel");
+          let InvoiceDetailsModel = this.getView().getModel("InvoiceDetailsModel");
           let AttachmentsModel = this.getView().getModel("AttachmentsModel");
 
           var sPath = "/LocalContentHeader_T('" + sObjectId + "')";
@@ -121,7 +127,8 @@ sap.ui.define(
                 "rokCitizen",
                 "contractorEmployees",
                 "kpoEmployeesWKO",
-                "attachments"
+                "attachments",
+                "invoiceDetails"
               ].join(","),
             },
             success: function (oData) {
@@ -186,6 +193,12 @@ sap.ui.define(
                 ? oData.lcCalculation.results.map(oItem => new LCCalculation(oItem))
                 : [];
               LCCalculationModel.setData(aLCCalculations);
+              debugger
+
+              let aInvoiceDetails = (oData.invoiceDetails && oData.invoiceDetails.results)
+                ? oData.invoiceDetails.results.map(oItem => new InvoiceDetails(oItem))
+                : [];
+              InvoiceDetailsModel.setData(aInvoiceDetails);
 
             }.bind(this),
             error: function (oError) {
@@ -2361,137 +2374,137 @@ sap.ui.define(
         },
 
         onUomValueHelp: function (oEvent) {
-    this._oUomInput = oEvent.getSource();
- 
-    if (!this._oUomDialog) {
- 
-        Fragment.load({
-            id: this.getView().getId(),
-            name: "com.kpo.supplierreport.fragments.UOMF4",
-            controller: this
-        }).then(function (oDialog) {
- 
-            this._oUomDialog = oDialog;
-            this.getView().addDependent(this._oUomDialog);
- 
-            this.byId("UOM").bindItems({
+          this._oUomInput = oEvent.getSource();
+
+          if (!this._oUomDialog) {
+
+            Fragment.load({
+              id: this.getView().getId(),
+              name: "com.kpo.supplierreport.fragments.UOMF4",
+              controller: this
+            }).then(function (oDialog) {
+
+              this._oUomDialog = oDialog;
+              this.getView().addDependent(this._oUomDialog);
+
+              this.byId("UOM").bindItems({
                 path: "/UOM_T",
                 template: new sap.m.StandardListItem({
-                    title: "{Code}",
-                    description: "{Desc}"
+                  title: "{Desc}",
+                  description: "{Code}"
                 })
-            });
- 
+              });
+
+              this._oUomDialog.open();
+
+            }.bind(this));
+
+          } else {
             this._oUomDialog.open();
- 
-        }.bind(this));
- 
-    } else {
-        this._oUomDialog.open();
-    }
-},
- 
-onSelectUOM: function (oEvent) {
-    const oItem = oEvent.getParameter("listItem");
-    const oCtx = oItem.getBindingContext();
- 
-    this._oUomInput.setValue(oCtx.getProperty("Code"));
- 
-    this._closeUomDialog();
-},
- 
-onSearchUOM: function (oEvent) {
-    const sValue = oEvent.getSource().getValue().replace(/\*/g, "");
- 
-    const oFilter = new Filter({
-        filters: [
-            new Filter("Code", FilterOperator.Contains, sValue),
-            new Filter("Desc", FilterOperator.Contains, sValue)
-        ],
-        and: false
-    });
- 
-    const oBinding = this.byId("UOM").getBinding("items");
- 
-    if (oBinding) {
-        oBinding.filter(oFilter);
-    }
-},
- 
-onCloseUOM: function () {
-    this._closeUomDialog();
-},
- 
-_closeUomDialog: function () {
-    if (this._oUomDialog) {
-        this._oUomDialog.close();
-        this._oUomDialog.destroy();
-        this._oUomDialog = null;
-    }
-},
-    onLegalEntityValueHelp: function (oEvent) {
-    this._oLegalEntityInput = oEvent.getSource();
-    console.log("Legal Entity F4 clicked");
- 
-    if (!this._oLegalEntityDialog) {
-        Fragment.load({
-            id: this.getView().getId(),
-            name: "com.kpo.supplierreport.fragments.LegalEntityF4",
-            controller: this
-        }).then(function (oDialog) {
-            this._oLegalEntityDialog = oDialog;
-            this.getView().addDependent(oDialog);
- 
-            this.byId("LegalEntity").bindItems({
+          }
+        },
+
+        onSelectUOM: function (oEvent) {
+          const oItem = oEvent.getParameter("listItem");
+          const oCtx = oItem.getBindingContext();
+
+          this._oUomInput.setValue(oCtx.getProperty("Desc"));
+
+          this._closeUomDialog();
+        },
+
+        onSearchUOM: function (oEvent) {
+          const sValue = oEvent.getSource().getValue().replace(/\*/g, "");
+
+          const oFilter = new Filter({
+            filters: [
+              new Filter("Code", FilterOperator.Contains, sValue),
+              new Filter("Desc", FilterOperator.Contains, sValue)
+            ],
+            and: false
+          });
+
+          const oBinding = this.byId("UOM").getBinding("items");
+
+          if (oBinding) {
+            oBinding.filter(oFilter);
+          }
+        },
+
+        onCloseUOM: function () {
+          this._closeUomDialog();
+        },
+
+        _closeUomDialog: function () {
+          if (this._oUomDialog) {
+            this._oUomDialog.close();
+            this._oUomDialog.destroy();
+            this._oUomDialog = null;
+          }
+        },
+        onLegalEntityValueHelp: function (oEvent) {
+          this._oLegalEntityInput = oEvent.getSource();
+          console.log("Legal Entity F4 clicked");
+
+          if (!this._oLegalEntityDialog) {
+            Fragment.load({
+              id: this.getView().getId(),
+              name: "com.kpo.supplierreport.fragments.LegalEntityF4",
+              controller: this
+            }).then(function (oDialog) {
+              this._oLegalEntityDialog = oDialog;
+              this.getView().addDependent(oDialog);
+
+              this.byId("LegalEntity").bindItems({
                 path: "/LegalEntity_T",
                 template: new sap.m.StandardListItem({
-                    title: "{Code}",
-                    description: "{Desc}"
+                  title: "{Desc}",
+                  description: "{Code}"
                 })
-            });
- 
-            oDialog.open();
-        }.bind(this));
-    } else {
-        this._oLegalEntityDialog.open();
-    }
-},
- 
-onSelectLegalEntity: function (oEvent) {
-    const oItem = oEvent.getParameter("listItem");
-    const oCtx = oItem.getBindingContext();
-    this._oLegalEntityInput.setValue(oCtx.getProperty("Code"));
-    this._closeLegalEntityDialog();
-},
- 
-onSearchLegalEntity: function (oEvent) {
-    const sValue = oEvent.getSource().getValue().replace(/\*/g, "");
- 
-    const oFilter = new sap.ui.model.Filter({
-        filters: [
-            new sap.ui.model.Filter("Code", sap.ui.model.FilterOperator.Contains, sValue),
-            new sap.ui.model.Filter("Desc", sap.ui.model.FilterOperator.Contains, sValue)
-        ],
-        and: false
-    });
- 
-    const oBinding = this.byId("LegalEntity").getBinding("items");
-    if (oBinding) {
-        oBinding.filter(oFilter);
-    }
-},
- 
-onCloseLegalEntity: function () {
-    this._closeLegalEntityDialog();
-},
- 
-_closeLegalEntityDialog: function () {
-    if (this._oLegalEntityDialog) {
-        this._oLegalEntityDialog.close();
-        this._oLegalEntityDialog.destroy();
-        this._oLegalEntityDialog = null;
-    }
-},
+              });
+
+              oDialog.open();
+            }.bind(this));
+          } else {
+            this._oLegalEntityDialog.open();
+          }
+        },
+
+        onSelectLegalEntity: function (oEvent) {
+          const oItem = oEvent.getParameter("listItem");
+          const oCtx = oItem.getBindingContext();
+          this._oLegalEntityInput.setValue(oCtx.getProperty("Desc"));
+          this._closeLegalEntityDialog();
+        },
+
+        onSearchLegalEntity: function (oEvent) {
+          const sValue = oEvent.getSource().getValue().replace(/\*/g, "");
+
+          const oFilter = new sap.ui.model.Filter({
+            filters: [
+              new sap.ui.model.Filter("Code", sap.ui.model.FilterOperator.Contains, sValue),
+              new sap.ui.model.Filter("Desc", sap.ui.model.FilterOperator.Contains, sValue)
+            ],
+            and: false
+          });
+
+          const oBinding = this.byId("LegalEntity").getBinding("items");
+          if (oBinding) {
+            oBinding.filter(oFilter);
+          }
+        },
+
+        onCloseLegalEntity: function () {
+          this._closeLegalEntityDialog();
+        },
+
+        _closeLegalEntityDialog: function () {
+          if (this._oLegalEntityDialog) {
+            this._oLegalEntityDialog.close();
+            this._oLegalEntityDialog.destroy();
+            this._oLegalEntityDialog = null;
+          }
+        },
 
         onGWSValueHelp: function (oEvent) {
           this.sInput = oEvent.getSource();
@@ -2650,7 +2663,33 @@ _closeLegalEntityDialog: function () {
 
           oModel.setData(aTableData);
           oModel.refresh(true);
+        },
+        onShowInvoiceDetails: function () {
+
+          if (!this._oInvoiceDialog) {
+
+            Fragment.load({
+              id: this.getView().getId(),
+              name: "com.kpo.supplierreport.fragments.InvoiceDetails",
+              controller: this
+            }).then(function (oDialog) {
+
+              this._oInvoiceDialog = oDialog;
+              this.getView().addDependent(this._oInvoiceDialog);
+              this._oInvoiceDialog.open();
+
+            }.bind(this));
+
+          } else {
+            this._oInvoiceDialog.open();
+          }
+
+        },
+        onCloseInvoiceDialog: function () {
+          this._oInvoiceDialog.close();
         }
+
+
 
 
 
