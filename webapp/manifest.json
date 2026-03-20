@@ -87,7 +87,7 @@
   "sap.ui5": {
     "flexEnabled": false,
     "dependencies": {
-      "minUI5Version": "1.125.1",
+      "minUI5Version": "1.136.15",
       "libs": {
         "sap.m": {},
         "sap.ui.core": {},
@@ -230,5 +230,8 @@
   "sap.cloud": {
     "public": true,
     "service": "comkposupplierreport"
-  }
+  },
+   "sap.platform.cf": {
+	   "ui5VersionNumber": "1.136.15"
+    }
 }
